@@ -18,6 +18,7 @@ Stato verificato il 2026-12-12; decisioni dallo studio dei video di Stefan aggiu
 | dcc-mcp-blender 0.2.32 (DCC Buddy, add-on Blender) | Installato il 2026-12-16, **spento** dopo la prova | Fonte: GitHub `dcc-mcp/dcc-mcp-blender`, release v0.2.32 (2026-12-14), MIT (zip Extensions GPL), zip in `<strumenti_esterni>\_scaricati\`. Server MCP HTTP dentro Blender (porta scelta all'avvio), 101 comandi; client `_tools/blender/dcc.py`. Prova sul guardiano: `create_primitive` fallisce su Blender 5.3.1 ("did not expose the created mesh as active"), `validate_mesh` da' valido anche i pezzi bocciati (controlla solo la validita' di base). Da riprovare a una versione nuova; l'idea utile e' il ciclo comando tipizzato + rilettura + confronto col riferimento |
 | RGB MoCap | Non installato; uso approvato il 2026-12-16 | Prima: licenze di SMPL-X e MANO, poi ok all'installazione (regola 6); prova nel prompt 3 |
 | Git, Git LFS, Node, Python 3.14, ffmpeg, yt-dlp, winget | Presenti | |
+| GitHub CLI (`gh`) 2.108.0 | Presente dal 2026-12-16, con login attivo | Repository, PR e segreti dal terminale. I repository stanno nell'organizzazione `GiornoGaming` |
 | Spazio libero | D: circa 170 GB dopo le installazioni | Tutto il gamedev resta su D: (R: escluso, F: solo giochi) |
 
 ## Stack
