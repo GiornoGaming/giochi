@@ -16,7 +16,7 @@
 ## Numeri
 - Triangoli contro il budget:
 - Altezza o dimensioni:
-- Quota di quad (regola 20):
+- Base di partenza (regola 18: fonte e licenza, oppure "da zero" e perché):
 
 ## Allegati obbligatori
 - [ ] Esito del cancello in `08_test/cancelli/<Asset>_<passaggio>.md`, scritto da `_tools/cancello.ps1`, verde

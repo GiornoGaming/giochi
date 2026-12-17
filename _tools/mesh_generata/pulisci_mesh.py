@@ -1,7 +1,7 @@
 """Pulizia di una mesh uscita da un generatore 3D (Tripo, Meshy...) per il motore di gioco.
 
 ATTENZIONE: questo script TRIANGOLA (passo 3). Si usa solo per oggetti rigidi e per le alte da cui si cuoce.
-Mai come base di un personaggio o di un modello da animare: quelli restano a quad (regola 20 di CLAUDE.md).
+Non adatto a un personaggio o a un modello da animare: un decimate a triangoli si piega male.
 
 Passi:
   1. buchi e geometria non-manifold: tolte le facce rotte, richiusi i bordi aperti, pezzi minuscoli eliminati;

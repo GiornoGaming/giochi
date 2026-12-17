@@ -2,6 +2,8 @@
 
 Si legge prima di generare qualsiasi immagine di un asset o di una scena. Sigle: [P n] provato nella prova n, [L] letto e mai provato, [I] ipotesi.
 
+**Idea e concept si fanno insieme** all'utente e alla sua community (`CLAUDE.md`, "Come si lavora", 2026-12-17): è il primo passo di un gioco. Si fa un concept per ogni ambiente e per ogni personaggio, non per ogni prop. Il concept approvato è il bersaglio con cui si sceglie in Fab; solo ciò che lì non si trova passa a tavola e modello nostri.
+
 ## Ingressi richiesti
 - L'asset è in `00_design/ASSET_LIST.md` con scopo, budget, livello (contorno, principale, in serie) e tipo (texture o solo shader). Se il livello manca, vale "contorno".
 - `01_concept/STYLE_BIBLE.md` e le immagini approvate in `_bibbia/` (stile, palette, turnaround).

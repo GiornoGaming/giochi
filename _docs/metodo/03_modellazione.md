@@ -83,15 +83,16 @@ Variante della strada B per i personaggi principali. **Non è ancora regola:** l
 9. Dopo un voxel remesh: tenere solo il guscio più grande, controllare i bordi non manifold; i tappi delle primitive vanno a triangoli, non a n-gon. [P 2]
 
 ### D. Prop da scansione
-- Base da Fab prima di tutto (regola 18); si chiede prima di adattarla (la usiamo così o cambiamo qualcosa?). [P 4]
+- Base da Fab prima di tutto (regola 18): è la strada normale per ogni asset, non solo per le scansioni. Tripo e la catena da zero entrano solo se la ricerca non ha dato una base. Si chiede prima di adattarla (la usiamo così o cambiamo qualcosa?). [P 4]
 - Con mesh, UV, texture e LOD già finiti **non si rifanno UV né modello**: si lavora solo dove manca qualcosa (vetro in uno slot a parte, ritinta sulle UV originali). [P 4]
 - Nanite per mesh opache e statiche; bake su modello leggero per traslucidi, deformabili o dove conta la memoria. [P 4]
 - La mesh di collisione `UCX_` dell'FBX esportato si toglie in Blender. [P 4]
 
-### E. Regola quad con la misura
-- **Almeno il 95% delle facce a quad**; triangoli solo ai tappi e dove non si piega; **zero facce con più di quattro lati**. La soglia del 95% è una proposta [I].
-- Si lavora a quad (bassa, UV, rig). Il triangolato si lascia all'export per il motore e alle alte dense da cui si cuoce. Mai decimate come base di un modello. [P 5, P tripo]
-- `_tools/mesh_generata/pulisci_mesh.py` triangola: resta per oggetti rigidi e alte da cui si cuoce, e lo dichiara in testa. Per i personaggi la pulizia conserva i quad (modifica da fare, proposta 7).
+### E. Topologia (la regola dei quad è tolta dal 2026-12-17)
+- **La regola 20 non c'è più**: nessuna quota di quad da rispettare, nessun retopo fatto solo per arrivarci. Decisione dell'utente del 2026-12-17.
+- Una mesh che si deforma (personaggio) si giudica dal collaudo in gioco: se spalle, gomiti e ginocchia reggono, la topologia va bene. Smart Mesh P2.0 resta la partenza consigliata perché ha i loop per piegarsi, non perché è a quad. [P tripo]
+- Una mesh statica si giudica da peso e aspetto: i triangoli vanno bene, il motore triangola comunque.
+- `_tools/mesh_generata/pulisci_mesh.py` triangola: va bene per gli oggetti rigidi e per le alte da cui si cuoce.
 
 ### F. Controlli di misura e di somiglianza
 - **La sovrapposizione delle sagome è un controllo di misure**: altezza, larghezze alle quote e ingombri del modello contro la tavola. Passa o non passa, in silenzio; la percentuale non si mostra e non si cita mai come prova di somiglianza. Soglia: da definire (le soglie 0,90, 0,95 e 0,98 dei vecchi testi spariscono). Ha dato 0,91-0,96 su quattro modelli bocciati. [P 2, P 5, P tav]
@@ -165,7 +166,7 @@ Prova minima del 2026-12-16 sul guardiano (audit, proposta 3). Riferimento: H3.5
 ## Cancello d'uscita
 | Controllo | Strumento |
 |---|---|
-| Quad almeno 95%, zero facce oltre quattro lati | `_tools/controlli/mesh.py`, lanciato da `_tools/cancello.ps1`. Quota di quad: avviso; facce oltre quattro lati: blocco |
+| Zero facce oltre quattro lati | `_tools/controlli/mesh.py`, lanciato da `_tools/cancello.ps1`: blocco. La quota di quad è solo un numero scritto nell'esito, senza soglia |
 | Difetti a zero: spigoli con più di due facce, spigoli e vertici sciolti, facce doppie o ad area zero | `mesh.py`: blocco |
 | Spigoli di bordo aperti, normali incoerenti | `mesh.py`: avviso (i gusci a strato singolo sono ammessi, C.5) |
 | Pezzi volanti, compenetrazioni | a mano; `mesh.py` non li misura (da costruire) |

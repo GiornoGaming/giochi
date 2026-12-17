@@ -1,6 +1,6 @@
 # Punti di partenza: Fab, Blueprint Bin, ricerca online
 
-Ordine fissato dall'utente il 2026-12-14 (regola 18 di `CLAUDE.md`). Prima di costruire qualsiasi cosa:
+Ordine fissato dall'utente il 2026-12-14 (regola 18 di `CLAUDE.md`) e rimesso in testa al metodo il 2026-12-17: vale per asset, rig, animazioni, gameplay, interfaccia, effetti e audio. Prima di costruire qualsiasi cosa:
 1. **Fab**: asset e cose già costruite.
 2. **Blueprint Bin**: prompt per i subagenti e costruzione delle cose specifiche che su Fab non ci sono. Per la resa di una scena si affianca Texel Atlas.
 3. **Ricerca online**: altri punti di partenza (repository, esempi, guide), controllando licenza e versione prima di usarli.

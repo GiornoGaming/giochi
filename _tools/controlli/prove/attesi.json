@@ -13,7 +13,7 @@
     },
     {
       "file": "casi_mesh.blend", "oggetto": "a_triangoli", "budget": 600,
-      "esito": "verde", "bloccanti": [], "avvisi": ["quota_quad"],
+      "esito": "verde", "bloccanti": [], "avvisi": [],
       "valori": { "quota_quad": 0.0, "budget_triangoli": 80 }
     },
     {
