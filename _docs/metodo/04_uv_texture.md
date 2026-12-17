@@ -68,7 +68,7 @@ Il cancello UV non ha stop (proposta 19). Alla fine di questa scheda c'è lo sto
 ## Strumenti
 - `_tools/modello_da_concept/texture_piatta.py` (UV in atlante, colore pieno per faccia, layout disegnato).
 - Tripo Studio (Smart UV); Blender (`Average Islands Scale`, scacchiera); Nano Banana per i dettagli dipinti (ok, regola 6).
-- foil (`D:\Strumenti\foil`): solo per i casi del passo 3.
+- foil (`<strumenti_esterni>\foil`, percorso in `_tools/macchina.json`): solo per i casi del passo 3.
 - UV Packer (atlas di scena) e RetopoFlow: installazione approvata il 2026-12-16, da fare nella prova del prompt 2; versione e fonte si scrivono in `_docs/STRUMENTI.md`.
 - Substance Painter: non si usa (passo 1).
 

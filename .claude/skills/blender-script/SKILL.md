@@ -44,7 +44,7 @@ Il calcolo dei vertici a mano si fa solo per gabbie piccole, sotto i 50 vertici 
 Nel Blender aperto, visibile all'utente:
 
 ```python
-ns = {}; exec(open(r"D:/ai/GIOCHI/_tools/blender/controllo_pezzo.py", encoding="utf-8").read(), ns)
+p = r"<RADICE>/_tools/blender/controllo_pezzo.py"; ns = {"__file__": p}; exec(open(p, encoding="utf-8").read(), ns)
 r = ns["controlla"]("<pezzo>", contesto=["<pezzi che tocca>"], infilati=["<pezzi in cui entra apposta>"],
                     uscita=r"<gioco>/08_test/cancelli/<asset>/controllo_pezzo",
                     tavola={"fronte": ..., "lato": ..., "altezza_m": ..., "piedi_px": ..., "centro_px": ..., "altezza_px": ...})

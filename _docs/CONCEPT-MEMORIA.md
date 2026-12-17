@@ -66,8 +66,8 @@ python _tools/concept.py --modelli
 ```
 - Allega da solo tutte le immagini in `01_concept/_bibbia/` e il "Blocco di prompt fisso" di `STYLE_BIBLE.md`.
 - Salva in `01_concept/<tipo>/<nome>_itNN.png` (iterazioni, `CONVENZIONI.md`) e aggiunge la voce in `PROMPT_LOG.md`.
-- Modello predefinito: `gemini-3-pro-image`. Deriva dallo script del progetto Merch (`D:\ai\Merch\scripts\generate_mockups.py`).
-- Chiave: variabile d'ambiente `GEMINI_API_KEY`; se manca, lo script la legge dal file credenziali di Merch. Mai scriverla dentro `D:\ai\GIOCHI`.
+- Modello predefinito: `gemini-3-pro-image`.
+- Chiave: la propria, nella variabile d'ambiente `GEMINI_API_KEY`; se manca, dal file indicato in `_tools/macchina.json` (`file_chiave_gemini`), fuori dal repository. Nessuna chiave di riserva: chi collabora usa la sua. Mai scriverla dentro il repository.
 
 Prova in `_sandbox/PipelineTest`: scheda personaggio generata senza riferimenti, poi una scena con la sola scheda come riferimento e senza ridescrivere il personaggio. Personaggio e stile mantenuti. Non provato: più scene in sessioni diverse, più personaggi insieme, dettagli fini (scritte, simboli).
 

@@ -3,7 +3,7 @@ Controllo fisso di un pezzo modellato da script, nel Blender aperto (via MCP), d
 Skill: `.claude/skills/blender-script`. Lezioni: `_docs/lezioni/blender_script.md`.
 
 Uso nel Blender aperto:
-    ns = {}; exec(open(r"D:/ai/GIOCHI/_tools/blender/controllo_pezzo.py", encoding="utf-8").read(), ns)
+    p = r"<RADICE>/_tools/blender/controllo_pezzo.py"; ns = {"__file__": p}; exec(open(p, encoding="utf-8").read(), ns)
     esito = ns["controlla"]("stivale_L", contesto=["pantaloni", "cappotto"], uscita=r"<cartella>",
                             tavola={"fronte": r"<vista_fronte.png>", "lato": r"<vista_lato.png>",
                                     "altezza_m": 1.72, "piedi_px": 1844, "centro_px": 1024, "altezza_px": 1640})
@@ -29,6 +29,8 @@ import json
 import math
 import os
 
+import tempfile
+
 import bmesh
 import bpy
 import numpy as np
@@ -37,7 +39,7 @@ from mathutils.bvhtree import BVHTree
 
 VERSIONE = 1
 RADICE = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))) if "__file__" in globals() \
-    else r"D:\ai\GIOCHI"
+    else tempfile.gettempdir()  # senza __file__ (exec senza ns["__file__"]) le uscite di riserva vanno nella cartella temporanea
 
 # Soglie e livelli (blocco: rosso; avviso: si legge). Nuove soglie nascono come avviso.
 VALENZA_VENTAGLIO = 8         # spigoli su un vertice oltre i quali e' un ventaglio

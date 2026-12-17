@@ -36,7 +36,7 @@ Niente subagente se il compito si chiude in due o tre comandi: il passaggio di c
 
 ```
 SCOPO: elencare ogni percorso assoluto scritto negli script di _tools.
-LEGGI: tutti i file .ps1 e .py in D:\ai\GIOCHI\_tools, ricorsivo.
+LEGGI: tutti i file .ps1 e .py in <RADICE>\_tools, ricorsivo.
 NON TOCCARE: nessun file. Non eseguire gli script.
 FAI: una tabella file, riga, percorso, a cosa serve.
 CANCELLO: il numero di file letti coincide con quello di un elenco della cartella.

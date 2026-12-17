@@ -8,7 +8,7 @@ Dopo ogni posa di oggetti, con il livello aperto nell'editor e il gioco fermo.
 
 1. Configurazione del livello in `<gioco>/07_progetti/unreal/collaudo/scena_<livello>.json` (modello: `esempi/scena_esempio.json`). Le etichette accettano `*`.
 2. Nell'editor, via MCP:
-   `exec(open(r"D:/ai/GIOCHI/_tools/collaudo/scena_controllo.py", encoding="utf-8").read())`
+   `exec(open(r"<RADICE>/_tools/collaudo/scena_controllo.py", encoding="utf-8").read())`
    `await controlla(r"<config>")`
 3. Fuori da Unreal: `python _tools/collaudo/scena_controllo.py pianta <gioco>/08_test/cancelli/scena_<livello>/esito.json`
 
@@ -28,7 +28,7 @@ Limiti dichiarati: si guardano solo gli attori con una mesh statica visibile (ni
 ## 2. Collaudo di un'azione (`registro_collaudo.py` + `collaudo_azione.py`)
 Prima, una volta per progetto e per personaggio (editor aperto, **finestra di gioco chiusa**):
 
-1. `exec(open(r"D:/ai/GIOCHI/_tools/collaudo/registro_collaudo.py", encoding="utf-8").read())`
+1. `exec(open(r"<RADICE>/_tools/collaudo/registro_collaudo.py", encoding="utf-8").read())`
 2. `await costruisci()` crea `/Game/Collaudo/BPC_RegistroCollaudo`.
 3. `aggancia("/Game/.../BP_Personaggio")` aggiunge il componente al personaggio. Senza `-CollaudoAzione` sulla riga di comando il componente non fa niente.
 

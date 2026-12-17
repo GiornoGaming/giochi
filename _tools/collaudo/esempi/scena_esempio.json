@@ -1,5 +1,5 @@
 {
- "gioco": "D:/ai/GIOCHI/NomeGioco",
+ "gioco": "<RADICE>/NomeGioco",
  "struttura": ["Muro_*", "Pavimento", "Soffitto"],
  "soffitto": ["Soffitto"],
  "ignora": [],

@@ -18,7 +18,7 @@ Rilevato il 2026-12-13 su fab.com (venditore Epic Games, filtro gratis: 195 cont
 Tutti i contenuti elencati sono gratuiti con licenza Fab standard (personale e professionale, uso commerciale). Le versioni di Unreal sono quelle dichiarate da Fab alla data sopra; i pesi non sono stati controllati.
 
 ## Come arrivano
-- **Progetto completo**: si crea dal Launcher di Epic (Libreria > Fab) come progetto a sé. Non entra in un progetto esistente: si apre, si studia e si migrano i pezzi utili (`Migrate` dal Content Browser, l'equivalente di un export con dipendenze). Vanno in `D:\UnrealCampioni\`, fuori da `D:\ai` e dal repository.
+- **Progetto completo**: si crea dal Launcher di Epic (Libreria > Fab) come progetto a sé. Non entra in un progetto esistente: si apre, si studia e si migrano i pezzi utili (`Migrate` dal Content Browser, l'equivalente di un export con dipendenze). Vanno nella cartella dei campioni (`campioni_unreal` in `_tools/macchina.json`), fuori dal repository.
 - **Pacchetto di asset**: si aggiunge al progetto aperto dalla finestra Fab dell'editor o da script (`FabToolset.InstallFabListing`).
 - **Plugin**: si installa nel motore dal Launcher.
 

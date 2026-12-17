@@ -3,10 +3,10 @@
 # Uso dentro uno script:   . "$PSScriptRoot\macchina.ps1";  $m = Get-Macchina;  $m.unreal
 function Get-Macchina {
     $predefiniti = [ordered]@{
-        unreal            = 'D:\EpicGames\UE_5.9'
-        blender           = 'D:\Program Files\Blender Foundation\Blender 5.3\blender.exe'
-        campioni_unreal   = 'D:\UnrealCampioni'
-        strumenti_esterni = 'D:\Strumenti'
+        unreal            = 'C:\Program Files\Epic Games\UE_5.9'
+        blender           = 'C:\Program Files\Blender Foundation\Blender 5.3\blender.exe'
+        campioni_unreal   = 'C:\UnrealCampioni'
+        strumenti_esterni = 'C:\Strumenti'
         file_chiave_gemini = ''
     }
     $file = Join-Path $PSScriptRoot 'macchina.json'

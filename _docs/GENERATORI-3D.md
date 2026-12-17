@@ -103,7 +103,7 @@ Si aggiungono circa 0,65 $ di Nano Banana per concept e viste di un personaggio.
 - **QuadriFlow di Blender rifiuta le mesh di Tripo**, anche chiuse con il voxel remesh.
 - Script in `_sandbox/Faro/07_progetti/blender/tripo_fase3/` (locale).
 
-**MCP e API: per ora no.** Una generazione si lancia dal browser in circa un minuto, e i passaggi cari (retopo, UV, rig) restano in Blender. L'API va su crediti a parte e richiede una chiave da tenere fuori da `D:\ai\GIOCHI`. Il plugin Blender ufficiale e il vecchio MCP sono fermi e insicuri. Da riaprire solo per generare molti prop in lotto.
+**MCP e API: per ora no.** Una generazione si lancia dal browser in circa un minuto, e i passaggi cari (retopo, UV, rig) restano in Blender. L'API va su crediti a parte e richiede una chiave da tenere fuori dal repository. Il plugin Blender ufficiale e il vecchio MCP sono fermi e insicuri. Da riaprire solo per generare molti prop in lotto.
 
 ## Modelli locali (gratis, sulla RTX 4080 16 GB)
 

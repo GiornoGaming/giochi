@@ -16,7 +16,7 @@ Parallelo VFX: e' il controllo di "floating / intersecting geometry" che in layo
 qui e' una misura, come un QC di interpenetrazione su una cache.
 
 Nell'editor di Unreal, via MCP (livello aperto, niente PIE):
-    exec(open(r"D:/ai/GIOCHI/_tools/collaudo/scena_controllo.py", encoding="utf-8").read())
+    exec(open(r"<RADICE>/_tools/collaudo/scena_controllo.py", encoding="utf-8").read())
     await controlla(r"<gioco>/07_progetti/unreal/collaudo/scena_<livello>.json")
 Scrive in <gioco>/08_test/cancelli/scena_<livello>/: esito.json, vista_alto.png (cattura dall'alto, soffitto nascosto)
 e lascia nella viewport la vista dall'alto con gli oggetti segnalati selezionati.

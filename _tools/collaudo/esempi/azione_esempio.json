@@ -1,7 +1,7 @@
 {
- "gioco": "D:/ai/GIOCHI/NomeGioco",
+ "gioco": "<RADICE>/NomeGioco",
  "nome": "seduta",
- "scheda": "D:/ai/GIOCHI/NomeGioco/07_progetti/unreal/azioni/seduta.json",
+ "scheda": "<RADICE>/NomeGioco/07_progetti/unreal/azioni/seduta.json",
  "mappa": "/Game/NomeGioco/Maps/L_Prova",
  "opzioni_mappa": "",
  "personaggio": "/Game/NomeGioco/Characters/BP_Personaggio",

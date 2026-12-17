@@ -6,16 +6,16 @@ Stato verificato il 2026-12-12; decisioni dallo studio dei video di Stefan aggiu
 
 | Strumento | Stato | Nota |
 |---|---|---|
-| Unreal Engine | 5.9.0 in installazione dal 2026-12-12 in `D:\EpicGames\UE_5.9` | Con dati MetaHuman Creator; plugin Fab e Quixel Bridge in coda. La 5.6 resta in `F:\EpicGames\UE_5.6` |
+| Unreal Engine | 5.9.0 in installazione dal 2026-12-12 (percorso: `unreal` in `_tools/macchina.json`) | Con dati MetaHuman Creator; plugin Fab e Quixel Bridge in coda. Resta installata anche la 5.6 |
 | Scheda video | RTX 4080, 16 GB VRAM | Limite per i modelli AI locali |
-| Blender | 5.3.1 installato il 2026-12-12 | `D:\Program Files\Blender Foundation\Blender 5.3\blender.exe`; add-on MCP 1.0.3 installato e provato |
-| Visual Studio | 2026 Community 18.13 installato il 2026-12-12 | `D:\Program Files\Microsoft Visual Studio\18\Community`; workload giochi C++, desktop C++, .NET desktop; MSVC 14.52. Serve un riavvio del PC |
+| Blender | 5.3.1 installato il 2026-12-12 | percorso: `blender` in `_tools/macchina.json`; add-on MCP 1.0.3 installato e provato |
+| Visual Studio | 2026 Community 18.13 installato il 2026-12-12 | workload giochi C++, desktop C++, .NET desktop; MSVC 14.52. Serve un riavvio del PC |
 | uv | 0.13.15 | Avvia il server MCP di Blender |
 | Substance Painter | Non installato, non si usa | Decisione del 2026-12-16: il PBR si fa con i materiali di Unreal (`metodo/04_uv_texture.md`, passo 1; `metodo/08_scena_resa.md`, passo 9) |
-| RetopoFlow 3.4.10 (add-on Blender) | Installato il 2026-12-16, attivo in Blender 5.3.1 | Fonte: GitHub ufficiale `CGCookie/retopoflow`, release 3.4.10 (2026-01-29), GPL, zip in `D:\Strumenti\_scaricati\RetopoFlow_v3.4.10`. La 4.x è a pagamento (Superhive); la 3.4.10 gratis dichiara Blender 3.6+ |
-| UnwrellaConnect 1.1.1 + Packer-IO 1.5.0 (ex UV-Packer) | Estensione installata e attiva il 2026-12-16; programma Packer-IO scaricato, **installatore non firmato, da lanciare a mano** | Fonte: uv-packer.com/blender → GitHub `3d-io/unwrella-connect-for-blender` (MIT) e `uv-packer.com/wp-content/uploads/Packer-IO_1.5.0.exe` (gratis), in `D:\Strumenti\_scaricati\` |
+| RetopoFlow 3.4.10 (add-on Blender) | Installato il 2026-12-16, attivo in Blender 5.3.1 | Fonte: GitHub ufficiale `CGCookie/retopoflow`, release 3.4.10 (2026-01-29), GPL, zip in `<strumenti_esterni>\_scaricati\`. La 4.x è a pagamento (Superhive); la 3.4.10 gratis dichiara Blender 3.6+ |
+| UnwrellaConnect 1.1.1 + Packer-IO 1.5.0 (ex UV-Packer) | Estensione installata e attiva il 2026-12-16; programma Packer-IO scaricato, **installatore non firmato, da lanciare a mano** | Fonte: uv-packer.com/blender → GitHub `3d-io/unwrella-connect-for-blender` (MIT) e `uv-packer.com/wp-content/uploads/Packer-IO_1.5.0.exe` (gratis), in `<strumenti_esterni>\_scaricati\` |
 | `_tools/blender/controllo_pezzo.py` (nostro) | Dal 2026-12-16 | Controllo fisso di un pezzo nel Blender aperto: numeri di `controlli/mesh.py` piu' compenetrazioni (con i pezzi `infilati` apposta come avviso), pezzi staccati, ventagli, facce stirate, bocche aperte; fogli 8 x 3, primi piani sui difetti, sovrapposizione alla tavola. Procedura nella skill `blender-script`. Provato sugli occhiali e sui pantaloni bocciati del guardiano: trova sopracciglia e inforcatura |
-| dcc-mcp-blender 0.2.32 (DCC Buddy, add-on Blender) | Installato il 2026-12-16, **spento** dopo la prova | Fonte: GitHub `dcc-mcp/dcc-mcp-blender`, release v0.2.32 (2026-12-14), MIT (zip Extensions GPL), zip in `D:\Strumenti\_scaricati\dcc-mcp-blender_0.2.32`. Server MCP HTTP dentro Blender (porta scelta all'avvio), 101 comandi; client `_tools/blender/dcc.py`. Prova sul guardiano: `create_primitive` fallisce su Blender 5.3.1 ("did not expose the created mesh as active"), `validate_mesh` da' valido anche i pezzi bocciati (controlla solo la validita' di base). Da riprovare a una versione nuova; l'idea utile e' il ciclo comando tipizzato + rilettura + confronto col riferimento |
+| dcc-mcp-blender 0.2.32 (DCC Buddy, add-on Blender) | Installato il 2026-12-16, **spento** dopo la prova | Fonte: GitHub `dcc-mcp/dcc-mcp-blender`, release v0.2.32 (2026-12-14), MIT (zip Extensions GPL), zip in `<strumenti_esterni>\_scaricati\`. Server MCP HTTP dentro Blender (porta scelta all'avvio), 101 comandi; client `_tools/blender/dcc.py`. Prova sul guardiano: `create_primitive` fallisce su Blender 5.3.1 ("did not expose the created mesh as active"), `validate_mesh` da' valido anche i pezzi bocciati (controlla solo la validita' di base). Da riprovare a una versione nuova; l'idea utile e' il ciclo comando tipizzato + rilettura + confronto col riferimento |
 | RGB MoCap | Non installato; uso approvato il 2026-12-16 | Prima: licenze di SMPL-X e MANO, poi ok all'installazione (regola 6); prova nel prompt 3 |
 | Git, Git LFS, Node, Python 3.14, ffmpeg, yt-dlp, winget | Presenti | |
 | Spazio libero | D: circa 170 GB dopo le installazioni | Tutto il gamedev resta su D: (R: escluso, F: solo giochi) |
@@ -38,7 +38,7 @@ Stato verificato il 2026-12-12; decisioni dallo studio dei video di Stefan aggiu
 3. Viene scritto `.mcp.json` nella cartella del progetto Unreal, endpoint `http://127.0.0.1:8000/mcp`.
 4. Avviare Claude Code da quella cartella con l'editor aperto.
 
-**Provato il 2026-12-12 con la 5.9.0:** i plugin Unreal MCP (`ModelContextProtocol`) e All Toolsets sono attivi di default, quindi i passi 1–3 non servono. Aprendo il progetto di prova `_sandbox/PipelineTest/07_progetti/unreal/PipelineTest` il server `unreal-mcp` ha risposto su `http://127.0.0.1:8000/mcp` dopo circa 20 secondi. Espone 4 strumenti "contenitore" (`list_toolsets`, `describe_toolsets`, `describe_tools`, `call_tool`) attraverso cui si raggiungono i toolset veri (attori del livello, Widget Blueprint, PCG, World Partition, input sui widget…). In `D:\ai\GIOCHI\.mcp.json` è registrato come server `unreal`: funziona solo con l'editor aperto.
+**Provato il 2026-12-12 con la 5.9.0:** i plugin Unreal MCP (`ModelContextProtocol`) e All Toolsets sono attivi di default, quindi i passi 1–3 non servono. Aprendo il progetto di prova `_sandbox/PipelineTest/07_progetti/unreal/PipelineTest` il server `unreal-mcp` ha risposto su `http://127.0.0.1:8000/mcp` dopo circa 20 secondi. Espone 4 strumenti "contenitore" (`list_toolsets`, `describe_toolsets`, `describe_tools`, `call_tool`) attraverso cui si raggiungono i toolset veri (attori del livello, Widget Blueprint, PCG, World Partition, input sui widget…). In `.mcp.json` nella radice del repository è registrato come server `unreal`: funziona solo con l'editor aperto.
 
 **Toolset provati sulla prova MetaHuman (2026-12-13):** `MetaHumanToolset` (crea, corpo, pelle, occhi), `FabToolset` (cerca, dettagli, installa; serve l accesso Fab dell utente), `IKRetargetEvaluationToolset.AutoGenerateRetargetAssets` (retargeter tra due mesh in un colpo), `AnimBlueprintDslToolset` e `BlueprintDslToolset` (grafici scritti come testo), `InputToolset.ApplyInput` (preme tasti nel PIE), `SceneCaptureToolset.CaptureGameViewport` (immagine del gioco), `WidgetFinder` + `WidgetExecutor` (cliccano pulsanti dell editor senza prendere schermo e mouse; helper `_tools/unreal_clic.py`). Il controllo dello schermo serve solo come ultima risorsa: i clic in background sull interfaccia Slate vengono rifiutati.
 
@@ -64,7 +64,7 @@ Stato al 2026-12-16: VibeUE letto, installato con l'ok dell'utente solo nella sa
 
 **Come si fa il confronto:** stesso compito su tutti e tre (un Blueprint interattivo da `metodo/07_interazione.md`, un materiale madre con istanza, un effetto Niagara piccolo), in `_sandbox`; si misurano passi riusciti, errori, tempo, token. Esito in una nota in `ricerca/` e la scelta qui, con data e motivo.
 
-**Esito della prova del 2026-12-16** (sandbox Faro, VibeUE ramo `5-9`, commit `e29c705` del 2026-12-15, copia in `D:\Strumenti\_scaricati\VibeUE_5-9`):
+**Esito della prova del 2026-12-16** (sandbox Faro, VibeUE ramo `5-9`, commit `e29c705` del 2026-12-15, copia in `<strumenti_esterni>\_scaricati\`):
 - **Lettura del codice:** nessun avvio di programmi esterni; rete solo dentro i suoi strumenti di ricerca web, terreno (vibeue.com, chiave) e anteprime Fab; all'avvio svuota solo `Saved/VibeUE/Screenshots` del progetto e prova la porta 8000 senza aprirla. Lo script di build del plugin non serve: basta `Build.bat <Progetto>Editor Win64 Development -Project=<.uproject>` (70 file, ~1 minuto, nessun errore).
 - **Toolset:** con VibeUE il server ne espone 155, di cui 30 suoi. Sul ramo 5-9 VibeUE ha già tolto tutto ciò che Epic copre e tiene solo le aggiunte.
 - **Blueprint con timeline** (luce che tremola): Epic 3 chiamate (Create, AddTimeline, scrittura del grafo in DSL con traccia e chiavi), 0 errori, ma il DSL non imposta loop né avvio automatico e non ha tracce vettore o colore. VibeUE 6 chiamate, 0 errori, loop, avvio automatico e interpolazione per chiave inclusi.
@@ -76,9 +76,9 @@ Stato al 2026-12-16: VibeUE letto, installato con l'ok dell'utente solo nella sa
 ## MCP di Blender (ufficiale Blender Lab)
 Fonte: https://www.blender.org/lab/mcp-server/ e https://projects.blender.org/lab/blender_mcp/wiki/Setup. Sono due pezzi:
 1. **Add-on dentro Blender** (`mcp-1.0.3.zip`, richiede Blender 5.1+): apre il collegamento dalla parte di Blender.
-2. **Server MCP** (sorgente clonato in `D:\gamedev-tools\blender_mcp`, avviato con `uv`): è quello che Claude Code lancia.
+2. **Server MCP** (sorgente clonato in una cartella fuori dal repository, avviato con `uv`): è quello che Claude Code lancia.
 
-Configurazione per Claude Code in `D:\ai\GIOCHI\.mcp.json` (non va su GitHub): comando `uv --directory D:\gamedev-tools\blender_mcp\mcp run blender-mcp`. Funziona solo con Blender aperto e add-on attivo.
+Configurazione per Claude Code in `.mcp.json` nella radice (non va su GitHub; modello in `.mcp.esempio.json`): comando `uv --directory <cartella del server>\mcp run blender-mcp`. Funziona solo con Blender aperto e add-on attivo.
 
 **Avvio:** `_tools\blender-mcp.ps1` apre Blender con `--online-mode`. L'add-on parte da solo (porta 9876) solo se Blender ha l'accesso online: il flag lo concede per quella sessione senza cambiare la preferenza permanente. Senza flag il server risponde "Cannot connect to Blender at localhost:9876".
 
@@ -111,7 +111,7 @@ Asset di prova: lanterna low poly in `_sandbox/PipelineTest`.
 | Unreal Canvas (5.9) | Generazione di immagini, video e mesh dentro l'editor | Sperimentale; usa le proprie chiavi API |
 
 ## Sicurezza
-- Le chiavi API non vanno mai in file dentro `D:\ai\GIOCHI`. Si tengono in variabili d'ambiente utente.
+- Le chiavi API non vanno mai in file dentro il repository. Si tengono in variabili d'ambiente utente.
 - I server MCP locali non hanno autenticazione: un agente collegato può lanciare generazioni a pagamento. Tenere attivi solo quelli in uso.
 
 ## Prova completa Faro: concept → Blender → Unreal (2026-12-13)
@@ -153,7 +153,7 @@ Sandbox `_sandbox/Faro`: stanza + 6 prop di contorno, dal GDD al personaggio che
 
 ## foil: UV automatiche da riga di comando (installato il 2026-12-14)
 - Cos e: `codepawl/foil`, open source, licenza MIT. Prende un OBJ a triangoli e lo restituisce con le UV: sceglie le cuciture (nelle pieghe e nei punti poco visibili), spiana le isole e le impacchetta in un atlante quadrato unico. Niente UDIM.
-- Dove sta: sorgente in `D:\Strumenti\foil` (revisione `0ab1d81` del 2026-12-11), programma in `D:\Strumenti\foil\target\release\foil.exe`. Rust 1.100.1 installato con winget in `D:\Strumenti\rust` (variabili utente `RUSTUP_HOME` e `CARGO_HOME`). Per ricompilare: `cargo build --release -p foil-cli --locked` dalla cartella del sorgente.
+- Dove sta: sorgente in `<strumenti_esterni>\foil` (revisione `0ab1d81` del 2026-12-11), programma in `<strumenti_esterni>\foil\target\release\foil.exe`. Rust 1.100.1 installato con winget in `<strumenti_esterni>\rust` (variabili utente `RUSTUP_HOME` e `CARGO_HOME`). Per ricompilare: `cargo build --release -p foil-cli --locked` dalla cartella del sorgente.
 - Uso: `foil.exe --input mesh.obj --output mesh_uv.obj --stats stat.json`. Opzioni: `--margin-px`, `--res`, `--sd-limit`, `--no-weld`.
 - Prova fatta (toro da 2048 triangoli piu un cubo): 36 millisecondi, 21 isole, coordinate tutte dentro 0-1, stesso numero di triangoli in uscita. Il toro esce come un isola grande messa in diagonale piu una decina di schegge; le facce del cubo come quadrati dritti.
 - Quando usarlo: mesh dei generatori 3D (triangoli sporchi) e pezzi irregolari, al posto dello Smart UV di Blender. Va bene per le mappe da bake. Per le texture piatte dipinte sul layout restano le UV costruite a mano: le isole di foil non sono allineate agli assi.
@@ -206,9 +206,7 @@ Elenco completo di ogni file di `_tools` (verificato il 2026-12-15; cancello, co
 Script citati sopra ma che non stanno in `_tools`: `crea_lanterna.py` e `ricostruisci_tutto.py` (esempio nella sandbox del Faro, non nel repository).
 
 ## Dati di questa installazione
-I percorsi cambiano da macchina a macchina: vedi AVVIO.md e _tools/macchina.esempio.json.
+I percorsi cambiano da macchina a macchina: ognuno li scrive nel suo `_tools/macchina.json` (modello `_tools/macchina.esempio.json`, vedi AVVIO.md); `<strumenti_esterni>` in questa pagina è la voce omonima. Dischi e PC di chi lavora stanno nel suo `CLAUDE.local.md` (regole 7 e 9).
 
-- **Dischi:** il gamedev sta su `D:`. `F:` solo giochi installati, `R:` escluso. Motore e cache fuori da `D:\ai`.
-- **Unreal:** sempre l'ultima versione stabile (5.9 a dicembre 2026), in `D:\EpicGames\UE_5.9`.
-- **PC:** RTX 4080 16 GB, Ryzen 7 9800X3D, 32 GB RAM. I modelli AI locali devono stare in 16 GB di VRAM.
+- **Unreal:** sempre l'ultima versione stabile (5.9 a dicembre 2026).
 - **Git LFS:** i file binari pesanti (immagini, 3D, Unreal, Substance, audio e video: l'elenco esatto e in `.gitattributes`) passano da LFS; git tiene solo un puntatore. Il testo ha sempre fine riga LF, tranne i `.ps1` (CRLF). Cache di Unreal, build e segreti sono esclusi dal repository; le cartelle vuote hanno un `.gitkeep`.

@@ -38,7 +38,7 @@ Secondo la proposta 17:
 - Il concept approvato autorizza solo la modellazione, mai Unreal (regola 16).
 
 ## Strumenti
-- `_tools/concept.py` (Nano Banana via API; chiave in `GEMINI_API_KEY`, mai dentro `D:\ai\GIOCHI`).
+- `_tools/concept.py` (Nano Banana via API; chiave in `GEMINI_API_KEY`, la propria, mai dentro il repository).
 - ComfyUI locale con LoRA per gioco: non installato, serve ok (regola 6); da usare solo quando lo stile è deciso (10-20 immagini approvate). [L]
 - `_docs/CONCEPT-MEMORIA.md` (opzioni di memoria, prezzi, struttura di `01_concept/`), `_docs/VOCABOLARIO-RESA.md`.
 

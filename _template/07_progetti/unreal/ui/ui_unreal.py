@@ -34,7 +34,10 @@ import unreal
 
 GIOCO = "__NOME_GIOCO__"
 RADICE = r"__RADICE_GIOCO__"
-LIBRERIA = r"D:\ai\GIOCHI\_libreria"    # font e asset comuni a tutti i giochi
+# font e asset comuni a tutti i giochi: _libreria della cartella madre, cercata risalendo dal gioco
+# (un livello per un gioco, due per una prova in _sandbox)
+LIBRERIA = next((p for p in (os.path.abspath(os.path.join(RADICE, *[".."] * n, "_libreria")) for n in (1, 2, 3))
+                 if os.path.isdir(p)), None)
 QUI = os.path.join(RADICE, "07_progetti", "unreal", "ui")
 STILE = json.load(open(os.path.join(RADICE, "07_progetti", "ui", "stile_ui.json"), encoding="utf-8"))
 UI = f"/Game/{GIOCO}/UI"

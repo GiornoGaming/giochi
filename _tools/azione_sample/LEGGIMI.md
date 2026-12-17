@@ -13,7 +13,7 @@ Tutto parte da un file JSON per azione, in `<gioco>/07_progetti/unreal/azioni/<a
    Copia le clip e tutte le loro dipendenze. Non tocca i file già presenti nel gioco.
 2. **Retarget, controlli e pose.** Nell'editor aperto, via MCP:
    ```
-   exec(open(r"D:/ai/GIOCHI/_tools/azione_sample/azione.py", encoding="utf-8").read())
+   exec(open(r"<RADICE>/_tools/azione_sample/azione.py", encoding="utf-8").read())
    await prepara(r"<azione>.json")
    ```
    I controlli vanno in `<azione>_esito/controlli.json` e confrontano fonte e personaggio: durata, bacino a fine clip, scivolata del piede appoggiato, root.

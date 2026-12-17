@@ -13,8 +13,9 @@ Uso:
                       [--formato 16:9] [--risoluzione 4K] [--modello ID] [--senza-bibbia]
     python concept.py --modelli        elenca i modelli immagine disponibili con la chiave
 
-Chiave API: variabile d'ambiente GEMINI_API_KEY. Se manca, viene letta dal file
-credenziali del progetto Merch. La chiave non va mai scritta dentro D:\\ai\\GIOCHI.
+Chiave API: la tua, nella variabile d'ambiente GEMINI_API_KEY. Se manca, dal file indicato in
+_tools/macchina.json ("file_chiave_gemini"), fuori dal repository. Nessuna chiave di riserva: ognuno usa la propria.
+La chiave non va mai scritta dentro il repository.
 Solo libreria standard: nessun pacchetto da installare.
 """
 

@@ -17,7 +17,7 @@ e, quando succedono:
 un arto il cui asse e' dentro l'oggetto lo compenetra di almeno il suo raggio.
 
 Uso:
-    exec(open(r"D:/ai/GIOCHI/_tools/collaudo/registro_collaudo.py", encoding="utf-8").read())
+    exec(open(r"<RADICE>/_tools/collaudo/registro_collaudo.py", encoding="utf-8").read())
     await costruisci()                        # crea o riscrive il componente
     aggancia("/Game/.../BP_Personaggio")      # lo aggiunge al personaggio (una volta)
     prepara(r"<gioco>/07_progetti/unreal/collaudo/azione_<nome>.json")   # col livello di prova aperto: punti, camere, aggancio

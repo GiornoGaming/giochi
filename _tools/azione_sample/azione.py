@@ -2,7 +2,7 @@
 # retarget, controlli, pose per il foglio, montage e tasto, partendo da un file di configurazione JSON.
 # Si esegue nell'editor Unreal aperto, via MCP (execute_python):
 #
-#   exec(open(r"D:/ai/GIOCHI/_tools/azione_sample/azione.py", encoding="utf-8").read())
+#   exec(open(r"<RADICE>/_tools/azione_sample/azione.py", encoding="utf-8").read())
 #   await prepara(r"<gioco>/07_progetti/unreal/azioni/<azione>.json")   # retarget + controlli + pose per il foglio
 #   ... foglio con _tools/animazione/strobo_appoggio.py, ok dell'utente ...
 #   await collega(r"<...>.json")                                         # montage, stato ABP, tasto nel personaggio

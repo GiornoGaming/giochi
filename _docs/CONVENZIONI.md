@@ -40,6 +40,12 @@ Ogni immagine o file che l'utente passa in chat per un gioco si salva in `<Gioco
 - Una prova di un gioco: `<Gioco>/08_test/report/AAAA-MM-GG_<argomento>.html`, immagini in `08_test/report/img/<argomento>/`. Una ricerca: `_docs/ricerca/<argomento>/` (solo in locale, regola 10).
 - Percorsi relativi e immagini accanto, come la bacheca: si deve poter pubblicare così com'è.
 
+## Percorsi nei documenti e negli script
+- Nessun percorso di una macchina nei file del repository: niente lettere di disco, cartelle utente, download.
+- `<RADICE>` nelle istruzioni d'uso è la cartella dove si è clonato il repository (quella con `CLAUDE.md`). Claude la sostituisce con il percorso vero prima di lanciare il comando.
+- Programmi e cartelle esterne si leggono da `_tools/macchina.json` (fuori da git); nei documenti si citano con il nome della voce, es. `<strumenti_esterni>`.
+- Chiavi: quelle di chi lavora, in una variabile d'ambiente o in un file fuori dal repository. Nessuna chiave di riserva.
+
 ## Work e publish
 | Tipo | Dove | Esempio |
 |---|---|---|

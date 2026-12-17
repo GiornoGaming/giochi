@@ -13,7 +13,7 @@ Parallelo VFX: e' il "break-up" che in un set digitale si fa con un displacement
 qui fatto sulla geometria perche' in gioco la sagoma contro luce e le ombre radenti leggono la mesh, non lo shader.
 
 Uso nel Blender aperto (MCP) o da riga di comando:
-    import sys; sys.path.insert(0, r"D:/ai/GIOCHI/_tools/geometria"); import imperfezioni as imp
+    import sys; sys.path.insert(0, r"<RADICE>/_tools/geometria"); import imperfezioni as imp
     ing = imp.ingombro(bpy.data.objects["Porta"])            # oppure imp.ingombro({"larghezza": 105.5, ...}, unita="cm")
     imp.apri_vano(muro, ing, gioco=0.01)                     # vano = asset + 1 cm per lato
     imp.superficie(muro, materiale="Intonaco", vani=[ing])   # griglia + rumore, smorzato agli spigoli dei vani

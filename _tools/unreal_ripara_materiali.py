@@ -5,7 +5,7 @@
 # "mancava il contrassegno di utilizzo"; il gioco fuori dall'editor puo mostrarlo grigio. Si corregge salvando il flag.
 #
 # Uso, editor aperto, via MCP execute_python:
-#   CARTELLA = "/Game/Faro"; exec(open(r"D:/ai/GIOCHI/_tools/unreal_ripara_materiali.py", encoding="utf-8").read()); esito
+#   CARTELLA = "/Game/Faro"; exec(open(r"<RADICE>/_tools/unreal_ripara_materiali.py", encoding="utf-8").read()); esito
 # Senza CARTELLA controlla tutto /Game. Ripete senza danni: tocca solo i materiali a cui manca qualcosa.
 import unreal
 

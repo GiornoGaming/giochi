@@ -3,7 +3,7 @@
 E' il controllo da mostrare all'utente prima di qualsiasi passaggio in Unreal (regola 16).
 
 Uso nel Blender aperto, con il modello in scena (unica mesh visibile in render):
-    p = r"D:/ai/GIOCHI/_tools/modello_da_concept/confronto_concept.py"
+    p = r"<RADICE>/_tools/modello_da_concept/confronto_concept.py"
     exec(compile(open(p, encoding="utf-8").read(), p, "exec"),
          {"CARTELLA": r"<cartella di lavoro con misure.json>", "USCITA": r"<foglio.png>"})
     aggiungere "GRIGIO": True per il controllo in grigio (prima di UV e texture)

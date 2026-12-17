@@ -1,6 +1,6 @@
 # Clic su un elemento dell'interfaccia di Unreal cercato per testo, senza prendere lo schermo.
 # Uso via MCP execute_python:
-#   TESTO = "Selezione"; FINESTRA = "MHC_Guardiano"; exec(open(r"D:/ai/GIOCHI/_tools/unreal_clic.py").read()); await clicca()
+#   TESTO = "Selezione"; FINESTRA = "MHC_Guardiano"; exec(open(r"<RADICE>/_tools/unreal_clic.py").read()); await clicca()
 # Usa i toolset WidgetFinder e WidgetExecutor dell'MCP di Unreal 5.9 (StartService va chiamato una volta per sessione).
 
 async def clicca(testo=None, finestra=None, indice=0, tipo=None):
