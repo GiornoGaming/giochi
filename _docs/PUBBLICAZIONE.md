@@ -12,8 +12,9 @@ I repository servono a chi segue il canale per partecipare **con i suoi strument
 - Commit con l'email privata di GitHub dell'account personale (`<id>+<utente>@users.noreply.github.com`), impostata nel repository.
 
 ## 2. Repository
-- **`GiornoGaming/giochi`**: metodo comune (`CLAUDE.md`, `AVVIO.md`, `_docs/` senza `ricerca/`, `_template/`, `_tools/`, `.claude/`, `_libreria/` con soli asset nostri o a licenza aperta). Ogni versione approvata del metodo prende un'etichetta `metodo-AAAA.MM.N`.
-- **`GiornoGaming/<NomeGioco>`**: un repository per gioco, con la cartella del gioco così com'è, più `README.md`, `LICENSE`, `LICENSE-ASSETS`, `CONTRIBUTING.md`, `.github/`, `METODO.txt` (etichetta del metodo con cui il gioco è stato provato), `00_design/TERZI.md`.
+- **`GiornoGaming/giochi`**: metodo comune (`CLAUDE.md`, `AVVIO.md`, `_docs/` senza `ricerca/`, `_template/`, `_tools/`, `.claude/`, `_libreria/` con soli asset nostri o a licenza aperta). Ogni versione approvata del metodo prende un'etichetta `metodo-AAAA.MM.N` (prima: `metodo-2026.12.1`). `nuovo-gioco.ps1` la scrive in `METODO.txt`; se dopo l'etichetta ci sono altri commit, scrive `metodo-AAAA.MM.N-<n>-g<commit>`.
+- **`GiornoGaming/<NomeGioco>`**: un repository per gioco, con la cartella del gioco così com'è, più `README.md`, `LICENSE`, `LICENSE-ASSETS`, `ATTRIBUZIONI.md`, `CONTRIBUTING.md`, `.github/` (modelli di PR, `CODEOWNERS`), `METODO.txt` (etichetta del metodo con cui il gioco è stato provato), `00_design/TERZI.md`, `.gitignore` e `.gitattributes` del gioco. Tutto questo sta in `_template/`; i due file di git stanno in `_template/_git/` per non agire dentro `giochi`, e `nuovo-gioco.ps1` li rinomina.
+- **Creazione:** `_tools/nuovo-gioco.ps1 -Nome <Nome>` prepara la cartella; con `-Repository` (solo su richiesta) fa `git init` su `main`, attiva LFS e l'hook dei controlli, avvisa se l'email di git non è quella privata di GitHub e **stampa** i comandi `gh repo create GiornoGaming/<Nome> --private …`, commit firmato e push, senza lanciarli.
 - **`GiornoGaming/game-sito`**: indice del sito, elenco dei giochi pubblicati (`giochi.json`), `wrangler.toml`, workflow di pubblicazione.
 - **Clone annidato.** Il gioco si clona dentro la cartella madre, che lo ignora grazie alla lista bianca di `.gitignore`. I rimandi `../CLAUDE.md` e `../_docs/` restano validi, Claude legge entrambi i `CLAUDE.md`, le skill funzionano. Il submodule è scartato. `avvio.ps1` avviserà se `METODO.txt` e l'etichetta sul disco non coincidono (da costruire).
   ```
@@ -69,7 +70,7 @@ I repository servono a chi segue il canale per partecipare **con i suoi strument
 ## 9. Passi per la prima bacheca online
 Prova con una copia ripulita del Faro in due repository **privati**, `faro-prova` e `game-sito`; pubblici solo dopo il collaudo.
 1. Utente: email privata attiva sull'account personale (GitHub › Settings › Emails).
-2. Claude: template del gioco (`.gitignore`, `.gitattributes` con eccezione `web/`, `LICENSE`, `LICENSE-ASSETS`, `CONTRIBUTING.md`, modelli di PR, `TERZI.md`, `METODO.txt`), etichetta del metodo.
+2. ~~Claude: template del gioco e etichetta del metodo~~ fatto il 2026-12-17 (`metodo-2026.12.1`).
 3. Claude: `bacheca.py --pubblica`, versioni web al cancello verde, controlli `licenze`, `lfs-peso`, `segreti`, ognuno con caso buono e cattivo; prova in locale a schermo.
 4. Claude: copia ripulita del Faro in una cartella di prova, misura del peso, elenco di ciò che resta fuori.
 5. Utente (o Claude con `gh`, dopo ok esplicito): i due repository privati.

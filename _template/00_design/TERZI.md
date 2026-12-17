@@ -1,0 +1,14 @@
+# Asset di terzi fuori dal repository — __NOME_GIOCO__
+
+Asset che il gioco usa ma che **non si possono ridistribuire** in un repository pubblico: Fab con licenza Standard (anche gratuiti), Megascans, Starter Content e Mannequin di Epic (`_docs/PUBBLICAZIONE.md`, 3). Non sono in questo repository: chi clona li scarica a parte, nella cartella indicata, con il proprio account.
+
+Ogni cartella della colonna "Cartella" ha la sua riga nel `.gitignore` del gioco, sotto "Contenuti di terzi". Un asset di terzi modificato si salva come asset nostro in `Content/__NOME_GIOCO__/`, e la modifica va nel repository; l'originale no.
+
+| Asset | Fonte (link) | Licenza | Versione o data | Cartella in `Content/` | Usato da |
+|---|---|---|---|---|---|
+| _nessuno per ora_ | | | | | |
+
+## Come si scaricano
+1. Fab: apri il link, "Aggiungi alla libreria", poi dal plugin Fab di Unreal o dal Launcher "Aggiungi al progetto" sul progetto del gioco.
+2. Controlla che la cartella creata in `Content/` sia quella della tabella.
+3. Apri il progetto: se mancano asset di questa tabella, Unreal segnala riferimenti mancanti (non è un errore del repository).

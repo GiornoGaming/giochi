@@ -1,0 +1,66 @@
+# .gitignore del repository del gioco (regola 10, _docs/PUBBLICAZIONE.md).
+# Modello: _template/_git/gitignore, copiato da _tools/nuovo-gioco.ps1.
+
+# --- Dati di macchina e segreti: mai su GitHub ---
+CLAUDE.local.md
+macchina.json
+.mcp.json
+.env
+.env.*
+credentials/
+*.key
+.claude/settings.local.json
+
+# --- Solo dell'utente, in locale ---
+# Registro di costi e tempi: lo scrive cancello.ps1 sul disco, non si pubblica
+00_design/COSTI.csv
+# File passati in chat e immagini di riferimento di terzi
+_inbox/
+00_design/riferimenti/
+# Bacheca: si rigenera (in locale con cancello.ps1, per il sito in CI)
+bacheca/
+
+# --- Unreal: cartelle rigenerate dal motore ---
+Binaries/
+Intermediate/
+Saved/
+DerivedDataCache/
+.vs/
+*.sln
+*.VC.db
+*.opensdf
+*.sdf
+*.suo
+
+# --- Contenuti di terzi non ridistribuibili (elenco e fonti in 00_design/TERZI.md) ---
+# Una riga per cartella, la stessa scritta in TERZI.md. Esempi:
+#   07_progetti/unreal/<NomeGioco>/Content/Fab/
+#   07_progetti/unreal/<NomeGioco>/Content/Megascans/
+#   07_progetti/unreal/<NomeGioco>/Content/Characters/Mannequins/
+#   07_progetti/unreal/<NomeGioco>/Content/StarterContent/
+
+# --- Prove e materiale pesante: restano sul disco ---
+07_progetti/blender/_prove/
+08_test/screenshot/
+08_test/ripristino/
+08_test/**/*.mp4
+08_test/**/*.mov
+06_audio/_scaricati/
+09_delivery/build/*
+!09_delivery/build/.gitkeep
+
+# --- Blender: salvataggi automatici ---
+*.blend1
+*.blend2
+*.blend@
+
+# --- Python ---
+__pycache__/
+*.pyc
+.venv/
+
+# --- Sistema ---
+Thumbs.db
+desktop.ini
+.DS_Store
+*.tmp

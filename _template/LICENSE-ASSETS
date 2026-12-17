@@ -1,0 +1,32 @@
+__NOME_GIOCO__ — licenza degli asset e dei documenti
+
+Copyright (c) 2026 GiornoGaming e contributori
+
+Asset e documenti di questo repository sono distribuiti con la licenza
+Creative Commons Attribuzione 4.0 Internazionale (CC BY 4.0):
+https://creativecommons.org/licenses/by/4.0/deed.it
+Testo legale: https://creativecommons.org/licenses/by/4.0/legalcode.it
+
+Cosa copre: modelli, texture, concept e tavole, animazioni, audio, interfaccia,
+contenuti di Unreal in Content/__NOME_GIOCO__/, documenti e schede.
+Il codice (script, Python, C++, Blueprint scritti come testo) e' sotto licenza
+MIT, nel file LICENSE.
+
+Cosa NON copre:
+- gli asset di terzi elencati in 00_design/TERZI.md, che non sono in questo
+  repository e restano sotto la licenza del loro autore;
+- gli asset di terzi con licenza aperta elencati in ATTRIBUZIONI.md, che
+  restano sotto la loro licenza.
+
+Attribuzione richiesta: "__NOME_GIOCO__ di GiornoGaming e contributori, CC BY 4.0",
+con un link a questo repository.
+
+Parte di questi asset e' fatta con strumenti di intelligenza artificiale
+(strumento, piano e data di ogni asset in 01_concept/PROMPT_LOG.md e nelle PR).
+
+---
+
+Asset and documents in this repository are licensed under Creative Commons
+Attribution 4.0 International (CC BY 4.0). Code is under the MIT license
+(LICENSE). Third-party assets listed in 00_design/TERZI.md and ATTRIBUZIONI.md
+are not covered.

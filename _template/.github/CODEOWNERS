@@ -1,0 +1,13 @@
+# Chi deve approvare (regola 10, _docs/PUBBLICAZIONE.md, 5).
+# Le parti che eseguono codice o danno istruzioni a Claude le rivede solo il proprietario,
+# leggendole nella pagina della PR prima di qualunque checkout.
+*                     @giorno-gaming
+/07_progetti/unreal/**/Source/    @giorno-gaming
+/07_progetti/unreal/**/Plugins/   @giorno-gaming
+/07_progetti/unreal/**/Config/    @giorno-gaming
+*.uproject            @giorno-gaming
+/.github/             @giorno-gaming
+/.claude/             @giorno-gaming
+CLAUDE.md             @giorno-gaming
+*.py                  @giorno-gaming
+*.ps1                 @giorno-gaming

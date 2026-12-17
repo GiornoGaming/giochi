@@ -2,10 +2,12 @@
 
 Regole comuni in `../CLAUDE.md`, metodo in `../_docs/`. Qui solo ciò che vale per questo gioco.
 
+Se il gioco ha un suo repository, è clonato dentro la cartella madre (`giochi`) e la versione del metodo con cui è provato sta in `METODO.txt`. Licenze, PR e bacheca pubblica: `../_docs/PUBBLICAZIONE.md`.
+
 ## Stato
 In `STATO.md`: fase, ultimo passaggio approvato, prossimo, asset. La cronaca va in `DIARIO.md`. Creato: __DATA__.
 
-Costi e tempi per asset e passaggio: una riga in `00_design/COSTI.csv` a ogni cancello chiuso.
+Costi e tempi per asset e passaggio: una riga in `00_design/COSTI.csv` a ogni cancello chiuso. Il file resta solo in locale: è nel `.gitignore` del gioco e non va mai nella bacheca pubblica (`../_docs/PUBBLICAZIONE.md`).
 
 ## Il gioco in due frasi
 _da scrivere_
@@ -24,7 +26,8 @@ _da scrivere_
 | `08_test` | Scene e livelli di prova, esiti dei cancelli, report delle prove (`report/`) |
 | `09_delivery` | Build, trailer, materiale store e stampa |
 | `_inbox` | File passati in chat, con data, e il loro `INDICE.md` |
-| `bacheca` | Vista d'insieme generata da `_tools/bacheca.ps1`: non si modifica a mano |
+| `bacheca` | Vista d'insieme generata da `_tools/bacheca.ps1`: non si modifica a mano, non va nel repository |
+| `.github` | Modelli di PR e `CODEOWNERS`, per il repository pubblico |
 
 ## Regole specifiche
 _nessuna per ora_
