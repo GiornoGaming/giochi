@@ -49,6 +49,22 @@ try:
 except ImportError:
     IN_UNREAL = False
 
+
+def percorsi_relativi(dato, da):
+    """Percorsi assoluti -> relativi al gioco, prima di scrivere un esito (_tools/percorsi.py, cercato risalendo da 'da')."""
+    partenze = [os.path.dirname(os.path.abspath(__file__))] if "__file__" in globals() else []
+    for c in partenze + [os.path.abspath(da)]:
+        while c != os.path.dirname(c):
+            strumenti = c if os.path.basename(c) == "_tools" else os.path.join(c, "_tools")
+            if os.path.isfile(os.path.join(strumenti, "percorsi.py")):
+                import sys as _sys
+                if strumenti not in _sys.path:
+                    _sys.path.insert(0, strumenti)
+                import percorsi
+                return percorsi.ripulisci(dato)
+            c = os.path.dirname(c)
+    return dato
+
 # ---------------------------------------------------------------- SOGLIE (avvisi)
 SOGLIE = {
     "sospeso_cm": 0.5,            # sostegno piu' lontano di cosi' dal punto piu' basso: l'oggetto non appoggia
@@ -563,7 +579,7 @@ if IN_UNREAL:
         c = esito["conteggi"]
         esito["avvisi"] = c["sospesi"] + c["affondati_nel_sostegno"] + c["compenetrazioni_segnalate"] + c["punti_del_giro_non_liberi"] + c["vani_non_giusti"]
         esito["esito"] = "verde" if esito["avvisi"] == 0 else "avvisi"
-        json.dump(esito, open(os.path.join(cartella, "esito.json"), "w", encoding="utf-8"), indent=1, ensure_ascii=False)
+        json.dump(percorsi_relativi(esito, cartella), open(os.path.join(cartella, "esito.json"), "w", encoding="utf-8"), indent=1, ensure_ascii=False)
         return {"cartella": cartella, "secondi": esito["secondi"], "conteggi": c, "esito": esito["esito"],
                 "sospesi": sospesi, "affondati": affondati, "compenetrazioni": [(x["a"], x["b"], x["profondita_cm"]) for x in compen]}
 

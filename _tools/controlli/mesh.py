@@ -24,6 +24,22 @@ import traceback
 import bmesh
 import bpy
 
+
+def percorsi_relativi(dato, da):
+    """Percorsi assoluti -> relativi al gioco, prima di scrivere un esito (_tools/percorsi.py, cercato risalendo da 'da')."""
+    partenze = [os.path.dirname(os.path.abspath(__file__))] if "__file__" in globals() else []
+    for c in partenze + [os.path.abspath(da)]:
+        while c != os.path.dirname(c):
+            strumenti = c if os.path.basename(c) == "_tools" else os.path.join(c, "_tools")
+            if os.path.isfile(os.path.join(strumenti, "percorsi.py")):
+                import sys as _sys
+                if strumenti not in _sys.path:
+                    _sys.path.insert(0, strumenti)
+                import percorsi
+                return percorsi.ripulisci(dato)
+            c = os.path.dirname(c)
+    return dato
+
 VERSIONE = 1
 
 # Soglie e livelli. Per trasformare un avviso in blocco si cambia qui, e si scrive in CANCELLI.md.
@@ -210,7 +226,7 @@ def esegui(argomenti):
         esito.update({"esito": "errore", "errore": f"{type(errore).__name__}: {errore}",
                       "traccia": traceback.format_exc()})
         codice = 2
-    testo = json.dumps(esito, ensure_ascii=False, indent=2)
+    testo = json.dumps(percorsi_relativi(esito, os.path.dirname(os.path.abspath(a.uscita or a.file))), ensure_ascii=False, indent=2)
     if a.uscita:
         os.makedirs(os.path.dirname(os.path.abspath(a.uscita)), exist_ok=True)
         with open(a.uscita, "w", encoding="utf-8") as f:

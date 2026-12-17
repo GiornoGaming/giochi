@@ -45,9 +45,15 @@ DerivedDataCache/
 08_test/ripristino/
 08_test/**/*.mp4
 08_test/**/*.mov
+# log delle prove: pesanti e pieni di percorsi della macchina; l'esito .json/.md basta
+*.log
 06_audio/_scaricati/
 09_delivery/build/*
 !09_delivery/build/.gitkeep
+
+# --- Analisi intermedie (fuori dalla bacheca, piene di percorsi della macchina) ---
+07_progetti/**/_confronto/
+07_progetti/**/_analisi/
 
 # --- Blender: salvataggi automatici ---
 *.blend1

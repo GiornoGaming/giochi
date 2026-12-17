@@ -34,7 +34,7 @@ I repository servono a chi segue il canale per partecipare **con i suoi strument
 
 ## 4. Binari e LFS
 - **Strada A:** sorgenti (`.blend`, `.uasset`, `.umap`, immagini a piena risoluzione) in GitHub LFS; budget di GitHub a 0 $ (oltre la quota LFS si blocca fino al primo del mese, nessun addebito). Quota gratuita: 10 GiB di spazio e 10 GiB di banda al mese, consumate anche da fork e Actions.
-- **Versioni web della bacheca in git normale**, fuori da LFS (eccezione in `.gitattributes` per le cartelle `web/`): la pubblicazione non consuma banda LFS. Le produce il cancello verde, non le prove.
+- **Versioni web della bacheca in git normale**, fuori da LFS (ultima regola del `.gitattributes` del gioco, `**/web/**`): la pubblicazione non consuma banda LFS. Stanno in `<gioco>/web/`, che ricalca i percorsi delle sorgenti (`web/01_concept/props/sedia_it02.jpg`), JPG a 1200 px. Le scrive `bacheca.py --web`, che `cancello.ps1` lancia solo a cancello verde.
 - **Repository snello, sotto i 3 GB.** Dentro: pubblicati, `Content/<Gioco>/`, `Config/`, `.uproject`, concept con iterazioni, un solo `.blend` per asset approvato (compresso), esiti dei cancelli, report. Fuori: cartelle rigenerate di Unreal, build, contenuti di terzi, prove di Blender, `08_test/screenshot` e `ripristino`, video delle prove, `_inbox`, `00_design/riferimenti`, `06_audio/_scaricati`, `00_design/COSTI.csv`.
 - **Clone leggero** per chi collabora: `GIT_LFS_SKIP_SMUDGE=1`, poi `git lfs pull --include "<file dell'asset>"` (script `_tools/clona-gioco.ps1` da costruire).
 - **File non unibili.** Fork: un proprietario per asset, con la issue "Prendo in carico: <codice>". Fidati: `lockable` in `.gitattributes` e `git lfs lock` (da provare su GitHub e nel plugin Git di Unreal 5.9). Livelli con One File Per Actor.
@@ -42,7 +42,12 @@ I repository servono a chi segue il canale per partecipare **con i suoi strument
 
 ## 5. Pull request
 - **Modelli** in `.github/PULL_REQUEST_TEMPLATE/`: `asset.md` (codice da `ASSET_LIST.md`, passaggio, issue "in carico", strumento e piano, fonte e licenza dei file, triangoli contro il budget; allegati: esito del cancello in `08_test/cancelli/`, immagini del confronto), `codice.md` (cosa cambia, come si prova, se tocca `Source/`, `Plugins/`, `Config/`, `.uproject`; esito del collaudo), `documento.md` (scheda o regola toccata e perché). Una PR, una cosa; unione con squash.
-- **Controlli in Actions** (da costruire): `nomi`, `struttura`, `segreti` (chiavi, file privati, email, percorsi assoluti), `lfs-peso`, `licenze`, `cancello`, `mesh` (Blender 5.3.1 senza interfaccia, sempre con `--disable-autoexec`), `markdown`, `in-carico`, `dco`, e in `giochi` `prova-controlli`. Restano in locale, con esito allegato: tutto ciò che vuole Unreal, le prove a schermo, i revisori.
+- **Controlli già scritti** (si lanciano a mano o dal workflow; ognuno ha `--prova` con caso buono e cattivo, dentro `prova_controlli.ps1`):
+  - `_tools/controlli/segreti.py <repository>`: file privati (`CLAUDE.local.md`, `macchina.json`, `.mcp.json`, `.env`, chiavi, `COSTI.csv`), chiavi e token, email non private, percorsi di una macchina. Ammessi i percorsi di sistema e d'esempio; una riga con `segreti: ok` si salta (solo casi di prova);
+  - `_tools/controlli/licenze.py <gioco>`: licenze, `ATTRIBUZIONI.md` e `TERZI.md` presenti; contenuti di terzi (Fab, Megascans, Starter Content, Mannequin, cartelle di `TERZI.md`) bloccati; cartelle di `TERZI.md` assenti dal `.gitignore` segnalate;
+  - `_tools/controlli/lfs_peso.py <repository> [--limite-gb 3]`: binari fuori da LFS, versioni web in LFS, file oltre 100 MB fuori da LFS o 2 GB in LFS, LFS oltre il limite. Funziona anche su un checkout senza LFS.
+  Guardano i file che andrebbero su GitHub (`git ls-files -co --exclude-standard`); codice 0 verde, 1 rosso, 2 errore.
+- **Controlli in Actions** (workflow da costruire): `nomi`, `struttura`, `segreti` (chiavi, file privati, email, percorsi assoluti), `lfs-peso`, `licenze`, `cancello`, `mesh` (Blender 5.3.1 senza interfaccia, sempre con `--disable-autoexec`), `markdown`, `in-carico`, `dco`, e in `giochi` `prova-controlli`. Restano in locale, con esito allegato: tutto ciò che vuole Unreal, le prove a schermo, i revisori.
 - **Sicurezza.**
   1. Le PR dai fork girano con `pull_request`, senza segreti. Mai `pull_request_target` con il codice della PR. La pubblicazione gira solo con `push` su `main`, nell'ambiente `produzione`.
   2. Blender sempre con `--disable-autoexec`; "Auto Run Python Scripts" spento.
@@ -50,7 +55,9 @@ I repository servono a chi segue il canale per partecipare **con i suoi strument
 - **Ruleset su `main`:** PR obbligatoria, controlli verdi, revisione del proprietario del codice per le parti sensibili, niente push forzati né cancellazioni, storia lineare. `GiornoGaming` è un'organizzazione: coda di unione e CODEOWNERS per squadre disponibili nei repository pubblici.
 
 ## 6. Bacheca pubblica
-- `_tools/bacheca.py --pubblica` (da costruire) a ogni unione su `main`. Contiene: stato, diario, decisioni, iterazioni dei concept con quelle scartate e il motivo, per ogni asset concept, tavola, viste fisse del modello (fronte, lato, retro, 3/4, stessa camera e luce del foglio di confronto), grigio e texture, catture in gioco, numeri del cancello, licenza, strumenti usati, chi ha contribuito (nome utente GitHub, mai l'email), chi l'ha in carico.
+- `python _tools/bacheca.py <gioco> --pubblica <uscita>` a ogni unione su `main`. Legge le immagini solo da `web/` (le sorgenti possono essere puntatori LFS), lascia fuori la vista dei costi e i report di `08_test/report`, elenca le immagini senza versione web. Contiene: stato, diario, decisioni, iterazioni dei concept con quelle scartate e il motivo, per ogni asset concept, tavola, viste fisse del modello (fronte, lato, retro, 3/4, stessa camera e luce del foglio di confronto), grigio e texture, catture in gioco, numeri del cancello, licenza, strumenti usati, chi ha contribuito (nome utente GitHub, mai l'email), chi l'ha in carico.
+- **Crediti e soldi solo in `00_design/COSTI.csv`** (decisione dell'utente del 2026-12-17). `DIARIO.md`, `DECISIONI.md`, `STATO.md`, `GDD.md`, `STYLE_BIBLE.md` e `01_concept/PROMPT_LOG.md` dicono cosa si è fatto e con quale strumento e piano (es. "Tripo, piano Pro"), mai quanti crediti, dollari o euro si sono spesi: quei documenti vanno nella bacheca pubblica, `COSTI.csv` no. `bacheca.py --pubblica` elenca le righe che li nominano ancora.
+- Catture in gioco: `08_test/screenshot/` resta fuori dal repository; la bacheca pubblica le prende da `web/08_test/screenshot/`.
 - Non contiene: `COSTI.csv` in nessuna forma, `_inbox`, riferimenti di terzi, immagini del negozio Fab, percorsi locali.
 - **Niente visore 3D né GLB** nella bacheca pubblica. Il visore three.js (`_sandbox/Faro/08_test/visore_threejs/`) resta per le revisioni locali.
 
@@ -71,8 +78,8 @@ I repository servono a chi segue il canale per partecipare **con i suoi strument
 Prova con una copia ripulita del Faro in due repository **privati**, `faro-prova` e `game-sito`; pubblici solo dopo il collaudo.
 1. Utente: email privata attiva sull'account personale (GitHub › Settings › Emails).
 2. ~~Claude: template del gioco e etichetta del metodo~~ fatto il 2026-12-17 (`metodo-2026.12.1`).
-3. Claude: `bacheca.py --pubblica`, versioni web al cancello verde, controlli `licenze`, `lfs-peso`, `segreti`, ognuno con caso buono e cattivo; prova in locale a schermo.
-4. Claude: copia ripulita del Faro in una cartella di prova, misura del peso, elenco di ciò che resta fuori.
+3. ~~Claude: `bacheca.py --pubblica`, versioni web, controlli `segreti`, `licenze`, `lfs-peso`~~ fatto il 2026-12-17 (prova sul Faro: 158 immagini, 11 MB di versioni web).
+4. ~~Claude: copia ripulita del Faro~~ fatto il 2026-12-17 in `_sandbox/FaroProva/`: 1,5 GB in LFS, 33 MB in git, tre controlli verdi. Esiti dei cancelli con percorsi relativi dal 2026-12-17 (`_tools/percorsi.py`). Prima del repository vero: licenze "da verificare" di `TERZI.md` rilette a mano.
 5. Utente (o Claude con `gh`, dopo ok esplicito): i due repository privati.
 6. Claude: primo push e workflow, dopo ok.
 7. Utente: budget GitHub a 0 $, token Cloudflare, ambiente `produzione`, segreti.

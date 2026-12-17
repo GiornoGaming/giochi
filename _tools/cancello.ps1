@@ -14,7 +14,8 @@
 # I controlli della scheda che non hanno ancora uno script si registrano con -AMano 'Controllo|valore|si' (o no);
 # quelli non registrati finiscono in "Non verificato". Verde = nessun blocco e nessun controllo a mano bocciato.
 # Ogni esecuzione conta un giro. -Bocciature N registra le bocciature dell'utente (si sommano fino alla chiusura).
-# Alla fine rigenera la bacheca del gioco (_tools\bacheca.py); se non riesce lo dice e l'esito non cambia.
+# Alla fine rigenera la bacheca del gioco (_tools\bacheca.py); se il cancello e' verde scrive anche le versioni web
+# delle immagini in <gioco>\web\ (bacheca pubblica, _docs\PUBBLICAZIONE.md). Se non riesce lo dice e l'esito non cambia.
 # Codice di uscita: 0 verde, 1 rosso, 2 errore.
 param(
     [Parameter(Mandatory)][string]$Gioco,
@@ -233,7 +234,8 @@ if ($verde) { Write-Output "  Riga aggiunta a 00_design\COSTI.csv. Da fare a man
 # --- bacheca del gioco: si rigenera a ogni cancello; un suo errore non cambia l'esito ---
 try {
     $ErrorActionPreference = 'Continue'
-    $b = & python "$PSScriptRoot\bacheca.py" $cartella 2>&1
+    $argBacheca = @("$PSScriptRoot\bacheca.py", $cartella) + $(if ($verde) { @('--web') } else { @() })
+    $b = & python @argBacheca 2>&1
     if ($LASTEXITCODE -eq 0) { Write-Output "  $($b | Select-Object -Last 1)" } else { Write-Output "  Bacheca non rigenerata: $($b | Select-Object -Last 1)" }
 } catch { Write-Output "  Bacheca non rigenerata: $($_.Exception.Message)" }
 exit $(if ($verde) { 0 } else { 1 })

@@ -78,6 +78,8 @@ $codice = $LASTEXITCODE
 $righe = @(Get-Content $costi | Where-Object { $_ -match '^\d{4}-' })
 Esito 'cancello  caso buono: verde' ($codice -eq 0) "codice $codice"
 Esito 'cancello  caso buono: esito scritto' (Test-Path "$gioco\08_test\cancelli\SM_Buona_modellazione.md")
+$jsonMesh = Get-Content "$gioco\08_test\cancelli\SM_Buona_modellazione_mesh_fbx.json" -Raw -Encoding UTF8
+Esito 'cancello  caso buono: esito di mesh con percorsi relativi al gioco' ($jsonMesh -match '"file": "02_modelli/props/buona/SM_Buona.fbx"' -and $jsonMesh -notmatch '[A-Za-z]:\\\\') ($jsonMesh -split "`n" | Select-String '"file"' | Select-Object -First 1)
 Esito 'cancello  caso buono: una riga in COSTI.csv' ($righe.Count -eq 1 -and $righe[0] -match ',SM_Buona,modellazione,\d+,1,0,,,verde,') "$righe"
 
 Metti 'SM_Difetti' 'difetti' (Get-Date).AddDays(-1)
@@ -98,7 +100,19 @@ Esito 'imperfezioni  muro perfetto segnalato, muro con imperfezioni e vano dall'
 $codice = Lancia 'python' @("$strumenti\collaudo\collaudo_azione.py", '--prova')
 Esito 'collaudo_azione  log buono passa su tutti i criteri, log cattivo bocciato su tutti' ($codice -eq 0) "codice $codice"
 $codice = Lancia 'python' @("$strumenti\bacheca.py", '--prova')
-Esito 'bacheca  asset a posto con iterazioni ed esito, liste discordi segnalate, niente percorsi assoluti' ($codice -eq 0) "codice $codice"
+Esito 'bacheca  asset a posto con iterazioni ed esito, liste discordi segnalate, niente percorsi assoluti; pubblica senza costi ne'' report, solo da web/' ($codice -eq 0) "codice $codice"
+
+$codice = Lancia 'python' @("$strumenti\percorsi.py", '--prova')
+Esito 'percorsi  esiti con percorsi relativi al gioco, a <RADICE> o al solo nome' ($codice -eq 0) "codice $codice"
+
+# 6. controlli dei repository pubblici (_docs/PUBBLICAZIONE.md, 5): ognuno con il suo caso buono e cattivo (--prova)
+foreach ($c in @(
+        @('segreti', 'file privati, chiavi, email e percorsi di macchina bloccati; esempi e binari ammessi'),
+        @('licenze', 'licenze e TERZI.md presenti, contenuti di terzi nel repository bloccati'),
+        @('lfs_peso', 'binari fuori da LFS, web in LFS, file oltre i limiti e repository oltre 3 GB bloccati'))) {
+    $codice = Lancia 'python' @("$PSScriptRoot\$($c[0]).py", '--prova')
+    Esito "$($c[0])  $($c[1])" ($codice -eq 0) "codice $codice"
+}
 # scena_controllo.py gira solo dentro l'editor di Unreal: la sua prova e' "await prova()" via MCP (vedi il file)
 
 if ($Tieni) { Write-Output "Cartella tenuta: $tmp" } else { Remove-Item $tmp -Recurse -Force }

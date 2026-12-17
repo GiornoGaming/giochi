@@ -35,6 +35,22 @@ import sys
 import tempfile
 import time
 
+
+def percorsi_relativi(dato, da):
+    """Percorsi assoluti -> relativi al gioco, prima di scrivere un esito (_tools/percorsi.py, cercato risalendo da 'da')."""
+    partenze = [os.path.dirname(os.path.abspath(__file__))] if "__file__" in globals() else []
+    for c in partenze + [os.path.abspath(da)]:
+        while c != os.path.dirname(c):
+            strumenti = c if os.path.basename(c) == "_tools" else os.path.join(c, "_tools")
+            if os.path.isfile(os.path.join(strumenti, "percorsi.py")):
+                import sys as _sys
+                if strumenti not in _sys.path:
+                    _sys.path.insert(0, strumenti)
+                import percorsi
+                return percorsi.ripulisci(dato)
+            c = os.path.dirname(c)
+    return dato
+
 QUI = os.path.dirname(os.path.abspath(__file__))
 SOGLIE = {
     "scivolamento_cm_s_max": 5.0, "scivolamento_cm_per_passo_max": 2.0,
@@ -457,7 +473,7 @@ def concludi(config, log, piano, cfg, cartella):
     esito.update({"azione": cfg["nome"], "data": time.strftime("%Y-%m-%d %H:%M"), "livello": piano["livello"], "log": log,
                   "aggancio": piano["aggancio"], "raggio_cm": piano["raggio_cm"], "oggetto": piano["oggetto"],
                   "foto": [f for f in ("lato.png", "bassa.png") if os.path.exists(os.path.join(cartella, f))]})
-    json.dump(esito, open(os.path.join(cartella, "esito.json"), "w", encoding="utf-8"), indent=1, ensure_ascii=False)
+    json.dump(percorsi_relativi(esito, cartella), open(os.path.join(cartella, "esito.json"), "w", encoding="utf-8"), indent=1, ensure_ascii=False)
     open(os.path.join(cartella, "esito.md"), "w", encoding="utf-8").write(foglio(esito))
     print(foglio(esito))
     return 0 if esito["passa"] else 1

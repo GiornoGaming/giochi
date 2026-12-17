@@ -1,8 +1,16 @@
 """
 Bacheca del gioco: una pagina statica con una scheda per asset (_docs/CONVENZIONI.md, "Bacheca del gioco").
 
-    python _tools/bacheca.py <cartella del gioco>          scrive <gioco>/bacheca/index.html e bacheca/img/
-    python _tools/bacheca.py --prova                       prova interna (caso buono e cattivo), codice 0 se passa
+    python _tools/bacheca.py <cartella del gioco>                      scrive <gioco>/bacheca/index.html e bacheca/img/
+    python _tools/bacheca.py <cartella del gioco> --web                in piu' scrive le versioni web in <gioco>/web/
+    python _tools/bacheca.py <cartella del gioco> --pubblica <uscita>  bacheca pubblica in <uscita>/ (per il sito)
+    python _tools/bacheca.py --prova                                   prova interna (caso buono e cattivo), codice 0 se passa
+
+Versioni web (_docs/PUBBLICAZIONE.md, 4 e 6): ogni immagine usata dalla bacheca, ridotta a 1200 px JPG, in
+<gioco>/web/<stesso percorso>.jpg. Le scrive --web, che cancello.ps1 passa quando il cancello e' verde; stanno in
+git normale, fuori da LFS (.gitattributes del gioco), cosi' il sito si costruisce senza scaricare i file LFS.
+--pubblica legge le immagini SOLO da web/ (le sorgenti possono essere puntatori LFS) e lascia fuori i costi
+(COSTI.csv mai pubblico) e i report di 08_test/report; le immagini senza versione web restano fuori e si elencano.
 
 Legge STATO.md (tabella "Asset"), 00_design/ASSET_LIST.md, 08_test/cancelli/<Asset>_<passaggio>.md e le immagini
 nei posti fissi della convenzione. Le immagini si copiano ridotte (1200 px, JPG) se c'e' Pillow, altrimenti
@@ -28,6 +36,25 @@ except ImportError:  # senza Pillow si copiano gli originali
     Image = None
 
 LATO = 1200
+MODO = "locale"          # locale | web | pubblica (lo imposta scrivi)
+SENZA_WEB = []           # in modo pubblica: immagini senza versione web, lasciate fuori
+# Crediti e soldi stanno solo in COSTI.csv (_docs/PUBBLICAZIONE.md, 6): --pubblica elenca le righe dei testi pubblici che li nominano
+TESTI_PUBBLICI = ("DIARIO.md", "STATO.md", "00_design/DECISIONI.md", "00_design/GDD.md", "01_concept/STYLE_BIBLE.md", "01_concept/PROMPT_LOG.md")
+SPESA = re.compile(r"\d[\d.,]*\s*(crediti|credits|\$|usd|€|euro|dollari)(?![A-Za-z])|[\$€]\s*\d|\bspes[aoie]\b[^.|]*\d", re.I)
+
+
+def spese_nei_testi(gioco):
+    """[(file, riga, estratto)] delle righe dei testi pubblici che nominano crediti o soldi spesi."""
+    trovate = []
+    for rel in TESTI_PUBBLICI:
+        p = os.path.join(gioco, rel)
+        if not os.path.isfile(p):
+            continue
+        for n, riga in enumerate(open(p, encoding="utf-8"), 1):
+            m = SPESA.search(riga)
+            if m:
+                trovate.append((rel, n, riga[max(0, m.start() - 30):m.end() + 10].strip()))
+    return trovate
 ULTIME = 8
 IMMAGINI = (".png", ".jpg", ".jpeg", ".webp")
 ESCLUSE = ("_analisi", "_giro", "_pose", "_confronto", "_bozza")
@@ -150,15 +177,38 @@ def immagini_asset(gioco, cartelle, prefissi):
             render += [f for f in glob.glob(os.path.join(d, "*")) if re.match(r"(foglio|confronto)_", os.path.basename(f))]
         schermate = os.path.join(gioco, "08_test", "screenshot")
         gioco_img += glob.glob(os.path.join(schermate, c, "*")) + glob.glob(os.path.join(schermate, f"{c}_*"))
-    ultime = lambda lista: sorted({f for f in lista if f.lower().endswith(IMMAGINI) and os.path.isfile(f)},
-                                  key=os.path.getmtime)[-ULTIME:]
+        if MODO == "pubblica":
+            # 08_test/screenshot resta fuori dal repository: nel sito ci sono solo le versioni web.
+            # Si prendono da web/ e si rimettono al posto della sorgente (copia() ritrova la versione web).
+            web = os.path.join(gioco, "web", "08_test", "screenshot")
+            gioco_img += [os.path.join(schermate, os.path.relpath(f, web))
+                          for f in glob.glob(os.path.join(web, c, "*")) + glob.glob(os.path.join(web, f"{c}_*"))]
+    esiste = lambda f: os.path.isfile(f) or (MODO == "pubblica" and os.path.isfile(web_di(f, gioco)))
+    data = lambda f: os.path.getmtime(f) if os.path.isfile(f) else os.path.getmtime(web_di(f, gioco))
+    ultime = lambda lista: sorted({f for f in lista if f.lower().endswith(IMMAGINI) and esiste(f)}, key=data)[-ULTIME:]
     ordina = lambda d: {k: [f for _, f in sorted(v)] for k, v in sorted(d.items())}
     return ordina(concept), ordina(tavole), ultime(render), ultime(gioco_img)
 
 
+def web_di(sorgente, gioco):
+    """Versione web di un'immagine: <gioco>/web/<percorso relativo senza estensione>.jpg."""
+    return os.path.join(gioco, "web", os.path.splitext(os.path.relpath(sorgente, gioco))[0] + ".jpg")
+
+
 def copia(sorgente, gioco, uscita):
-    """Copia l'immagine in bacheca/img/ con un nome che ricalca il percorso relativo; restituisce il percorso web."""
+    """Copia l'immagine in bacheca/img/ con un nome che ricalca il percorso relativo; restituisce il percorso web.
+    In modo pubblica copia la versione web, o restituisce None se non c'e'."""
     rel = os.path.relpath(sorgente, gioco)
+    if MODO == "pubblica":
+        web = web_di(sorgente, gioco)
+        if not os.path.isfile(web):
+            SENZA_WEB.append(rel.replace("\\", "/"))
+            return None
+        nome = re.sub(r"[^A-Za-z0-9_.-]+", "_", os.path.splitext(rel)[0]) + ".jpg"
+        dest = os.path.join(uscita, "img", nome)
+        if not (os.path.isfile(dest) and os.path.getmtime(dest) >= os.path.getmtime(web)):
+            shutil.copy2(web, dest)
+        return "img/" + nome
     nome = re.sub(r"[^A-Za-z0-9_.-]+", "_", os.path.splitext(rel)[0]) + (".jpg" if Image else os.path.splitext(rel)[1].lower())
     dest = os.path.join(uscita, "img", nome)
     if not (os.path.isfile(dest) and os.path.getmtime(dest) >= os.path.getmtime(sorgente)):
@@ -175,6 +225,11 @@ def copia(sorgente, gioco, uscita):
                 im.save(dest, quality=85, optimize=True)
         else:
             shutil.copy2(sorgente, dest)
+    if MODO == "web":
+        web = web_di(sorgente, gioco)
+        if not (os.path.isfile(web) and os.path.getmtime(web) >= os.path.getmtime(dest)):
+            os.makedirs(os.path.dirname(web), exist_ok=True)
+            shutil.copy2(dest, web)
     return "img/" + nome
 
 
@@ -429,7 +484,7 @@ def leggi_azioni(gioco, uscita):
         dati = json.load(open(j, encoding="utf-8"))
         md = os.path.join(d, "esito.md")
         corpo = md_html(open(md, encoding="utf-8").read()) if os.path.isfile(md) else ""
-        foto = [copia(os.path.join(d, f), gioco, uscita) for f in dati.get("foto", []) if os.path.isfile(os.path.join(d, f))]
+        foto = [x for x in (copia(os.path.join(d, f), gioco, uscita) for f in dati.get("foto", []) if os.path.isfile(os.path.join(d, f))) if x]
         azioni.append({"nome": dati.get("azione", os.path.basename(d)[7:]), "data": dati.get("data", ""), "passa": bool(dati.get("passa")),
                        "livello": dati.get("livello", ""), "oggetto": (dati.get("oggetto") or {}).get("etichetta", ""),
                        "criteri": {k: bool(v.get("passa")) for k, v in (dati.get("criteri") or {}).items()},
@@ -444,7 +499,7 @@ def leggi_scene(gioco, uscita):
         if not os.path.isfile(j):
             continue
         dati = json.load(open(j, encoding="utf-8"))
-        immagini = [copia(f, gioco, uscita) for f in sorted(glob.glob(os.path.join(d, "*segnata*.png"))) or sorted(glob.glob(os.path.join(d, "*.png")))[:1]]
+        immagini = [x for x in (copia(f, gioco, uscita) for f in sorted(glob.glob(os.path.join(d, "*segnata*.png"))) or sorted(glob.glob(os.path.join(d, "*.png")))[:1]) if x]
         livello = dati.get("livello", os.path.basename(d)[6:]).split(".")[-1].split("/")[-1]
         scene.append({"livello": livello, "data": dati.get("data", ""), "esito": dati.get("esito", ""),
                       "conteggi": dati.get("conteggi") or {}, "avvisi": dati.get("avvisi", 0), "immagini": immagini})
@@ -631,6 +686,8 @@ window.addEventListener('hashchange',mostra);mostra();
 
 
 def figure(src, didascalia, ultima=False, originale=""):
+    if not src:
+        return ""
     classe = ' class="ultima"' if ultima else ""
     return (f'<figure{classe}><a href="{e(src)}" target="_blank"><img src="{e(src)}" alt="{e(didascalia)}" loading="lazy" '
             f'title="{e(originale)}"></a><figcaption>{e(didascalia)}</figcaption></figure>')
@@ -805,10 +862,19 @@ def menu_link(href, testo, n=None, pallino=None, cerca=None):
     return f'<a href="#{href}"{c}>{p}<span class="nome">{e(testo)}</span>{conta}</a>'
 
 
-def scrivi(gioco):
+def scrivi(gioco, modo="locale", uscita=None):
+    """modo: locale (bacheca/ del gioco), web (in piu' le versioni web), pubblica (in uscita, solo da web/)."""
+    global MODO
+    if modo == "web" and not Image:
+        raise RuntimeError("--web vuole Pillow (pip install pillow): senza, le versioni web sarebbero le immagini piene")
+    if modo == "pubblica" and not uscita:
+        raise RuntimeError("--pubblica vuole la cartella di uscita")
+    MODO = modo
+    SENZA_WEB.clear()
+    pubblica = modo == "pubblica"
     gioco = os.path.abspath(gioco)
     nome_gioco = os.path.basename(gioco)
-    uscita = os.path.join(gioco, "bacheca")
+    uscita = os.path.abspath(uscita) if pubblica else os.path.join(gioco, "bacheca")
     os.makedirs(os.path.join(uscita, "img"), exist_ok=True)
     usate_prima = set(os.listdir(os.path.join(uscita, "img")))
     if os.path.isdir(os.path.join(uscita, "report")):
@@ -821,7 +887,10 @@ def scrivi(gioco):
     etichette_cat = dict(CATEGORIE)
     stato_md = open(os.path.join(gioco, "STATO.md"), encoding="utf-8").read() if os.path.isfile(os.path.join(gioco, "STATO.md")) else ""
     azioni, scene = leggi_azioni(gioco, uscita), leggi_scene(gioco, uscita)
-    costi, documenti, report = leggi_costi(gioco), leggi_documenti(gioco), leggi_report(gioco, uscita)
+    # bacheca pubblica: COSTI.csv mai, report di prova no (_docs/PUBBLICAZIONE.md, 6)
+    costi = [] if pubblica else leggi_costi(gioco)
+    documenti = leggi_documenti(gioco)
+    report = [] if pubblica else leggi_report(gioco, uscita)
     cancelli = righe_cancelli(gioco, elenco, azioni, scene)
 
     # --- asset
@@ -842,7 +911,8 @@ def scrivi(gioco):
     verdi = sum(1 for r in cancelli if "t-ok" in r[3])
     contatori = "".join(f'<div class="cont"><b>{e(k)}</b><div class="v">{v}</div></div>' for k, v in (
         ("Asset", len(elenco)), ("Approvati", conta("approvato")), ("Attendono l'utente", conta("attende l'utente")),
-        ("Provvisori", conta("provvisorio")), ("Cancelli verdi", f"{verdi}/{len(cancelli)}"), ("Spesa registrata", f"{spesa:.2f} $")))
+        ("Provvisori", conta("provvisorio")), ("Cancelli verdi", f"{verdi}/{len(cancelli)}"))
+        + ((("Spesa registrata", f"{spesa:.2f} $"),) if not pubblica else ()))
     passi_griglia = PASSI + ["produzione"]
     righe_griglia = []
     for c in cat_presenti:
@@ -924,7 +994,7 @@ def scrivi(gioco):
     dettaglio = tabella(["Data", "Asset", "Passaggio", "Minuti", "Giri", "Bocc.", "Spesa $", "Esito", "Note"],
                         [tuple(e(r.get(k, "")) for k in ("data", "asset", "passaggio", "minuti", "giri", "bocciature_utente", "spesa_usd", "esito", "note")) for r in costi],
                         (3, 4, 5, 6))
-    v_costi = vista("costi", titolo_vista("Costi e tempi", "da 00_design/COSTI.csv")
+    v_costi = "" if pubblica else vista("costi", titolo_vista("Costi e tempi", "da 00_design/COSTI.csv")
                     + (f'<div class="pannello" style="margin-bottom:18px"><h3>Per asset</h3>{sintesi}</div><div class="pannello"><h3>Righe</h3>{dettaglio}</div>'
                        if costi else '<div class="pannello vuoto">Nessuna riga in COSTI.csv.</div>'))
 
@@ -934,7 +1004,7 @@ def scrivi(gioco):
                              if d["chiave"] == "stile" and bibbia_html else "")
                           + f'<div class="pannello doc">{d["html"]}</div>') for d in documenti)
     righe_report = [(e(r["data"]), f'<a href="{e(r["file"])}" target="_blank">{e(r["titolo"])}</a>') for r in report]
-    v_report = vista("report", titolo_vista("Report", "prove e ricerche, da 08_test/report")
+    v_report = "" if pubblica else vista("report", titolo_vista("Report", "prove e ricerche, da 08_test/report")
                      + (f'<div class="pannello">{tabella(["Data", "Report"], righe_report)}</div>' if report else '<div class="pannello vuoto">Nessun report.</div>'))
 
     # --- menu
@@ -949,11 +1019,11 @@ def scrivi(gioco):
                            for c, s in concept.items())
     menu = (f'<div class="gruppo menu primo">{menu_link("panoramica", "Panoramica")}</div>'
             f'<div class="gruppo menu"><div class="etic">Progetto</div>' + "".join(menu_link("doc-" + d["chiave"], d["titolo"]) for d in documenti)
-            + menu_link("report", "Report", len(report)) + '</div>'
+            + ("" if pubblica else menu_link("report", "Report", len(report))) + '</div>'
             f'<div class="gruppo menu"><div class="etic">Concept</div>{menu_concept}</div>'
             f'<div class="gruppo menu"><div class="etic">Produzione</div>{menu_link("asset", "Tutti gli asset", len(elenco))}{gruppi_asset}</div>'
             f'<div class="gruppo menu"><div class="etic">Gameplay e livelli</div>{menu_link("azioni", "Azioni", len(azioni))}{menu_link("scene", "Livelli", len(scene))}</div>'
-            f'<div class="gruppo menu"><div class="etic">Qualità</div>{menu_link("cancelli", "Cancelli", len(cancelli))}{menu_link("costi", "Costi e tempi", len(costi))}</div>')
+            f'<div class="gruppo menu"><div class="etic">Qualità</div>{menu_link("cancelli", "Cancelli", len(cancelli))}{"" if pubblica else menu_link("costi", "Costi e tempi", len(costi))}</div>')
 
     corpo = v_pano + v_doc + v_report + v_concept + v_asset + v_azioni + v_scene + v_cancelli + v_costi
     usate = set(re.findall(r'src="img/([^"]+)"', corpo))
@@ -977,7 +1047,7 @@ def scrivi(gioco):
 </aside>
 <main>
 {corpo}
-<footer>Pagina generata da <code>_tools/bacheca.py</code>: non si modifica a mano. Regole in <code>_docs/CONVENZIONI.md</code>, "Bacheca del gioco".</footer>
+<footer>{PIEDE_PUBBLICO if pubblica else PIEDE_LOCALE}</footer>
 </main>
 </div>
 <script>{JS}</script>
@@ -988,6 +1058,12 @@ def scrivi(gioco):
     with open(destinazione, "w", encoding="utf-8", newline="\n") as f:
         f.write(pagina)
     return destinazione, elenco
+
+
+PIEDE_LOCALE = ('Pagina generata da <code>_tools/bacheca.py</code>: non si modifica a mano. Regole in <code>_docs/CONVENZIONI.md</code>, '
+                '"Bacheca del gioco".')
+PIEDE_PUBBLICO = ('Bacheca di un gioco della serie "Creo il mio gioco in IA" di GiornoGaming, generata dal repository del gioco. '
+                  'Asset e documenti: CC BY 4.0. Codice: MIT. Parte del lavoro è fatta con strumenti di intelligenza artificiale.')
 
 
 # ---------------------------------------------------------------- prova
@@ -1017,9 +1093,9 @@ def prova():
             else:
                 open(os.path.join(g, f), "wb").write(b"\x89PNG\r\n\x1a\n")
         open(os.path.join(g, "00_design", "DECISIONI.md"), "w", encoding="utf-8").write(
-            "# Decisioni\n\n| Data | Decisione |\n|---|---|\n| 2026-12-16 | file in C:\\Users\\qualcuno\\segreto.txt |\n")
+            "# Decisioni\n\n| Data | Decisione |\n|---|---|\n| 2026-12-16 | file in C:\\Users\\qualcuno\\segreto.txt |\n")  # segreti: ok (caso di prova)
         os.makedirs(os.path.join(g, "08_test", "cancelli", "azione_seduta"))
-        json.dump({"azione": "seduta", "data": "2026-12-16 01:00", "passa": False, "log": "D:/percorso/di/macchina/gioco.log",
+        json.dump({"azione": "seduta", "data": "2026-12-16 01:00", "passa": False, "log": "D:/percorso/di/macchina/gioco.log",  # segreti: ok (caso di prova)
                    "criteri": {"raggio": {"passa": True}, "aggancio": {"passa": False}}, "foto": []},
                   open(os.path.join(g, "08_test", "cancelli", "azione_seduta", "esito.json"), "w", encoding="utf-8"))
         open(os.path.join(g, "00_design", "COSTI.csv"), "w", encoding="utf-8").write(
@@ -1046,6 +1122,35 @@ def prova():
             ("immagini ridotte", not Image or all(max(Image.open(os.path.join(g, "bacheca", "img", f)).size) <= LATO
                                                   for f in os.listdir(os.path.join(g, "bacheca", "img")))),
         ]
+        # versioni web e bacheca pubblica: le sorgenti diventano puntatori LFS (come nel sito, senza LFS),
+        # una versione web manca, COSTI.csv e report non devono comparire
+        scrivi(g, "web")
+        web = sorted(os.path.relpath(f, g).replace("\\", "/") for f in glob.glob(os.path.join(g, "web", "**", "*.jpg"), recursive=True))
+        for f in glob.glob(os.path.join(g, "0[178]_*", "**", "*.png"), recursive=True):
+            if "web" not in f.split(os.sep):
+                open(f, "w").write("version https://git-lfs.github.com/spec/v1\noid sha256:0\nsize 1\n")
+        shutil.rmtree(os.path.join(g, "08_test", "screenshot"))          # fuori dal repository: resta solo web/
+        os.remove(os.path.join(g, "web", "07_progetti", "blender", "props", "sedia", "render", "fronte.jpg"))
+        os.makedirs(os.path.join(g, "08_test", "report"))
+        open(os.path.join(g, "08_test", "report", "2026-12-16_prova.html"), "w", encoding="utf-8").write("<title>report privato</title>")
+        pub = os.path.join(t, "sito", "giocoprova")
+        pagina_pub, _ = scrivi(g, "pubblica", pub)
+        testo_pub = open(pagina_pub, encoding="utf-8").read()
+        immagini_pub = os.listdir(os.path.join(pub, "img"))
+        open(os.path.join(g, "DIARIO.md"), "w", encoding="utf-8").write(
+            "# Diario\n\n## 2026-12-16\n- Sedia da Tripo, spesi 40 crediti.\n- Concept a 0,04 $.\n- Tre iterazioni, la seconda approvata.\n")
+        spese = spese_nei_testi(g)
+        attese += [
+            ("crediti e soldi nei testi pubblici trovati, il resto no", [(r, n) for r, n, _ in spese] == [("DIARIO.md", 4), ("DIARIO.md", 5)]),
+            ("versioni web scritte per ogni immagine usata", len(web) == 5 and "web/01_concept/props/sedia_fronte_it02.jpg" in web),
+            ("pubblica: niente costi", 'id="v-costi"' not in testo_pub and "0.26" not in testo_pub and "Spesa" not in testo_pub),
+            ("pubblica: niente report", 'id="v-report"' not in testo_pub and "report privato" not in testo_pub),
+            ("pubblica: immagini solo dalle versioni web", len(immagini_pub) == 4 and SENZA_WEB == ["07_progetti/blender/props/sedia/render/fronte.png"]),
+            ("pubblica: cattura in gioco trovata in web/ senza la sorgente", any("screenshot" in x for x in immagini_pub)),
+            ("pubblica: niente percorsi assoluti", t not in testo_pub and not re.search(r"[A-Za-z]:[\\/]", testo_pub)),
+            ("pubblica: licenze nel piede", "CC BY 4.0" in testo_pub),
+            ("pubblica: diario e decisioni presenti", 'id="v-doc-decisioni"' in testo_pub),
+        ]
         for nome, ok in attese:
             print(("passa   " if ok else "NON PASSA ") + nome)
             if not ok:
@@ -1056,9 +1161,34 @@ def prova():
 if __name__ == "__main__":
     if len(sys.argv) > 1 and sys.argv[1] == "--prova":
         sys.exit(prova())
-    if len(sys.argv) != 2 or not os.path.isdir(os.path.join(sys.argv[1], "00_design")):
+    argomenti = sys.argv[1:]
+    modo, uscita = "locale", None
+    if "--web" in argomenti:
+        argomenti.remove("--web"); modo = "web"
+    if "--pubblica" in argomenti:
+        i = argomenti.index("--pubblica")
+        uscita = argomenti[i + 1] if i + 1 < len(argomenti) else None
+        del argomenti[i:i + 2]; modo = "pubblica"
+    if len(argomenti) != 1 or not os.path.isdir(os.path.join(argomenti[0], "00_design")) or (modo == "pubblica" and not uscita):
         print(__doc__)
         sys.exit(2)
-    pagina, elenco = scrivi(sys.argv[1])
+    try:
+        pagina, elenco = scrivi(argomenti[0], modo, uscita)
+    except RuntimeError as err:
+        print(f"Bacheca non scritta: {err}")
+        sys.exit(2)
     avvisi = sum(len(s["avvisi"]) for s in elenco)
-    print(f"Bacheca: {pagina} ({len(elenco)} asset, {avvisi} cose da sistemare){'' if Image else ' — Pillow assente: immagini copiate senza ridurle'}")
+    nota = "" if Image or modo == "pubblica" else " — Pillow assente: immagini copiate senza ridurle"
+    if modo == "web":
+        nota += ", versioni web aggiornate in web/"
+    if modo == "pubblica":
+        spese = spese_nei_testi(argomenti[0])
+        if spese:
+            nota += f", {len(spese)} righe dei testi pubblici nominano crediti o soldi (vanno solo in COSTI.csv)"
+            for rel, n, estratto in spese[:30]:
+                print(f"  spesa nel testo: {rel}:{n}: ...{estratto}...")
+    if modo == "pubblica" and SENZA_WEB:
+        nota += f", {len(SENZA_WEB)} immagini senza versione web lasciate fuori (si fanno con --web al cancello verde)"
+        for x in SENZA_WEB[:20]:
+            print(f"  senza versione web: {x}")
+    print(f"Bacheca{' pubblica' if modo == 'pubblica' else ''}: {pagina} ({len(elenco)} asset, {avvisi} cose da sistemare){nota}")

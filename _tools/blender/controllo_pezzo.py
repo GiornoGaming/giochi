@@ -37,6 +37,22 @@ import numpy as np
 from mathutils import Vector
 from mathutils.bvhtree import BVHTree
 
+
+def percorsi_relativi(dato, da):
+    """Percorsi assoluti -> relativi al gioco, prima di scrivere un esito (_tools/percorsi.py, cercato risalendo da 'da')."""
+    partenze = [os.path.dirname(os.path.abspath(__file__))] if "__file__" in globals() else []
+    for c in partenze + [os.path.abspath(da)]:
+        while c != os.path.dirname(c):
+            strumenti = c if os.path.basename(c) == "_tools" else os.path.join(c, "_tools")
+            if os.path.isfile(os.path.join(strumenti, "percorsi.py")):
+                import sys as _sys
+                if strumenti not in _sys.path:
+                    _sys.path.insert(0, strumenti)
+                import percorsi
+                return percorsi.ripulisci(dato)
+            c = os.path.dirname(c)
+    return dato
+
 VERSIONE = 1
 RADICE = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))) if "__file__" in globals() \
     else tempfile.gettempdir()  # senza __file__ (exec senza ns["__file__"]) le uscite di riserva vanno nella cartella temporanea
@@ -395,7 +411,7 @@ def controlla(nome, contesto=(), uscita=None, tavola=None, senza_viste=False, in
                                 for c, p, q in difetti[:20]],
                 "fogli": fogli}
     with open(os.path.join(uscita, f"{nome}_controllo.json"), "w", encoding="utf-8") as f:
-        json.dump(rapporto, f, indent=1, ensure_ascii=False)
+        json.dump(percorsi_relativi(rapporto, uscita), f, indent=1, ensure_ascii=False)
     rapporto["sintesi"] = {"esito": esito, "rosso": rosso, "avvisi": avvisi, "facce": dati["facce"],
                            "quota_quad": dati["quota_quad"], "da_guardare": rapporto["da_guardare"][:6],
                            "fogli": fogli}

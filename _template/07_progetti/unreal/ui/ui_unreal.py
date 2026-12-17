@@ -32,8 +32,25 @@ import json
 import os
 import unreal
 
+
+def percorsi_relativi(dato, da):
+    """Percorsi assoluti -> relativi al gioco, prima di scrivere un esito (_tools/percorsi.py, cercato risalendo da 'da')."""
+    partenze = [os.path.dirname(os.path.abspath(__file__))] if "__file__" in globals() else []
+    for c in partenze + [os.path.abspath(da)]:
+        while c != os.path.dirname(c):
+            strumenti = c if os.path.basename(c) == "_tools" else os.path.join(c, "_tools")
+            if os.path.isfile(os.path.join(strumenti, "percorsi.py")):
+                import sys as _sys
+                if strumenti not in _sys.path:
+                    _sys.path.insert(0, strumenti)
+                import percorsi
+                return percorsi.ripulisci(dato)
+            c = os.path.dirname(c)
+    return dato
+
 GIOCO = "__NOME_GIOCO__"
-RADICE = r"__RADICE_GIOCO__"
+# cartella del gioco: il progetto Unreal sta in <gioco>/07_progetti/unreal/<Gioco>/ (niente percorsi di macchina nel file)
+RADICE = os.path.abspath(os.path.join(unreal.Paths.convert_relative_path_to_full(unreal.Paths.project_dir()), "..", "..", ".."))
 # font e asset comuni a tutti i giochi: _libreria della cartella madre, cercata risalendo dal gioco
 # (un livello per un gioco, due per una prova in _sandbox)
 LIBRERIA = next((p for p in (os.path.abspath(os.path.join(RADICE, *[".."] * n, "_libreria")) for n in (1, 2, 3))
@@ -86,7 +103,7 @@ def salva(p):
 
 def scrivi_esito(nome, dati):
     with open(os.path.join(QUI, "esiti", nome + ".json"), "w", encoding="utf-8") as f:
-        json.dump(dati, f, indent=1, ensure_ascii=False, default=str)
+        json.dump(percorsi_relativi(dati, RADICE), f, indent=1, ensure_ascii=False, default=str)
 
 
 # --------------------------------------------------------------------------------------------------------
