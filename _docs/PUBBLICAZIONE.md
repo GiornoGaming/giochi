@@ -1,0 +1,84 @@
+# Pubblicazione: repository dei giochi, licenze, PR, sito, dirette
+
+Decisioni dell'utente del 2026-12-17, per la serie "Creo il mio gioco in IA": i giochi si fanno in diretta, ognuno con un repository pubblico, la community manda PR, la bacheca si pubblica su `game.giornogaming.it`. Regole dure: 6, 10 e 13 di `CLAUDE.md`. Dove questa pagina scrive "da costruire", lo strumento non esiste ancora.
+
+## 1. Principio
+I repository servono a chi segue il canale per partecipare **con i suoi strumenti, mai con quelli dell'utente**.
+- Nei repository non entra niente dell'utente: chiavi (Gemini, Tripo, Cloudflare, GitHub), file con credenziali, percorsi del PC, email, account, crediti, `COSTI.csv`.
+- Ogni strumento a pagamento si usa con la chiave di chi lavora, nella sua variabile d'ambiente o nel file indicato nel suo `_tools/macchina.json`. Senza chiave lo script si ferma: non esiste una chiave di riserva.
+- I concept si fanno con lo strumento che si vuole, anche a mano. Si dichiara lo strumento in `PROMPT_LOG.md`.
+- Nessun servizio di generazione o a pagamento nei workflow di GitHub.
+- Percorsi nei documenti: `<RADICE>` e le voci di `macchina.json` (`CONVENZIONI.md`, "Percorsi nei documenti e negli script").
+- Commit con l'email privata di GitHub dell'account personale (`<id>+<utente>@users.noreply.github.com`), impostata nel repository.
+
+## 2. Repository
+- **`GiornoGaming/giochi`**: metodo comune (`CLAUDE.md`, `AVVIO.md`, `_docs/` senza `ricerca/`, `_template/`, `_tools/`, `.claude/`, `_libreria/` con soli asset nostri o a licenza aperta). Ogni versione approvata del metodo prende un'etichetta `metodo-AAAA.MM.N`.
+- **`GiornoGaming/<NomeGioco>`**: un repository per gioco, con la cartella del gioco così com'è, più `README.md`, `LICENSE`, `LICENSE-ASSETS`, `CONTRIBUTING.md`, `.github/`, `METODO.txt` (etichetta del metodo con cui il gioco è stato provato), `00_design/TERZI.md`.
+- **`GiornoGaming/game-sito`**: indice del sito, elenco dei giochi pubblicati (`giochi.json`), `wrangler.toml`, workflow di pubblicazione.
+- **Clone annidato.** Il gioco si clona dentro la cartella madre, che lo ignora grazie alla lista bianca di `.gitignore`. I rimandi `../CLAUDE.md` e `../_docs/` restano validi, Claude legge entrambi i `CLAUDE.md`, le skill funzionano. Il submodule è scartato. `avvio.ps1` avviserà se `METODO.txt` e l'etichetta sul disco non coincidono (da costruire).
+  ```
+  git clone https://github.com/GiornoGaming/giochi
+  cd giochi
+  git clone https://github.com/GiornoGaming/<NomeGioco>
+  ```
+- **Accessi.** Collaboratori fidati: accesso in scrittura, rami nel repository, blocchi LFS. Community: fork e PR. Tutti entrano in `main` solo con una PR a controlli verdi; la unisce l'utente.
+- **Rami.** Un ramo per lavoro; l'unione in `main` con il messaggio "Unione di <ramo>: …" (come in `studio`). Lavori in parallelo in worktree.
+- **Dati di macchina.** Ognuno ha i suoi `CLAUDE.local.md`, `_tools/macchina.json`, `.mcp.json` (modelli `*.esempio.*`), fuori da git.
+
+## 3. Licenze
+- **Codice: MIT.** **Asset e documenti nostri: CC BY 4.0**, attribuzione "GiornoGaming e contributori". CC BY-SA e GPL no: non si combinano con i contenuti di Unreal.
+- **Contributi: DCO 1.1.** Ogni commit porta `Signed-off-by` (`git commit -s`); l'app DCO di GitHub blocca le PR senza firma. `CONTRIBUTING.md` dice che contributi e nome utente GitHub possono comparire nelle dirette e nei video.
+- **Asset di terzi.** Fab Standard (anche gratuiti, anche Megascans), Starter Content e Mannequin di Epic **mai in un repository pubblico** né come file scaricabile sul sito. Si elencano in `00_design/TERZI.md` (nome, link, licenza, versione, cartella di destinazione in `Content/`, chi li usa) e ognuno li scarica a parte; le loro cartelle stanno nel `.gitignore` del gioco. Una modifica a un asset di terzi si salva come asset nostro in `Content/<Gioco>/`. Fab con licenza CC-BY: ammessi, con `ATTRIBUZIONI.md`. Progetti d'esempio di Epic: fuori finché non si rilegge l'EULA completo.
+- **Asset generati.** Strumento, piano e data in `PROMPT_LOG.md` (concept) o nella PR (modelli). Tripo solo da piano a pagamento, privacy "Private"; i modelli del piano gratuito non si accettano. Gemini: termini del 23/03/2026, per utenti UE solo servizi a pagamento; immagini con SynthID. README e bacheca dichiarano "fatto con strumenti di IA".
+
+## 4. Binari e LFS
+- **Strada A:** sorgenti (`.blend`, `.uasset`, `.umap`, immagini a piena risoluzione) in GitHub LFS; budget di GitHub a 0 $ (oltre la quota LFS si blocca fino al primo del mese, nessun addebito). Quota gratuita: 10 GiB di spazio e 10 GiB di banda al mese, consumate anche da fork e Actions.
+- **Versioni web della bacheca in git normale**, fuori da LFS (eccezione in `.gitattributes` per le cartelle `web/`): la pubblicazione non consuma banda LFS. Le produce il cancello verde, non le prove.
+- **Repository snello, sotto i 3 GB.** Dentro: pubblicati, `Content/<Gioco>/`, `Config/`, `.uproject`, concept con iterazioni, un solo `.blend` per asset approvato (compresso), esiti dei cancelli, report. Fuori: cartelle rigenerate di Unreal, build, contenuti di terzi, prove di Blender, `08_test/screenshot` e `ripristino`, video delle prove, `_inbox`, `00_design/riferimenti`, `06_audio/_scaricati`, `00_design/COSTI.csv`.
+- **Clone leggero** per chi collabora: `GIT_LFS_SKIP_SMUDGE=1`, poi `git lfs pull --include "<file dell'asset>"` (script `_tools/clona-gioco.ps1` da costruire).
+- **File non unibili.** Fork: un proprietario per asset, con la issue "Prendo in carico: <codice>". Fidati: `lockable` in `.gitattributes` e `git lfs lock` (da provare su GitHub e nel plugin Git di Unreal 5.9). Livelli con One File Per Actor.
+- **Strada B, solo se la banda non basta:** spazio LFS su Cloudflare R2 con un servizio ponte in `.lfsconfig`, provato prima su un repository di test. Pacchetti dati di GitHub solo con ok (regola 6).
+
+## 5. Pull request
+- **Modelli** in `.github/PULL_REQUEST_TEMPLATE/`: `asset.md` (codice da `ASSET_LIST.md`, passaggio, issue "in carico", strumento e piano, fonte e licenza dei file, triangoli contro il budget; allegati: esito del cancello in `08_test/cancelli/`, immagini del confronto), `codice.md` (cosa cambia, come si prova, se tocca `Source/`, `Plugins/`, `Config/`, `.uproject`; esito del collaudo), `documento.md` (scheda o regola toccata e perché). Una PR, una cosa; unione con squash.
+- **Controlli in Actions** (da costruire): `nomi`, `struttura`, `segreti` (chiavi, file privati, email, percorsi assoluti), `lfs-peso`, `licenze`, `cancello`, `mesh` (Blender 5.3.1 senza interfaccia, sempre con `--disable-autoexec`), `markdown`, `in-carico`, `dco`, e in `giochi` `prova-controlli`. Restano in locale, con esito allegato: tutto ciò che vuole Unreal, le prove a schermo, i revisori.
+- **Sicurezza.**
+  1. Le PR dai fork girano con `pull_request`, senza segreti. Mai `pull_request_target` con il codice della PR. La pubblicazione gira solo con `push` su `main`, nell'ambiente `produzione`.
+  2. Blender sempre con `--disable-autoexec`; "Auto Run Python Scripts" spento.
+  3. `Source/`, `Plugins/`, `*.uproject`, `Config/`, `_tools/`, `.github/`, `.claude/`, `CLAUDE.md`: li rivede solo l'utente (CODEOWNERS), letti nella pagina della PR **prima** del checkout. Un `CLAUDE.md` o una skill da una PR diventano istruzioni per Claude.
+- **Ruleset su `main`:** PR obbligatoria, controlli verdi, revisione del proprietario del codice per le parti sensibili, niente push forzati né cancellazioni, storia lineare. `GiornoGaming` è un'organizzazione: coda di unione e CODEOWNERS per squadre disponibili nei repository pubblici.
+
+## 6. Bacheca pubblica
+- `_tools/bacheca.py --pubblica` (da costruire) a ogni unione su `main`. Contiene: stato, diario, decisioni, iterazioni dei concept con quelle scartate e il motivo, per ogni asset concept, tavola, viste fisse del modello (fronte, lato, retro, 3/4, stessa camera e luce del foglio di confronto), grigio e texture, catture in gioco, numeri del cancello, licenza, strumenti usati, chi ha contribuito (nome utente GitHub, mai l'email), chi l'ha in carico.
+- Non contiene: `COSTI.csv` in nessuna forma, `_inbox`, riferimenti di terzi, immagini del negozio Fab, percorsi locali.
+- **Niente visore 3D né GLB** nella bacheca pubblica. Il visore three.js (`_sandbox/Faro/08_test/visore_threejs/`) resta per le revisioni locali.
+
+## 7. Sito `game.giornogaming.it`
+- **Cloudflare Workers con asset statici**, sottodominio collegato come Custom Domain dal pannello (record DNS e certificato li crea Cloudflare; non creare un CNAME a mano). Limiti gratuiti: asset statici illimitati, 20.000 file per versione, 25 MiB per file.
+- **Struttura:** `/` indice dei giochi, `/<gioco>/` bacheca (minuscolo), `/<gioco>/img/`, `404.html`.
+- **Pubblicazione da `game-sito`:** parte dal `repository_dispatch` di un gioco a controlli verdi su `main`, dal pulsante "Run workflow" e ogni notte. Checkout di `game-sito`, di `giochi` all'etichetta del metodo, di ogni gioco senza LFS; `bacheca.py --pubblica`; controlli su link, pesi e percorsi; `cloudflare/wrangler-action@v4`.
+- **Se fallisce** resta online la versione precedente; il workflow apre una issue. **Rollback:** Cloudflare › Workers & Pages › `game-sito` › Deployments › Rollback, oppure `npx wrangler rollback <id>`.
+- **Segreti**, solo nell'ambiente `produzione` di `game-sito` limitato a `main`: `CLOUDFLARE_API_TOKEN` (modello "Edit Cloudflare Workers", solo l'account, con scadenza) e `CLOUDFLARE_ACCOUNT_ID`. Nei giochi solo `SITO_DISPATCH_TOKEN` (token a grana fine limitato a `game-sito`). Token, DNS e segreti li crea l'utente, mai in diretta.
+
+## 8. Dirette
+- **Si mostra:** chat, Blender e Unreal al lavoro, prove annunciate (`metodo/12_collaudo.md`), bacheca, PR della community lette su GitHub, esiti dei cancelli.
+- **Mai a schermo:** `CLAUDE.local.md`, `_tools/macchina.json`, `.mcp.json`, `.env`, file delle chiavi, variabili d'ambiente; pannelli di Cloudflare, GitHub (Settings, Billing, segreti, token), Google AI Studio, Tripo, email, gestore di password; login di `gh` e di ogni servizio; il primo checkout di una PR che tocca le parti sensibili.
+- **Come:** OBS con cattura per finestra, mai lo schermo intero; ritardo di 20–30 secondi; in diretta Claude non stampa né legge ad alta voce i file privati.
+- **Apertura e chiusura** con `_tools/diretta.ps1 -Apri|-Chiudi` (da costruire): pull, stato, PR aperte, asset in carico, ramo `diretta/AAAA-MM-GG`; alla chiusura cancello, bacheca, riga in `DIARIO.md`, commit, PR, pubblicazione.
+
+## 9. Passi per la prima bacheca online
+Prova con una copia ripulita del Faro in due repository **privati**, `faro-prova` e `game-sito`; pubblici solo dopo il collaudo.
+1. Utente: email privata attiva sull'account personale (GitHub › Settings › Emails).
+2. Claude: template del gioco (`.gitignore`, `.gitattributes` con eccezione `web/`, `LICENSE`, `LICENSE-ASSETS`, `CONTRIBUTING.md`, modelli di PR, `TERZI.md`, `METODO.txt`), etichetta del metodo.
+3. Claude: `bacheca.py --pubblica`, versioni web al cancello verde, controlli `licenze`, `lfs-peso`, `segreti`, ognuno con caso buono e cattivo; prova in locale a schermo.
+4. Claude: copia ripulita del Faro in una cartella di prova, misura del peso, elenco di ciò che resta fuori.
+5. Utente (o Claude con `gh`, dopo ok esplicito): i due repository privati.
+6. Claude: primo push e workflow, dopo ok.
+7. Utente: budget GitHub a 0 $, token Cloudflare, ambiente `produzione`, segreti.
+8. Claude: primo deploy su `game-sito.<account>.workers.dev`.
+9. Utente: Custom Domain `game.giornogaming.it`.
+10. Insieme: collaudo (HTTPS, bacheca, PR con errore che diventa rossa, deploy rotto che lascia online la versione precedente, rollback).
+11. Utente: rilettura di licenze e `TERZI.md`, poi repository pubblici, app DCO, ruleset.
+12. Collegamenti dall'app del canale (`src/config.ts`, chiave `gamesUrl`) e dal sito giornogaming.it, nelle loro chat.
+
+Studio completo con fonti, numeri e alternative: `_docs/ricerca/pubblicazione/2026-12-17_repository_pubblici_e_sito.html` (solo in locale).

@@ -1,6 +1,6 @@
 # --- Cosa va su GitHub: solo le cartelle comuni (lista bianca) ---
-# Test (_sandbox) e giochi restano in locale. Un gioco entra solo quando l'utente lo chiede, all'inizio del
-# progetto e con il suo nome: si aggiunge qui sotto una riga  !/NomeGioco/
+# Test (_sandbox) e giochi non entrano in questo repository. Un gioco pubblico ha il suo repository,
+# clonato qui dentro e ignorato da questa lista (regola 10, _docs/PUBBLICAZIONE.md): mai aggiungere !/NomeGioco/
 /*/
 !/_docs/
 !/_template/
