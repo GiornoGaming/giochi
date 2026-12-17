@@ -17,6 +17,8 @@ La versione lunga di questo file, com'era durante il collaudo (809 righe, con il
 | Gold | Build di rilascio | Pubblicata |
 | Post-lancio | Patch, aggiornamenti | — |
 
+**Tre passi, prima le librerie** (`CLAUDE.md`, "Come si lavora", 2026-12-17): idea e concept insieme alla community; dai concept agli asset, prima Fab poi nostri; gameplay e blocchi grigi (`metodo/00_prototipo.md`), prima Fab poi su misura. La catena dell'asset qui sotto vale solo per ciò che nelle librerie non c'è; il caso normale è una base di libreria modificata.
+
 Differenza principale rispetto al film: **il gameplay si prova prima della grafica**. Un prototipo brutto e divertente vale più di un ambiente bellissimo.
 
 ## 2. Catena dell'asset

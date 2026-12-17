@@ -1,5 +1,6 @@
 """
-Controllo di mesh per i cancelli (regola 20 e scheda 03, sezione E e Cancello d'uscita).
+Controllo di mesh per i cancelli (scheda 03, sezione E e Cancello d'uscita).
+La regola 20 sui quad e' tolta dal 2026-12-17: la quota di quad si misura e si scrive, senza soglia.
 Gira in Blender senza interfaccia su un file .blend o .fbx e scrive l'esito in JSON.
 
     blender -b --python _tools/controlli/mesh.py -- --file modello.blend --budget 600 --uscita esito.json
@@ -43,7 +44,7 @@ def percorsi_relativi(dato, da):
 VERSIONE = 1
 
 # Soglie e livelli. Per trasformare un avviso in blocco si cambia qui, e si scrive in CANCELLI.md.
-QUOTA_QUAD_MINIMA = 0.95      # [I] proposta dell'audit, mai tarata su un asset vero
+QUOTA_QUAD_MINIMA = 0.0       # nessuna soglia dal 2026-12-17 (regola 20 tolta): il numero resta nell'esito
 TOLLERANZA_SCALA = 0.001      # scala dell'oggetto: 1 +- questo valore
 TOLLERANZA_ORIGINE_M = 0.005  # 5 mm: lascia passare le imperfezioni della regola 19
 DIMENSIONE_MIN_M = 0.01       # sotto 1 cm o sopra 100 m la scala e' quasi certamente sbagliata

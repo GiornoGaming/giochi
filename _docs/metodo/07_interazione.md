@@ -5,6 +5,7 @@ Si legge quando un oggetto o un personaggio deve fare un'azione su comando del g
 Sigle: [P n] provato nella prova n; [L] letto e mai provato; [L Stefan] dallo studio dei video di Stefan 3D AI (`_docs/ricerca/stefan/`), non ancora provato da noi; [I] ipotesi.
 
 ## Ingressi richiesti
+Con i blocchi grigi (`00_prototipo.md`) un'azione si prova con il manichino e un blocco grigio, senza scheda e senza gli ingressi qui sotto. Questi valgono per l'azione di un personaggio nostro.
 - Scheda azione scritta prima, una per azione: `07_progetti/unreal/azioni/<azione>.json`, dal modello `_template/00_design/scheda_azione.json`. Senza scheda non si costruisce niente.
 - Il personaggio ha il suo ABP e la locomozione verde (scheda 06).
 - L'oggetto è un asset finito, con collisioni e un punto di aggancio.

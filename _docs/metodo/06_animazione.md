@@ -29,7 +29,7 @@ Sigle: [P n] provato nella prova n; [L] letto e mai provato; [L Stefan] dallo st
 6. **Collegamento.** Blend space con le velocità misurate sul piede in appoggio, non sul root. L'asse deve contenere tutti i campioni. Velocità massima del personaggio uguale a quella della clip. [P 3]
    - `force_root_lock` su ogni clip del blend space: la capsula muove, la clip cammina sul posto. [P 3]
 7. **Foot IK del manichino.** Nell'ABP convertito si scollega (`CR_Mannequin_FootIK`) su ogni personaggio con proporzioni diverse. Nelle clip ritargettate le ossa `ik_foot` restano a zero e il nodo inchioda i piedi. [P 3]
-8. **Etichetta.** Le clip convertite da un altro scheletro marcano l'asset "provvisorio" nello Stato finché non ci sono clip controllate sulle sue proporzioni. Scheletro e pesi sono sempre nostri.
+8. **Clip di libreria.** Le clip del manichino o convertite da un altro scheletro sono la base normale (regola 23, riscritta il 2026-12-17) e non rendono l'asset "provvisorio": decide il collaudo in gioco sulle proporzioni del personaggio.
 9. **Prima di ogni prova in gioco** (lista di controllo, nell'ordine) [P 3]:
    1. Finestra di gioco chiusa prima di salvare. Date dei `.uasset` più nuove dell'FBX. Registro senza `Error Code 32`.
    2. Se serve esserne sicuri: esportare da Unreal la mesh che usa e guardarla in Blender.
@@ -45,7 +45,7 @@ Ordine (decisione dell'utente del 2026-12-16, dopo la verifica delle licenze):
 3. **RGB MoCap solo con modelli che non usano SMPL-X né MANO.** Le licenze di SMPL-X e MANO (Max Planck) ammettono solo ricerca e progetti non commerciali e vietano di produrre materiale per un prodotto commerciale: le clip fatte con quei modelli non entrano in un gioco pubblico né in un video monetizzato. La licenza commerciale (Meshcapade, Max Planck) non si compra. Prima di installare: README e licenza del modello scelto nel Model Manager, ok dell'utente (regola 6). [L, licenze lette il 2026-12-16]
 4. Clip da testo (Kimodo.cpp, sotto), con la licenza dei pesi verificata.
 
-Tutte sono clip convertite: l'asset resta "provvisorio" finché non ha clip controllate sulle sue proporzioni (passo 8, regola 23).
+Tutte sono clip convertite: si giudicano nel collaudo in gioco (passo 8, regola 23).
 - **Video di riferimento generati.** Il movimento si può far generare a un modello video e passare al mocap (MetaHuman Animator o RGB MoCap senza SMPL-X). I video generati durano **almeno 3 secondi** e sono spesso **al rallentatore**: dopo il mocap si controlla la velocità (passo, durata del ciclo, velocità del piede) contro una clip di libreria dello stesso tipo e si riscala il tempo in Blender prima dell'import (passo 5). Il video si approva prima del mocap. [L Stefan]
 - **Kimodo.cpp tra le fonti di clip provvisorie,** solo dopo la verifica della licenza dei pesi. Clip da testo su CPU (o 2 GB di VRAM), circa 3 secondi in 5 minuti, GLB, niente dita. Codice Apache 2.0; i pesi SOMA v1.1 hanno la NVIDIA Open Model License e il modello di testo usa Llama 3 con termini propri: si legge la scheda ufficiale NVIDIA prima di usarlo in un gioco pubblico. Pesi circa 25 GB. Nota: `_docs/ricerca/stefan/2026-08-30_wknRD5g-vvk.md`. [L Stefan]
 - MotionBricks.cpp (locomozione generata in tempo reale): da seguire, non nel metodo.

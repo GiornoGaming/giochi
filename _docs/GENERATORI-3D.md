@@ -85,7 +85,7 @@ Si aggiungono circa 0,65 $ di Nano Banana per concept e viste di un personaggio.
 - texture di Tripo per il gioco;
 - segmentazione Auto su un modello già fatto: si genera direttamente a parti;
 - H3.5 per hard surface, che costa 15 crediti in più per lo stesso risultato. H3.5 serve solo per capelli, dettaglio organico fine e alte da cuocere dei pezzi ricchi;
-- auto rig e plugin per Blender: non necessari. **Smart Mesh P2.0 a quad è invece lo standard per i personaggi da gioco** (regola 20; strada completa in `metodo/03_modellazione.md`): la riga precedente a questa correzione lo dava per "vecchio".
+- auto rig e plugin per Blender: non necessari. **Smart Mesh P2.0 è invece la partenza consigliata per i personaggi da gioco** (la regola 20 sui quad è tolta dal 2026-12-17; strada completa in `metodo/03_modellazione.md`): la riga precedente a questa correzione lo dava per "vecchio".
 
 **H3.5 a quad (prova del 2026-12-16 sul guardiano).** Numeri completi in `metodo/03_modellazione.md`. **Scelta dell'utente: resta il P2.0** come bassa; la H3.5 entra solo come alta da cuocere (scelta in testa a questa pagina). Quanto segue è l'esito della prova della H3.5 come bassa, non una strada del metodo.
 - **Retopology di Tripo sulla H3.5** (Quad, Smart Mesh spento, 27.000 poligoni, 10 crediti): 27.624 facce, 99,4% quad, 0,39 mm medi dall'alta, 11 parti conservate. Esce con UV proprie (379 isole, da rifare) e in un'altra scala. Le faccette piccole si attenuano.
@@ -94,7 +94,7 @@ Si aggiungono circa 0,65 $ di Nano Banana per concept e viste di un personaggio.
 - **Costo di questa strada:** H3.5 Ultra a parti 75 + retopo 10 = 85 crediti, più 20 se lo Smart UV regge.
 
 **Dal grezzo al peso da gioco (fase 3, provata su guardiano e sci-fi).**
-- **Superato per i personaggi (regola 20, sempre a quad):** il decimate qui sotto vale solo per oggetti rigidi e per le alte da cui si cuoce.
+- **Superato per i personaggi (deformano male; la regola 20 è tolta dal 2026-12-17):** il decimate qui sotto vale solo per oggetti rigidi e per le alte da cui si cuoce.
 - **Cosa è superato e cosa no (precisato il 2026-12-16):** superata è la **mesh decimata come bassa** di un personaggio, non la cottura. Cuocere normali e AO da un'alta su una bassa **a quad** (P2.0 o retopo a quad) resta valido ed è in prova anche nella strada P2.0 (`metodo/04_uv_texture.md`, passo 13).
 - **Riduzione:** decimate per parte in Blender, con il budget ripartito per area (40–60 mila triangoli a personaggio). Ci mette circa 10 secondi e la sagoma regge.
 - **Normali:** cotte dall'alta in 4K, in circa 20 secondi. Con le normali la bassa è quasi uguale all'alta.

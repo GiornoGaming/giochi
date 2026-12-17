@@ -9,7 +9,7 @@ description: Da usare prima di dire che un personaggio, un prop interattivo, un 
 
 1. Leggi `_docs/metodo/12_collaudo.md` e `_docs/lezioni/prove_in_gioco.md`.
 2. Scegli il collaudo fisso del tipo di asset: personaggio, prop interattivo, livello, effetto, audio, interfaccia.
-3. Controlla che i cancelli precedenti siano verdi (`_docs/harness/CANCELLI.md`). La finestra di gioco si apre solo dopo l'ok su modello e texture (regola 16).
+3. Controlla che i cancelli precedenti siano verdi (`_docs/harness/CANCELLI.md`). Per un asset costruito da noi la finestra di gioco si apre solo dopo l'ok su modello e texture (regola 16); con i blocchi grigi si gioca subito, senza cancelli (`_docs/metodo/00_prototipo.md`).
 
 La prova:
 - A schermo e annunciata prima: "sta per partire, non toccare tastiera e mouse".

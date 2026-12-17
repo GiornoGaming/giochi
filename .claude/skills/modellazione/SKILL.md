@@ -7,6 +7,7 @@ description: Da usare prima di modellare, pulire, fare UV o texture di un asset 
 
 Prima di toccare Blender o un generatore:
 
+0. Prima di tutto la regola 18: c'è una base in Fab o negli altri siti di `_docs/FAB-PUNTI-DI-PARTENZA.md`? Se c'è, si modifica quella e il resto di questa lista vale solo per ciò che manca. Da zero solo se la ricerca non ha dato niente, e lo dici all'utente.
 1. Leggi `_docs/metodo/02_tavola_fascicolo.md`, `03_modellazione.md`, `04_uv_texture.md`.
 2. Leggi le lezioni: `_docs/lezioni/blender_script.md` e, se usi un generatore, `_docs/lezioni/generatori.md`. Se scrivi uno script che crea o cambia geometria, segui anche la skill `blender-script` (strada, strumenti, `controllo_pezzo.py` dopo ogni pezzo).
 3. Controlla gli ingressi in `_docs/harness/CANCELLI.md`: concept approvato, tavola o fascicolo, elenco delle parti. Se ne manca uno, fermati e dillo.

@@ -2,6 +2,8 @@
 
 Per ogni passaggio: cosa deve esistere prima di iniziare, cosa deve essere verde per uscire, dove ci si ferma per l'ok dell'utente. Un passaggio è chiuso solo quando il suo cancello è verde e l'esito è scritto in `08_test/cancelli/` del gioco.
 
+**I cancelli valgono solo per ciò che si costruisce da noi, e sono lavoro di Claude** (`CLAUDE.md`, "Come si lavora"): all'utente arriva l'esito in una riga. Nei blocchi grigi (`metodo/00_prototipo.md`) non ci sono cancelli né stop: si gioca. Una base di libreria modificata ha un solo cancello a fine asset, come un prop; la tabella per passaggio qui sotto riguarda ciò che si costruisce da zero, cioè soprattutto i personaggi.
+
 Il dettaglio dei controlli è nella scheda di metodo del passaggio. Questa pagina è il riepilogo e dice **cosa oggi è uno script e cosa no**.
 
 ## Stop per l'utente
@@ -23,9 +25,9 @@ Tra uno stop e l'altro non si fanno domande: decide il cancello; dove serve un g
 |---|---|---|---|
 | Concept | asset in `ASSET_LIST.md` con scopo, livello, budget, "base cercata" (regola 18) | immagine coerente con la style bible | ok dell'utente |
 | Tavola o fascicolo | concept approvato | viste concordi in altezza; fascicolo completo delle tavole previste | con il concept, salvo richiesta |
-| Modellazione | concept approvato, tavola o fascicolo; elenco delle parti (solo per la strada da script) | mesh: quota di quad, difetti a zero, scala, origine, nome; misure contro la tavola; file salvato su disco | blocco delle forme (principale); poi modello con texture |
+| Modellazione | concept approvato, tavola o fascicolo; elenco delle parti (solo per la strada da script) | mesh: difetti a zero, scala, origine, nome; misure contro la tavola; file salvato su disco | blocco delle forme (principale); poi modello con texture |
 | UV e texture | modello che ha passato il controllo in grigio | isole, area usata, stiramento, sovrapposizioni; valori della texture | nessuno: sta nello stop del modello |
-| Rig | **ok dell'utente su modello e texture** | nomi delle ossa, pesi, sei pose a numeri | nessuno |
+| Rig (su una base di libreria, regola 23) | **ok dell'utente su modello e texture** | nomi delle ossa, pesi, sei pose a numeri | nessuno |
 | Animazione | rig verde | lunghezze delle ossa, root, piedi; scivolamento misurato in gioco; asset su disco più recenti dei sorgenti | in gioco |
 | Import in Unreal | asset segnato "approvato" in `ASSET_LIST.md` | dimensioni contro Blender, materiali assegnati, collisioni | nessuno |
 | Interazione | scheda azione scritta | i cinque criteri della scheda `07_interazione.md` | in gioco |
@@ -44,7 +46,7 @@ Tra uno stop e l'altro non si fanno domande: decide il cancello; dove serve un g
 | Una sola finestra di gioco durante una prova guidata | `_tools/gioca-finestra.ps1` (si ferma, codice 3) | attivo dal 2026-12-16 |
 | Input esterno durante una prova | `_tools/gioca-finestra.ps1`: scarta le immagini, ripete una volta, al secondo disturbo si ferma (codice 2); annuncio a schermo e conto alla rovescia | attivo dal 2026-12-16; provato sul Faro |
 | Struttura completa del gioco nuovo (regola 13) | `_tools/nuovo-gioco.ps1` | attivo |
-| Quad, facce oltre quattro lati, difetti di mesh, triangoli contro il budget, scala, origine (regola 20) | `_tools/controlli/mesh.py`, in Blender senza interfaccia, su `.blend` o `.fbx`; lo lancia il cancello della modellazione | attivo dal 2026-12-16. Blocco: facce oltre quattro lati, spigoli con più di due facce, spigoli e vertici sciolti, facce doppie o ad area zero. Avviso: quota di quad sotto il 95%, bordi aperti, normali incoerenti, budget, scala, origine. Non misura pezzi volanti e compenetrazioni |
+| Facce oltre quattro lati, difetti di mesh, triangoli contro il budget, scala, origine | `_tools/controlli/mesh.py`, in Blender senza interfaccia, su `.blend` o `.fbx`; lo lancia il cancello della modellazione | attivo dal 2026-12-16. Blocco: facce oltre quattro lati, spigoli con più di due facce, spigoli e vertici sciolti, facce doppie o ad area zero. Avviso: bordi aperti, normali incoerenti, budget, scala, origine. La quota di quad è scritta nell'esito senza soglia (regola 20 tolta il 2026-12-17). Non misura pezzi volanti e compenetrazioni |
 | Nomi dei file dell'asset (regola 2, `CONVENZIONI.md`) | `_tools/controlli/nomi.ps1`, dal cancello | attivo dal 2026-12-16. Caratteri: blocco; convenzione: avviso |
 | File salvati su disco e recenti | `_tools/cancello.ps1` | attivo dal 2026-12-16. La data si controlla solo se il passaggio è stato aperto con `-Apri` |
 | Esito scritto in `08_test/cancelli/` | `_tools/cancello.ps1 -Gioco -Asset -Passaggio` | attivo dal 2026-12-16 per tutti i passaggi; controlli automatici propri solo per la modellazione, gli altri si registrano con `-AMano` |
@@ -61,7 +63,7 @@ Tra uno stop e l'altro non si fanno domande: decide il cancello; dove serve un g
 Restano testo, perché non si verificano da script: regole 15, 17, 18.
 
 ## Due precisazioni
-- **Il blocco grigio di una scena non è un import.** Volumi grigi costruiti in Unreal per provare scala, percorso e inquadratura si possono fare prima dell'ok sui modelli. La regola 16 riguarda gli asset nostri: quelli entrano nel motore solo quando sono segnati "approvato" in `ASSET_LIST.md`. Gli asset scaricati da Fab entrano quando la scheda visiva è approvata.
+- **Prototipo, blocchi grigi e basi di libreria non sono import nostri.** Volumi grigi costruiti in Unreal per provare scala, percorso e inquadratura si possono fare prima dell'ok sui modelli. La regola 16 riguarda gli asset nostri: quelli entrano nel motore solo quando sono segnati "approvato" in `ASSET_LIST.md`. Gli asset scaricati da Fab entrano quando la scheda visiva è approvata.
 - **L'esito lo scrive `_tools/cancello.ps1`**, nel formato di `08_test/cancelli/ESITO_MODELLO.md`. All'inizio del passaggio `cancello.ps1 ... -Apri` (segna l'ora), alla fine lo stesso comando senza `-Apri`. I controlli della scheda che non hanno uno script si passano con `-AMano 'Controllo|valore|si'` (o `no`); quelli non passati finiscono in "Non verificato". "Verde" vuol dire: nessun blocco tra i controlli eseguiti. Un esito verde con voci non verificate non chiude il passaggio da solo: le voci vanno fatte a mano e registrate.
 - **Avviso e blocco.** Un controllo a livello "avviso" non fa diventare rosso il cancello, ma sta scritto nell'esito e nella nota dei costi. I livelli stanno in testa a `_tools/controlli/mesh.py` (`LIVELLI`) e in `cancello.ps1`.
 

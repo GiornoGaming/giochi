@@ -4,7 +4,7 @@ Si legge dopo l'ok sul concept e prima di modellare o di generare un modello 3D.
 
 ## Ingressi richiesti
 - Concept approvato (scheda 01).
-- Livello dell'asset in `ASSET_LIST.md`: la tavola vale per tutti, il fascicolo solo per il livello "principale" (personaggi, creature).
+- Livello dell'asset in `ASSET_LIST.md`: tavola per personaggi e prop eroe costruiti da zero, fascicolo solo per il livello "principale" (personaggi, creature). Un prop di contorno salta questa scheda: basta il concept (regola 17). Una base di libreria non passa di qui.
 - Altezza reale dell'asset in metri.
 - Ok sulla spesa delle immagini (regola 6).
 
