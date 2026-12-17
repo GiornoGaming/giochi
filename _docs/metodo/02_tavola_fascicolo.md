@@ -40,7 +40,8 @@ Si legge dopo l'ok sul concept e prima di modellare o di generare un modello 3D.
    Da 18 a 11 immagini: da 4,86 a circa 3 USD. Il costo a immagine è [P tav]; il totale è una stima [I].
 5. **Le quattro viste per il generatore** (fronte, retro, due lati):
    - i lati si fanno **con le braccia**, nella stessa posa del fronte: una vista che contraddice le altre è un conflitto [P tripo];
-   - stessa posa (ad A o a T), stessa luce, stesso sfondo bianco o grigio piatto, stesso stile, stessa scala e stessa linea dei piedi; soggetto al 70-90% del quadro, fronte centrato, PNG, JPG o WebP da 512 x 512;
+   - **posa ad A, identica in tutte le viste** (regola 25): braccia a circa 45° e staccate dal busto, gomiti appena flessi, palmi in basso, dita un po' aperte, piedi alla larghezza delle spalle. Anche nei lati e nel retro le braccia restano ad A, mai lungo i fianchi. La T solo se un generatore o un rig automatico la chiede per iscritto. Prova del 2026-12-17: Humanoit adattato sulla ragazza R2 con il fronte ad A e il lato a braccia giù ha tenuto la posa iniziale e il lato è rimasto al 60%. Con il corpo messo ad A, fronte e retro sono passati dal 62-64% all'80% [P humanoit];
+   - stessa luce, stesso sfondo bianco o grigio piatto, stesso stile, stessa scala e stessa linea dei piedi; soggetto al 70-90% del quadro, fronte centrato, PNG, JPG o WebP da 512 x 512;
    - nello **stile finale**, mai in argilla: Tripo copia lo stile che riceve [P tripo];
    - il lato mancante si genera in Tripo (Image, Nano Banana Pro, 4 proposte; il riquadro accetta un'immagine sola) dal solo fronte [P tripo]. La vista opposta si ottiene specchiando il lato, se il personaggio è simmetrico;
    - negli slot: Left è il lato in cui il personaggio guarda a sinistra, Right quello in cui guarda a destra [P tripo].

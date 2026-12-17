@@ -1,4 +1,4 @@
-# Lezioni — Generatori (Tripo e Nano Banana)
+# Lezioni — Generatori (Tripo, Nano Banana, Humanoit)
 Si legge prima di preparare immagini di ingresso, generare un modello 3D o una tavola con un generatore esterno.
 
 ## Fare
@@ -32,6 +32,13 @@ Si legge prima di preparare immagini di ingresso, generare un modello 3D o una t
 | Per un personaggio vestito, generare le parti separate solo se i raccordi (polsi, orlo e bacino, collo) restano coperti; altrimenti generare la figura intera e separare dopo | Guardiano semi-realistico: tre giri di raccordi da script (mani nelle maniche, bacino sotto il cappotto) bocciati; da sotto si vede l'interno del cappotto e il bacino posticcio | P semireal |
 | Multi-View di Tripo: vista con il personaggio rivolto verso la sinistra dell'immagine nello slot Left, mai in Right; prima di generare si mettono in fila gli ingressi accanto a quelli di un modello riuscito | Corpo del guardiano semi-realistico: fianchi scambiati, Tripo ha fatto il davanti anche dietro (bottoni, punte degli stivali) | P semireal |
 | Se il credito generativo finisce (errore 402), fermarsi e chiedere all'utente la ricarica | La ricarica non è di Claude | P 2, PIP:254 |
+| Humanoit: bloccare le camere di tutte le viste in ortografica con pitch e yaw a 0 prima del fit del corpo | Senza blocco il fit stima obiettivi diversi per vista (34 e 107 mm) e le braccia non tornano dritte | P humanoit |
+| Humanoit: reference del viso ritagliate e ingrandite dalle viste approvate, mai un primo piano rigenerato | Il primo piano rigenerato ha cambiato capelli e viso: identità diversa dal concept | P humanoit |
+| Humanoit: dopo il fit controllare in Overlay al 50%, non solo affiancato; il profilo si allinea a mano (Align, Eyes to chin) | Il fit aveva abbassato gli occhi (Eye height -51) e affiancato non si vedeva; MediaPipe non riconosce un profilo puro | P humanoit |
+| Humanoit: palpebre, naso e mascella si fanno a mano dai comandi, con l'ingrandimento accanto alla reference | Il fit dà proporzioni e posizioni, non l'identità | P humanoit |
+| Humanoit: dopo il fit del corpo azzerare i valori di nuca e gola (Neck profile) | Il fit riempie la sagoma dei capelli e del colletto: bozzo sulla nuca, gola piena | P humanoit |
+| Humanoit: pennelli dei capelli con References spento | Il livello delle reference prende il mouse: ogni tratto sposta solo la camera | P humanoit |
+| Humanoit: un limite di cursore si supera dal progetto esportato (`wardrobe.json`), aggiornando `wardrobeHash` in `project.json` (SHA-256) e reimportando con Import file | I limiti sono del pannello, non della geometria: così il crop top ha avuto la manica corta | P humanoit |
 
 ## Non fare
 | Non fare | Motivo | Origine |
@@ -46,3 +53,6 @@ Si legge prima di preparare immagini di ingresso, generare un modello 3D o una t
 | Usare il rig automatico di Tripo | Pesi non modificabili; il rig resta nostro | P tripo, AUD:156, TRP:334 |
 | Passare un modello a più oggetti a Smart UV | Il servizio lo rifiuta | P tripo, TRP:374 |
 | Affidarsi a QuadriFlow dopo un voxel remesh del generatore | Rifiuta la mesh ("needs to be manifold") anche se chiusa | P tripo, TRP:305 |
+| Humanoit: aspettarsi capelli e vestiti uguali al concept dalla libreria | Tre acconciature e capi con strappi e stampe fissi; niente bracciale. L'orecchio non si scopre: la collisione rimette le ciocche sopra e i tracciati curvi di Shape si fanno solo col mouse vero (gli eventi da script sono ignorati) | P humanoit |
+| Humanoit: Cut sui capelli con profondità alta | Taglia tutti gli strati: chiazza di cute | P humanoit |
+| Humanoit: Ctrl+Z durante il lavoro sui capelli senza ricontrollare | Annulla anche l'uscita dal modo Edit e porta la camera dall'alto | P humanoit |

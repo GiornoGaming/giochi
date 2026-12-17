@@ -15,7 +15,7 @@ Aggiornato il 2026-12-16 (Tripo Pro provato su tre personaggi; prova H3.5 a quad
 | UV | Le UV automatiche sono utilizzabili per i props; da controllare |
 | Texture | Base color buona; PBR completo solo con alcuni (Meshy fino a 8K) |
 | Assemblaggio, scala, pivot, LOD, collisioni, export | Restano in Blender e Unreal |
-| Corpo dei personaggi | Per i personaggi stilizzati il generatore dà il personaggio vestito; il corpo base sotto i capi lo facciamo noi, con gli stessi ingombri (`metodo/03_modellazione.md`, passo G: metodo provato una volta, con limiti). MetaHuman resta la strada per gli umani realistici |
+| Corpo dei personaggi | Per i personaggi stilizzati il generatore dà il personaggio vestito; il corpo base sotto i capi lo facciamo noi, con gli stessi ingombri (`metodo/03_modellazione.md`, passo G: metodo provato una volta, con limiti). MetaHuman resta la strada per gli umani realistici. Humanoit (editor libero su base MetaHuman, provato il 2026-12-17 sulla ragazza del Faro) adatta bene corpo e proporzioni dalle viste ad A (83-88%); l'identità del viso va fatta a mano dai comandi; capelli e vestiti della libreria non arrivano al concept (lezioni in `lezioni/generatori.md`) |
 
 Regola emersa da tutti i test: **oggetti complessi sempre generati in parti separate**, mai interi. Con una sola vista il retro viene inventato: per gli asset importanti servono più viste (fronte, lato, retro) fatte in fase di concept.
 
