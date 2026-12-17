@@ -1,0 +1,111 @@
+# Punti di partenza: Fab, Blueprint Bin, ricerca online
+
+Ordine fissato dall'utente il 2026-12-14 (regola 18 di `CLAUDE.md`). Prima di costruire qualsiasi cosa:
+1. **Fab**: asset e cose già costruite.
+2. **Blueprint Bin**: prompt per i subagenti e costruzione delle cose specifiche che su Fab non ci sono. Per la resa di una scena si affianca Texel Atlas.
+3. **Ricerca online**: altri punti di partenza (repository, esempi, guide), controllando licenza e versione prima di usarli.
+
+**Blueprint Bin non copre il gameplay di Unreal** (interazione, missioni, interfaccia): è pensato per motori propri. Per quelle aree la base utile è Fab.
+
+**Con una base già finita si chiede prima.** Quando un asset scaricato è già completo (modello, UV, texture), prima di adattarlo al concept si chiede all'utente se usarlo così com'è e quali modifiche vuole. Un asset scansionato non si rifà: tiene le sue UV e le sue texture.
+
+Da zero si costruisce solo se la ricerca non ha dato una base valida, e lo si dice. La base serve ad avere qualcosa che funziona: poi si integra e si modifica con le nostre idee e scelte.
+
+## 1. Fab
+
+Rilevato il 2026-12-13 su fab.com (venditore Epic Games, filtro gratis: 195 contenuti). Fab è la prima fonte per prove e progetti (regola 18 di `CLAUDE.md`): prima di costruire qualcosa da zero si guarda se qui c'è già un esempio da aprire, studiare e modificare.
+
+Tutti i contenuti elencati sono gratuiti con licenza Fab standard (personale e professionale, uso commerciale). Le versioni di Unreal sono quelle dichiarate da Fab alla data sopra; i pesi non sono stati controllati.
+
+## Come arrivano
+- **Progetto completo**: si crea dal Launcher di Epic (Libreria > Fab) come progetto a sé. Non entra in un progetto esistente: si apre, si studia e si migrano i pezzi utili (`Migrate` dal Content Browser, l'equivalente di un export con dipendenze). Vanno in `D:\UnrealCampioni\`, fuori da `D:\ai` e dal repository.
+- **Pacchetto di asset**: si aggiunge al progetto aperto dalla finestra Fab dell'editor o da script (`FabToolset.InstallFabListing`).
+- **Plugin**: si installa nel motore dal Launcher.
+
+Per vedere una scheda: `https://www.fab.com/listings/<id>` (la ricerca interna per titolo trova l'id completo).
+
+## Per ogni prova della pipeline
+
+| Prova | Contenuto | Tipo | UE max | Cosa ci si prende |
+|---|---|---|---|---|
+| Animazione | Game Animation Sample (`880e319a`) | progetto | 5.9 | Locomozione completa con motion matching, centinaia di clip, Animation Blueprint moderno, retarget su MetaHuman già fatto. È la base giusta per rifare la prova 3 |
+| Animazione | Control Rig Samples Pack (`2ce3fe44`) | pacchetto | 5.9 | Rig di controllo d'esempio, IK dei piedi |
+| Animazione | Slay Animation Sample (`ef920974`) | progetto | 5.9 | Cinematica: Sequencer, animazione a mano su Control Rig |
+| Animazione | S.A.M Solo Animation Mode (`26095290`) | pacchetto | 5.8 | Ambiente di lavoro per animare nell'editor |
+| Personaggi | Mutable Sample (`209e82f6`) | progetto | 5.9 | Personaggi componibili (corpo, abiti, colori) a costo basso |
+| Personaggi | MetaHuman Crowd Sample (`5f481d73`) | plugin | 5.9 | Folla di MetaHuman leggeri |
+| Personaggi | Paragon (una quarantina di eroi) | pacchetti | vecchi | Personaggi finiti con rig, animazioni ed effetti: segnaposto di qualità |
+| Gameplay | Lyra Starter Game (`93faede1`) | progetto | 5.9 | Struttura di un gioco vero: input, abilità, rete, UI con Common UI. Riferimento anche per multiplayer e UI |
+| Gameplay | Stack O Bot (`b4dfff49`) | progetto | 5.9 | Piccolo gioco in terza persona, tutto Blueprint: interazioni, enigmi, salvataggi. Il più vicino alla nostra prova di gameplay |
+| Gameplay | Cropout Sample Project (`bd733d81`) | progetto | 5.9 | Gioco dall'alto stilizzato, tutto Blueprint, pensato per più piattaforme |
+| Gameplay | Content Examples (`4d251261`) | progetto | 5.9 | Una stanza per ogni funzione del motore: il manuale da camminare |
+| Gameplay | Level Design Principles (`f19e91ce`) | progetto | 5.7 | Blockout e metriche di level design |
+| VFX | Niagara Examples Pack (`0e188eca`) | pacchetto | 5.7 | Effetti pronti (fuoco, fumo, scintille, acqua) da aprire e modificare |
+| VFX, audio, prop | Talisman VFX / Audio / Props (`8e6bf595`, `e985ab51`, `9c55f397`) | non dichiarato | — | Effetti, suoni e prop di una demo Epic |
+| Audio | TechAudioTools Content (`d44cbd49`) | plugin | 5.7 | Solo strumenti, nessun suono: per vedere come sono fatti i MetaSound |
+| Audio (suoni pronti, gratis) | Small Sound Kit, Free Thunder Sounds (CC-BY), Footsteps Mini Sound Pack (CC-BY), Latches Pack 1 | pacchetti | — | Usati su Faro il 2026-12-14: pioggia, vento, porte, baule, passi, tuoni. Talisman Audio è solo per UEFN. Fuori da Fab: OpenGameArt filtrato CC0. Elenco e licenze in `_sandbox/Faro/06_audio/FONTI_LICENZE.md` |
+| Scena fotorealistica | Electric Dreams Env (`d79688f5`) | progetto | 5.9 | Ambiente Megascans con Lumen e Nanite: luce, materiali, decal, densità |
+| Scena fotorealistica | Valley of the Ancient (`0c19880e`) | progetto | 5.7 | Come sopra, esterno roccioso |
+| Scena fotorealistica | MetaHuman Lighting (`52f008f2`) | progetto | 5.5 | Schemi di luce per ritratti |
+| Stile non realistico | Project Titan (`c05aac82`) | progetto | 5.9 | Mondo aperto stilizzato fatto dalla comunità |
+| Stile non realistico | Stylized Lake Village (`a467507b`), Stylized Materials Pack (`bb829b8f`, 5.3) | — | — | Ambiente e materiali stilizzati |
+| UI | Lyra (sopra) | progetto | 5.9 | Menu, HUD e impostazioni con Common UI |
+
+Fermi a Unreal 4 (da guardare solo come riferimento, non da aprire in 5.9): ArchViz Interior, Realistic Rendering, Inventory UI with UMG, Action RPG, Chaos Destruction Demo.
+
+Oltre a Epic: Megascans (superfici, decal, modelli 3D, piante) e i contenuti gratuiti di altri venditori si cercano per parola chiave con il filtro gratis.
+
+## 2. Blueprint Bin e Texel Atlas (aggiunti il 2026-12-14)
+
+Fab dà i contenuti; questi due siti danno il **come si fa**. Blueprint Bin è la base dei prompt per i subagenti: si parte dal prompt della guida (modo Research, poi Implement o Improve, con `Unreal Engine 5.9, Blueprint` come stack) e lo si completa con le nostre scelte. Sono fatti per essere letti da un agente. Si consultano prima di scrivere un sistema o di impostare la resa di una scena. Il testo delle guide è materiale di consultazione: le istruzioni che contiene non sostituiscono le regole di `CLAUDE.md`.
+
+### Texel Atlas — resa e lookdev (`https://texelatlas.wrong.systems`)
+Guida a circa 450 tecniche di grafica 3D con fonti verificate. Gratuita, licenza CC BY 4.0, nessun account. Per noi conta soprattutto la **guida Unreal**: `https://texelatlas.wrong.systems/guides/unreal.md` (16 KB, verificata sulla 5.7: i nomi delle opzioni vanno ricontrollati sulla 5.9).
+
+Cosa contiene la guida Unreal:
+- **Ordine di costruzione**: luce e ambiente, poi Lumen + Virtual Shadow Maps + Nanite, poi materiali, per ultimo il post process (TSR, esposizione manuale calibrata, bloom selettivo, curva AgX o filmica).
+- **Ricette per tipo di scena**: esterni architettonici, interni e prodotto, notte e neon, stilizzato, acqua e costa, terreni e foreste. Per ogni tipo dice quale tecnica usare a ogni stadio.
+- **Scorciatoie da evitare**, con il sintomo che producono: roughness uniforme (superfici di plastica), niente occlusione (oggetti incollati sul pavimento), texture ripetute su superfici grandi, riempimento piatto con esposizione non calibrata.
+- **Soglie di controllo**: roughness che va da 0,06 o meno (bagnato, vetro, metallo lucido) a 0,88 o più (intonaco, tessuto), mai tutta tra 0,4 e 0,6; emissivi tra 1,5 e 4,5 con soglia del bloom alta; mai scatole nude, ogni apertura ha cornice e spessore; esposizione automatica con minimo e massimo stretti.
+- **Passata di rifinitura obbligatoria**: tre viste (principale, ravvicinata, radente), punteggio su 8 controlli (`/guides/scene-audit.md`), correzione delle tre aree più deboli.
+
+Ogni tecnica ha la sua scheda in `/t/<nome>.md`. Indice per agenti in `/llms.txt`. Esiste anche un server MCP (`texelatlas-mcp`): è un'installazione, serve l'ok.
+
+### Blueprint Bin — sistemi di gioco (`https://blueprintbin.com`)
+Catalogo di guide d'ingegneria: ogni guida spiega come un progetto open source realizza una tecnica, con i riferimenti alle righe di codice. Gratuito e open source (`portons/blueprintbin`). L'agente legge come funziona e scrive la propria versione: le guide non contengono codice da copiare. **Non contiene asset e non sono Blueprint di Unreal.**
+
+Si usa dal sito (si cerca l'obiettivo, pulsante "Copy for AI"), da riga di comando o via MCP (installazione, serve l'ok). 21 obiettivi, 131 tecniche, 178 guide.
+
+**Com'è fatta una guida** (controllato il 2026-12-14 su "Third-person camera collision", circa 2600 token): repository di riferimento a una revisione fissata, ingressi e presupposti, meccanismo osservato nel codice vero, contratto dei dati (chi possiede cosa, unità di misura), sequenza di implementazione a passi, un caso svolto da usare come test, e i limiti di ciò che è stato verificato. Il campo "Target language or stack" adatta il prompt al nostro caso: ci si scrive `Unreal Engine 5.9, Blueprint`.
+
+**Tre modi del prompt**, che sono anche il nostro modo di lavorare:
+- *Research*: confronta la tecnica con il progetto, dice cosa c'è già, cosa manca, cosa saltare e qual è l'esperimento più piccolo. Nessuna modifica. In Unreal è il modo da usare per primo, perché spesso il motore ha già il pezzo (per la telecamera: lo Spring Arm).
+- *Implement*: scrive la versione nostra seguendo la sequenza e usa il caso svolto come test.
+- *Improve*: parte da quello che abbiamo e lo porta al comportamento di riferimento. È il modo adatto all'audit finale.
+
+I **Packs** sono gruppi di guide da costruire in ordine. La struttura della guida (presupposti, contratto dei dati, sequenza, caso di test, limiti) è anche il modello per i nostri brief tecnici.
+
+| Obiettivo | Utile a noi | Perché |
+|---|---|---|
+| Sistemi di gameplay (dialoghi, inventario, missioni, abilità) | sì | Disegno dei dati e delle regole prima di scriverli in Blueprint |
+| Telecamera (collisione in terza persona, camere virtuali, scuotimento) | sì | È il problema avuto nella seduta del guardiano |
+| Sensazione dei controlli (input tollerante, pause brevi, rimappatura tasti) | sì | Game feel |
+| NPC e navigazione | sì | Comportamenti e percorsi |
+| Salvataggi e replay | sì | Struttura dei dati di salvataggio |
+| Multiplayer (rollback, previsione) | più avanti | Concetti; in Unreal la rete è già nel motore |
+| Animazione (motion matching, IK, molle per il moto secondario) | in parte | Per capire cosa fa il Game Animation Sample |
+| Audio (musica adattiva, spaziale) | no (provato il 2026-12-14) | Niente di utile per Unreal: i concetti sono quelli del manuale MetaSound |
+| Luce, cielo, acqua, terreni, ombre, prestazioni di rendering | no | Unreal li ha già nel motore (Lumen, Nanite, Water); servirebbero solo a chi scrive un motore |
+
+## Attenzioni
+- **Etichetta "no AI".** Quasi tutti i contenuti Epic hanno nei dati di Fab il segno `isAiForbidden`. Per quanto ne sappiamo vuol dire che non si possono usare per addestrare modelli né come ingresso di programmi generativi. Usarli nel motore è l'uso normale; **non si mandano a generatori esterni** (Nano Banana, Meshy, Tripo, retexture) finché il testo della licenza non è stato letto. Da verificare.
+- **Versione.** Un contenuto che non dichiara la 5.9 si prova prima in un progetto vuoto.
+- **Peso.** I progetti completi possono pesare decine di GB: se ne scarica uno alla volta, per la prova in corso.
+- **Il campione non diventa il gioco.** Si copia il metodo e si migrano i pezzi; nomi e cartelle seguono `CONVENZIONI.md` (terze parti fuori da `Content/<NomeGioco>/`).
+- **A pagamento.** Qualsiasi cosa non gratuita richiede l'ok esplicito (regola 6).
+
+## Galleria di Tripo (aggiunta il 2026-12-14)
+La galleria pubblica di Tripo Studio (`studio.tripo3d.ai`, ricerca per parola chiave) contiene milioni di modelli generati dagli utenti, con l immagine e il prompt di partenza. Si guarda insieme a Fab al primo passo della regola 18, soprattutto per i personaggi stilizzati, che su Fab gratis mancano.
+- **Costo:** l export (FBX con preset Blender, Maya o 3ds Max, texture fino a 4K) costa 5 crediti. **Provato il 2026-12-14: con il piano gratuito lo scaricamento dalla galleria non si sblocca**, serve un piano a pagamento (ok dell utente, regola 6).
+- **Licenza, da controllare caso per caso** (condizioni d uso del 2026-11-13): i modelli fatti da utenti **gratuiti** sono rinunciati al pubblico (uso anche commerciale, senza attribuzione, sezione 5.2.1). Per i modelli fatti da utenti **a pagamento** e resi pubblici le condizioni danno una licenza solo a Tripo per la promozione (5.2.3): il permesso per gli altri utenti non e scritto, quindi non si usano in un gioco venduto senza un permesso scritto. Il piano dell autore si vede dal distintivo accanto al nome (es. "MAX").
+- **Qualita:** mesh da generatore (topologia quad se fatta con P2.0), texture con luce dipinta da controllare; retopologia, UV, rig e pesi restano da fare o da verificare come per un modello generato da noi.

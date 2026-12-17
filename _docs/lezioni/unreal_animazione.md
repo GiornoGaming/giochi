@@ -1,0 +1,40 @@
+# Lezioni — Unreal animazione (retarget, Animation Blueprint, foot IK, root motion, montage)
+Si legge prima di portare animazioni su uno scheletro, scrivere o convertire un Animation Blueprint, o collegare azioni su un oggetto.
+
+## Fare
+| Fare | Motivo | Origine |
+|---|---|---|
+| Chiamare le ossa con i nomi del manichino di Unreal | Il retargeter automatico riconosce lo scheletro senza mapparlo a mano | P 2, PIP:242 |
+| Correggere il retarget alla fonte, nel retargeter: posa di retarget di root e pelvi, un'impostazione alla volta misurando lo scivolamento | Dopo non si può più correggere senza riscrivere chiavi | P 3, PIP:363, PIP:375 |
+| Con gambe più corte del manichino mettere a 0 il Blend to Source delle gambe | Con 1 il piede va dove lo metterebbe il manichino e striscia (9,4 contro 2,6 cm/s) | P 3, PIP:374 |
+| Con un personaggio tozzo e animazioni di un adulto snello alzare le braccia di circa 20° nella posa di retarget | Le braccia cadono dentro il corpo; si corregge lì, non nel modello | P 2, PIP:247, PIP:234 |
+| Ricavare il root dal retarget (proiezione del bacino a terra) prima di usare root motion, Motion Warping o Stride Warping | Lo spostamento stava sul bacino e il root motion non muoveva la capsula | P 3, PIP:356 |
+| Con la clip che cammina sul posto accendere `force_root_lock` su ogni clip del blend space | L'ABP in "root motion solo dai montage" non toglie il root motion e il corpo avanza da solo | P 3, PIP:377 |
+| Riempire il blend space con la velocità del piede in appoggio (o della radice della clip) e fare la `MaxWalkSpeed` uguale; i campioni dentro l'asse | Il campione fuori asse viene scartato in silenzio e il passo suona a velocità doppia | P 3, P tripo, PIP:340, PIP:357, PIP:377, PIP:304 |
+| Scollegare il nodo `CR_Mannequin_FootIK` (`togli_ik_piedi`) dall'ABP convertito su ogni personaggio con proporzioni diverse; se serve il foot IK su terreno irregolare rifarlo sulle sue gambe | Su proporzioni non umane divarica le gambe, gira le suole, inchioda i piedi | P 1, P 2, P 3, P tripo, PIP:139, PIP:294, PIP:360, PIP:377, DEC:113, DEC:177 |
+| Dopo un retarget verificare che le ossa ausiliarie (`ik_foot`, `ik_hand`) seguano quelle vere | Restano a (0,0,0) in ogni fotogramma | P 3, PIP:377 |
+| Per ogni clip controllare lunghezza bacino-testa e coscia, root dritto, piede in appoggio fermo, salto al loop; fare i fogli anche con l'ABP del gioco | Il controllo sulla clip da sola era giusto e il gioco no | P 3, P tripo, PIP:294, PIP:367, PIP:377 |
+| Verificare una camminata con l'animazione vera: esportare da Unreal l'FBX convertito, metterlo su una copia della mesh in Blender e rendere 4 fotogrammi da 3 viste | Le pose di prova inventate non bastano | P tripo, PIP:295 |
+| Dopo ogni modifica a pesi, scheletro o animazioni esportare da Unreal la mesh che usa il gioco e controllarla | L'utente ha visto due volte "la versione vecchia" | P 3, P tripo, PIP:294, PIP:377 |
+| Correggere tagli, loop, inversioni e altezze di una clip in Blender sull'FBX prima dell'import | I dati sono sotto controllo e non si riscrivono le pose | P 3, PIP:354, PIP:364 |
+| Prendere una locomozione pulita da un progetto di Epic (Game Animation Sample) copiando solo le dipendenze con un commandlet | Clip coerenti, 30 MB invece di 7 GB | P 3, PIP:373, PIP:365 |
+| Per le interazioni (sedersi, raccogliere) usare un montage con root motion verso un punto sull'oggetto; sostituire l'attesa convertita con quella del campione nello stato Idle | Una posizione fissa nel livello compenetra la sedia | P 3, P 6, AUD:172, PIP:366, PIP:377 |
+| Nell'azione disattivare le collisioni della capsula, far girare la camera davanti senza collisioni e fare il passo di uscita con la capsula | Sono le correzioni già trovate sulla seduta | P 3, PIP:394, PIP:397 |
+| Costruire la catena della seduta con Seduto che parta dove Siede lo lascia, Alza = Siede al contrario | Le clip mettono la sedia in punti diversi (50-70 cm) | P 3, PIP:339, PIP:353 |
+| Per catturare una posa in un tempo dato usare il PIE con play rate 0 e `set_position`; per guidare il personaggio dare la spinta a ogni frame e leggere `get_anim_instance()` al momento | Nell'editor la posa non si valuta; tra le spinte il personaggio frena | P 3, PIP:350, PIP:352 |
+| Fare il foglio strobo (figura a bastoncini ogni 5 fotogrammi con traccia dei piedi) per vedere lo scivolamento | Piede piantato = grappolo, piede che pattina = striscia | P 3, PIP:376 |
+| Per un clip da una fonte con riposo diverso allineare l'altezza del bacino nelle due pose prima di usarlo | Il bacino finiva 80 cm sotto il pavimento | P 3, PIP:348 |
+
+## Non fare
+| Non fare | Motivo | Origine |
+|---|---|---|
+| Leggere le pose e riscriverle con `set_bone_track_keys`, o scrivere le traslazioni dello scheletro di riferimento | Le ossa si accorciano a ogni passaggio (da 56 a 45 cm bacino-testa) | P 3, PIP:354 |
+| Usare `resize_number_of_frames` per tagliare o invertire una clip | Accorcia solo dalla fine e le chiavi non scorrono | P 3, PIP:349 |
+| Assegnare l'ABP del template al corpo MetaHuman senza retarget | Il corpo non usa lo scheletro di Manny | P 1, PIP:208 |
+| Misurare lo spostamento del root per il blend space | Dava 44,5 e 129; il piede in appoggio 43 e 147 | P 3, PIP:340 |
+| Approvare animazioni su fogli di fotogrammi senza provarle in gioco con il personaggio vero e il suo ABP | Fogli approvati, clip bocciate in gioco | P 3, AUD:170, AUD:171 |
+| Considerare finali le animazioni del manichino convertite | Sono un passo intermedio adattato alle proporzioni | P 1, P 2, PIP:199, PIP:271 |
+| Usare il PIE guidato da Python con l'editor in secondo piano per misurare | Scende a pochi fps e i componenti risultano vuoti | P 3, PIP:358 |
+| Dare per risolto un problema di rig dopo un riavvio dell'editor | I file erano già aggiornati; la causa era l'IK dei piedi | P tripo, PIP:294 |
+| Lasciare la velocità della capsula fissa e la clip che non cammina dritta | Resta uno scivolamento laterale | P 3, PIP:357 |
+| Usare Speed Planting aspettandosi un effetto su clip senza la curva di velocità del piede | Le clip del Sample hanno `contact_l/r`, non la curva: non fa niente | P 3, PIP:374 |

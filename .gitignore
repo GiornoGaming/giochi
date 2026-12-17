@@ -1,0 +1,64 @@
+# --- Cosa va su GitHub: solo le cartelle comuni (lista bianca) ---
+# Test (_sandbox) e giochi restano in locale. Un gioco entra solo quando l'utente lo chiede, all'inizio del
+# progetto e con il suo nome: si aggiunge qui sotto una riga  !/NomeGioco/
+/*/
+!/_docs/
+!/_template/
+!/_tools/
+!/_libreria/
+!/.claude/
+
+# --- Dati di questa macchina: ognuno ha i suoi (vedi AVVIO.md) ---
+/CLAUDE.local.md
+/_tools/macchina.json
+
+# --- Unreal: cartelle rigenerate dal motore (come le cache di render) ---
+Binaries/
+Intermediate/
+Saved/
+DerivedDataCache/
+.vs/
+*.sln
+*.VC.db
+*.opensdf
+*.sdf
+*.suo
+
+# --- Build finali: troppo pesanti per git, si consegnano a parte ---
+**/09_delivery/build/*
+!**/09_delivery/build/.gitkeep
+
+# --- Blender: salvataggi automatici ---
+*.blend1
+*.blend2
+*.blend@
+
+# --- Substance / Photoshop / Maya: file temporanei ---
+*.spp.bak
+*.assbin
+*.tmp
+*.swatches
+incrementalSave/
+
+# --- Python ---
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# --- Segreti: mai su GitHub ---
+.env
+.env.*
+credentials/
+*.key
+.mcp.json
+.claude/settings.local.json
+
+# --- Sistema ---
+Thumbs.db
+desktop.ini
+.DS_Store
+
+# --- Ricerca: solo in locale, mai su GitHub (decisione dell'utente del 2026-12-16) ---
+# Note, studi, trascrizioni e immagini di terzi restano su questo disco.
+/_docs/ricerca/

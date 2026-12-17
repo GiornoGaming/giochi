@@ -1,0 +1,11 @@
+{
+ "gioco": "D:/ai/GIOCHI/NomeGioco",
+ "nome": "seduta",
+ "scheda": "D:/ai/GIOCHI/NomeGioco/07_progetti/unreal/azioni/seduta.json",
+ "mappa": "/Game/NomeGioco/Maps/L_Prova",
+ "opzioni_mappa": "",
+ "personaggio": "/Game/NomeGioco/Characters/BP_Personaggio",
+ "corpo": "Body",
+ "comandi": [],
+ "attese_ms": {"entrata": 6000, "uscita": 6000}
+}

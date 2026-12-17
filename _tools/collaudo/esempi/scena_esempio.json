@@ -1,0 +1,18 @@
+{
+ "gioco": "D:/ai/GIOCHI/NomeGioco",
+ "struttura": ["Muro_*", "Pavimento", "Soffitto"],
+ "soffitto": ["Soffitto"],
+ "ignora": [],
+ "incastri": [
+  {"a": "Gancio", "b": "Corda", "motivo": "la corda gira attorno al gancio"}
+ ],
+ "giro": {
+  "ingresso": [0, 200],
+  "tavolo": [-90, 60],
+  "porta": [60, -120]
+ },
+ "vani": [
+  {"nome": "porta", "asset": "Porta", "componente": "Anta"}
+ ],
+ "soglie": {}
+}

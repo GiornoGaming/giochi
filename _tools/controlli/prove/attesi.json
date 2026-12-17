@@ -1,0 +1,40 @@
+{
+  "nota": "Esiti attesi dei casi di prova. Li confronta prova_controlli.ps1: bloccanti e avvisi devono coincidere, i valori indicati anche.",
+  "mesh": [
+    {
+      "file": "casi_mesh.blend", "oggetto": "buona_quad", "budget": 600,
+      "esito": "verde", "bloccanti": [], "avvisi": [],
+      "valori": { "quota_quad": 1.0, "budget_triangoli": 192 }
+    },
+    {
+      "file": "SM_BuonaQuad.fbx", "oggetto": null, "budget": 600,
+      "esito": "verde", "bloccanti": [], "avvisi": [],
+      "valori": { "quota_quad": 1.0, "budget_triangoli": 192 }
+    },
+    {
+      "file": "casi_mesh.blend", "oggetto": "a_triangoli", "budget": 600,
+      "esito": "verde", "bloccanti": [], "avvisi": ["quota_quad"],
+      "valori": { "quota_quad": 0.0, "budget_triangoli": 80 }
+    },
+    {
+      "file": "casi_mesh.blend", "oggetto": "con_difetti", "budget": 50,
+      "esito": "rosso",
+      "bloccanti": ["facce_oltre_quattro_lati", "spigoli_oltre_due_facce", "spigoli_sciolti", "vertici_sciolti", "facce_doppie", "facce_area_zero"],
+      "avvisi": ["spigoli_di_bordo", "normali_incoerenti", "budget_triangoli", "scala_oggetto", "origine"],
+      "valori": { "facce_oltre_quattro_lati": 1, "spigoli_oltre_due_facce": 1, "spigoli_sciolti": 1, "vertici_sciolti": 3, "facce_doppie": 1, "facce_area_zero": 1 }
+    }
+  ],
+  "nomi": [
+    { "nome": "SM_Sgabello.fbx", "tipo": "pubblicato", "caratteri": true, "convenzione": true },
+    { "nome": "sgabello_v003.blend", "tipo": "lavoro", "caratteri": true, "convenzione": true },
+    { "nome": "SM Sgabello.fbx", "tipo": "pubblicato", "caratteri": false, "convenzione": false },
+    { "nome": "sgabello_finale.blend", "tipo": "lavoro", "caratteri": true, "convenzione": false },
+    { "nome": "sedia_perche.blend", "tipo": "lavoro", "caratteri": true, "convenzione": false },
+    { "nome": "sm_sgabello.fbx", "tipo": "pubblicato", "caratteri": true, "convenzione": false }
+  ],
+  "approvato": [
+    { "asset": "SM_Buona", "atteso": true },
+    { "asset": "SM_SoloConcept", "atteso": false },
+    { "asset": "SM_Assente", "atteso": false }
+  ]
+}

@@ -1,0 +1,4 @@
+# Pacchetti per gli script di _tools che girano con il Python di sistema.
+# Gli script dentro Blender usano il Python di Blender (bpy, bmesh, numpy gia' inclusi).
+Pillow
+numpy

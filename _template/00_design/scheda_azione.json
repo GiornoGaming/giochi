@@ -1,0 +1,27 @@
+{
+  "oggetto": "NOME_OGGETTO_SEGNAPOSTO",
+  "punto_di_aggancio": {
+    "componente": "NOME_SOCKET_O_COMPONENTE_SEGNAPOSTO",
+    "offset_cm": [0, 0, 0],
+    "rotazione_gradi": [0, 0, 0]
+  },
+  "raggio_cm": 100,
+  "angolo_gradi": 90,
+  "clip": {
+    "entrata": "NOME_CLIP_ENTRATA_SEGNAPOSTO",
+    "loop": "NOME_CLIP_LOOP_SEGNAPOSTO",
+    "uscita": "NOME_CLIP_USCITA_SEGNAPOSTO"
+  },
+  "tasto": "E",
+  "a_tasto_ripetuto": "ignora fino alla fine dell'entrata; poi avvia l'uscita",
+  "uscita": "torna alla locomozione davanti all'oggetto, in una posizione valida",
+  "interruzione": "da definire",
+  "criteri": {
+    "scivolamento_cm_s_max": 5,
+    "scivolamento_cm_per_passo_max": 2,
+    "errore_aggancio_cm_max": 2,
+    "errore_aggancio_gradi_max": 3,
+    "penetrazione_cm_max": 1,
+    "spostamento_dieci_pressioni_cm_max": 1
+  }
+}

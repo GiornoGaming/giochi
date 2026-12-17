@@ -1,0 +1,23 @@
+#!/bin/sh
+# Controlli prima di ogni commit (regole 2 e 10 di CLAUDE.md).
+# Lo installa _tools/avvio.ps1 copiandolo in .git/hooks/pre-commit.
+#  1. nomi dei file aggiunti: solo lettere senza accento, numeri, punto, trattino, trattino basso;
+#  2. niente chiavi o credenziali nel contenuto aggiunto.
+errori=0
+
+nomi=$(git diff --cached --name-only --diff-filter=A -z | tr '\0' '\n' | LC_ALL=C grep -n '[^A-Za-z0-9._/-]' || true)
+if [ -n "$nomi" ]; then
+    echo "COMMIT FERMATO: nomi con spazi, accenti o caratteri speciali (regola 2):"
+    echo "$nomi"
+    errori=1
+fi
+
+segreti=$(git diff --cached -U0 --diff-filter=AM | grep '^+' | grep -v '^+++' \
+    | LC_ALL=C grep -nE 'AIza[0-9A-Za-z_-]{30,}|sk-[A-Za-z0-9_-]{30,}|ghp_[A-Za-z0-9]{30,}|-----BEGIN [A-Z ]*PRIVATE KEY-----' || true)
+if [ -n "$segreti" ]; then
+    echo "COMMIT FERMATO: sembra esserci una chiave nel contenuto aggiunto (regola 10)."
+    echo "$segreti" | cut -c1-40
+    errori=1
+fi
+
+exit $errori

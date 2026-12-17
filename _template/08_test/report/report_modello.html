@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!--
+  Modello di report di una prova o di una ricerca (_docs/CONVENZIONI.md, "Report di una prova o di una ricerca").
+  Si copia in 08_test/report/AAAA-MM-GG_<argomento>.html e si riempiono le sette sezioni, senza aggiungerne
+  e senza toglierne: una sezione vuota dice "niente" e perché.
+  Regole: percorsi relativi, immagini accanto in img/<argomento>/ ridotte (1200 px, JPG), niente percorsi
+  assoluti né dati di macchina, niente script esterni. Deve potersi pubblicare così com'è.
+  Vocabolario di resa nei giudizi (regola 15), mai "più realistico".
+-->
+<title>TITOLO DELLA PROVA</title>
+<style>
+:root{--bg:#f6f5f1;--card:#fff;--ink:#1d1d1b;--muted:#6b6a64;--line:#e3e1da;--acc:#2f5d8a;--acc-soft:#e7eef6;
+--ok:#2e7d4f;--ok-soft:#e5f3ea;--warn:#a5661a;--warn-soft:#fbf0e0;--no:#9a3b3b;--no-soft:#f7e6e6}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 "Segoe UI",system-ui,-apple-system,sans-serif}
+.wrap{display:grid;grid-template-columns:220px 1fr;max-width:1240px;margin:0 auto}
+nav{position:sticky;top:0;height:100vh;overflow:auto;padding:28px 18px;border-right:1px solid var(--line)}
+nav .t{font-weight:700;font-size:14px;margin-bottom:14px}
+nav a{display:block;color:var(--ink);text-decoration:none;padding:6px 10px;border-radius:6px;font-size:14px}
+nav a:hover{background:var(--acc-soft);color:var(--acc)}
+nav a .n{display:inline-block;width:20px;color:var(--muted)}
+main{padding:32px 40px 80px;min-width:0}
+header h1{font-size:28px;margin:0 0 6px}
+header p{color:var(--muted);margin:0}
+section{margin-top:40px;scroll-margin-top:16px}
+h2{font-size:21px;margin:0 0 10px;display:flex;gap:10px;align-items:baseline}
+h2 .n{color:var(--acc);font-size:15px;font-weight:700}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px 18px}
+.esito{border-radius:10px;padding:16px 18px;font-size:16px}
+.esito.verde{background:var(--ok-soft);border:1px solid #c6e3d1}
+.esito.giallo{background:var(--warn-soft);border:1px solid #efd9b6}
+.esito.rosso{background:var(--no-soft);border:1px solid #e9c9c9}
+table{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--line);font-size:14px}
+th,td{text-align:left;vertical-align:top;padding:9px 12px;border-bottom:1px solid var(--line)}
+th{background:#efede6;font-weight:600;font-size:13px}
+td.num{font-variant-numeric:tabular-nums;text-align:right}
+.tag{display:inline-block;font-size:12px;font-weight:600;padding:2px 8px;border-radius:999px}
+.t-ok{background:var(--ok-soft);color:var(--ok)}.t-warn{background:var(--warn-soft);color:var(--warn)}.t-no{background:var(--no-soft);color:var(--no)}
+.imm{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px}
+.imm figure{margin:0;background:var(--card);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.imm img{width:100%;display:block}
+.imm figcaption{padding:8px 12px;font-size:13px;color:var(--muted)}
+.decisioni li{margin:8px 0}
+footer{margin-top:48px;color:var(--muted);font-size:13px}
+@media (max-width:860px){.wrap{grid-template-columns:1fr}nav{display:none}main{padding:24px 18px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<nav>
+  <div class="t">TITOLO BREVE</div>
+  <a href="#provato"><span class="n">1</span>Cosa si è provato</a>
+  <a href="#esito"><span class="n">2</span>Esito</a>
+  <a href="#numeri"><span class="n">3</span>Numeri</a>
+  <a href="#immagini"><span class="n">4</span>Immagini</a>
+  <a href="#decisioni"><span class="n">5</span>Decisioni aperte</a>
+</nav>
+<main>
+<header>
+  <h1>TITOLO DELLA PROVA</h1>
+  <p>AAAA-MM-GG · Gioco o area · Prova / Ricerca</p>
+</header>
+
+<section id="provato">
+  <h2><span class="n">1</span>Cosa si è provato</h2>
+  <div class="card">
+    <p>La domanda in una frase. Poi cosa si è fatto, con quali strumenti e su quale asset o scena, e cosa si è lasciato fuori.</p>
+  </div>
+</section>
+
+<section id="esito">
+  <h2><span class="n">2</span>Esito</h2>
+  <!-- classe: verde (passa), giallo (passa con riserve), rosso (non passa) -->
+  <div class="esito giallo"><b>Esito in una frase.</b> Cosa cambia nella pipeline (scheda, regola, strumento) e cosa resta com'era.</div>
+</section>
+
+<section id="numeri">
+  <h2><span class="n">3</span>Numeri</h2>
+  <table>
+    <thead><tr><th>Misura</th><th>Valore</th><th>Soglia o confronto</th><th>Passa</th></tr></thead>
+    <tbody>
+      <tr><td>Esempio: triangoli</td><td class="num">4.820</td><td>budget 5.000</td><td><span class="tag t-ok">sì</span></td></tr>
+      <tr><td>Esempio: minuti, giri, bocciature</td><td class="num">95 / 3 / 1</td><td>da 00_design/COSTI.csv</td><td><span class="tag t-warn">avviso</span></td></tr>
+      <tr><td>Esempio: spesa</td><td class="num">0,52 $</td><td>4 immagini a 0,13 $</td><td>—</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section id="immagini">
+  <h2><span class="n">4</span>Immagini</h2>
+  <div class="imm">
+    <figure><img src="img/ARGOMENTO/prima.jpg" alt="Prima"><figcaption>Prima: cosa si guarda</figcaption></figure>
+    <figure><img src="img/ARGOMENTO/dopo.jpg" alt="Dopo"><figcaption>Dopo, stessa camera e stessa luce</figcaption></figure>
+  </div>
+</section>
+
+<section id="decisioni">
+  <h2><span class="n">5</span>Decisioni aperte</h2>
+  <ol class="decisioni">
+    <li><b>Domanda per l'utente.</b> Opzioni, con la raccomandazione per prima.</li>
+  </ol>
+</section>
+
+<footer>Report a formato fisso, dal modello <code>_template/08_test/report/report_modello.html</code>.</footer>
+</main>
+</div>
+</body>
+</html>

@@ -1,0 +1,12 @@
+{
+  "mcpServers": {
+    "blender": {
+      "command": "uv",
+      "args": ["--directory", "PERCORSO\\DEL\\SERVER\\blender_mcp\\mcp", "run", "blender-mcp"]
+    },
+    "unreal": {
+      "type": "http",
+      "url": "http://127.0.0.1:8000/mcp"
+    }
+  }
+}

@@ -1,0 +1,80 @@
+# 06 — Animazione
+
+Si legge quando un personaggio con rig verde deve camminare, correre, fermarsi o fare un'azione in gioco. Le azioni su un oggetto (sedersi, aprire) hanno anche la scheda 07.
+
+Sigle: [P n] provato nella prova n; [L] letto e mai provato; [L Stefan] dallo studio dei video di Stefan 3D AI (`_docs/ricerca/stefan/`), non ancora provato da noi; [I] ipotesi.
+
+## Ingressi richiesti
+- Rig verde: nomi delle ossa, pesi, sei pose a numeri. [L, audit proposta 19]
+- Ok esplicito dell'utente su modello e texture (regola 16).
+- Animation Blueprint (ABP) del personaggio, da scrivere per lui o da convertire.
+- Una base cercata prima (regola 18): progetto d'esempio di Epic, gratuito, in `D:\UnrealCampioni\`.
+
+## Passi
+1. **Base.** Locomozione e azioni partono da un progetto d'esempio di Epic (Game Animation Sample o simili), mai da zero. La base si modifica con le nostre scelte. [P 3]
+2. **Solo il necessario.** Si copiano le clip scelte e le loro dipendenze dirette, senza il resto del progetto. [P 3]
+3. **Retarget.** Si usa il retargeter di Epic già pronto, duplicato con il nostro personaggio come bersaglio. [P 3]
+   - Una modifica alla volta, misurando lo scivolamento dopo ognuna; si tiene la migliore.
+   - Gambe in "Blend to Source" a 0 se il personaggio ha proporzioni diverse dal manichino. [P 3]
+4. **Controlli numerici sul retarget** (valori già ottenuti [P 3]):
+
+   | Controllo | Valore ottenuto |
+   |---|---|
+   | Ossa: lunghezza contro lo scheletro | scarto 0,04 cm |
+   | Root | 0 gradi di rotazione, root motion presente |
+   | Piedi a terra | 0,4-1,7 cm (riferimento 0,8) |
+   | Scivolamento in appoggio | 1-5 cm/s (fonte 1-4,5) |
+   | Ossa ausiliarie (`ik_foot`, `ik_hand`) | seguono quelle vere |
+5. **Niente modifiche alle chiavi da Python.** Riscrivere le pose accorcia le ossa a ogni passaggio. Tagli, inversioni e loop si fanno in Blender sull'FBX prima dell'import. [P 3]
+6. **Collegamento.** Blend space con le velocità misurate sul piede in appoggio, non sul root. L'asse deve contenere tutti i campioni. Velocità massima del personaggio uguale a quella della clip. [P 3]
+   - `force_root_lock` su ogni clip del blend space: la capsula muove, la clip cammina sul posto. [P 3]
+7. **Foot IK del manichino.** Nell'ABP convertito si scollega (`CR_Mannequin_FootIK`) su ogni personaggio con proporzioni diverse. Nelle clip ritargettate le ossa `ik_foot` restano a zero e il nodo inchioda i piedi. [P 3]
+8. **Etichetta.** Le clip convertite da un altro scheletro marcano l'asset "provvisorio" nello Stato finché non ci sono clip controllate sulle sue proporzioni. Scheletro e pesi sono sempre nostri.
+9. **Prima di ogni prova in gioco** (lista di controllo, nell'ordine) [P 3]:
+   1. Finestra di gioco chiusa prima di salvare. Date dei `.uasset` più nuove dell'FBX. Registro senza `Error Code 32`.
+   2. Se serve esserne sicuri: esportare da Unreal la mesh che usa e guardarla in Blender.
+   3. Foot IK scollegato nell'ABP convertito (`togli_ik_piedi`), su ogni personaggio con proporzioni diverse.
+   4. Controllo finale in gioco, da vicino e da più lati, con l'ABP del gioco. Solo allora si dice "sistemato".
+10. **Prova in gioco.** Finestra di gioco vera con `_tools/prova-gioco.ps1`, lanciato da PowerShell. Input con `_tools/gioca-finestra.ps1`. Prove annunciate, a schermo.
+11. **Fisica di capi e appendici.** Coda, sciarpa, falde, mantello: in Unreal con Physics Asset, Chaos Cloth o il nodo AnimDynamics nell'ABP, sulle ossa extra della scheda 05 (passo 13). Collider sul corpo perché la stoffa non entri. Un capo simulato con Chaos Cloth si fa a piano singolo con materiale a due facce: è un'eccezione allo spessore dei gusci (scheda 03, passo 7), da provare sul primo capo simulato. Parallelo VFX: un nCloth in Maya con i collider sul corpo. [L Stefan]
+
+### Fonti di clip (decisioni del 2026-12-16)
+Ordine: prima le librerie (sotto, "Strumenti"), poi il mocap da video, poi le clip da testo. Tutte sono clip convertite: l'asset resta "provvisorio" finché non ha clip controllate sulle sue proporzioni (passo 8, regola 23).
+- **RGB MoCap: fonte principale quando la clip nasce da un video.** Locale e gratuito, 6-8 GB di VRAM, circa 2 minuti a clip, export FBX sullo scheletro Mannequin, poi retarget sul rig nostro con i controlli del passo 4. Non fa il volto (per il volto: MetaHuman Animator). Decisione dell'utente del 2026-12-16; motivo: nei confronti di Stefan supera QuickMagic e regge il contatto dei piedi (`_docs/ricerca/2026-12-12_stefan-mocap.md`). **Prima dell'uso:** licenze di SMPL-X e MANO per un gioco pubblico, installazione con ok (regola 6). Prova nel prompt 3 di `_docs/ricerca/stefan/PROMPT_DOPO_AUDIT.md`. [L Stefan]
+- **Video di riferimento generati.** Il movimento si può far generare a un modello video e passare a RGB MoCap. I video generati durano **almeno 3 secondi** e sono spesso **al rallentatore**: dopo il mocap si controlla la velocità (passo, durata del ciclo, velocità del piede) contro una clip di libreria dello stesso tipo e si riscala il tempo in Blender prima dell'import (passo 5). Il video si approva prima del mocap. [L Stefan]
+- **Kimodo.cpp tra le fonti di clip provvisorie,** solo dopo la verifica della licenza dei pesi. Clip da testo su CPU (o 2 GB di VRAM), circa 3 secondi in 5 minuti, GLB, niente dita. Codice Apache 2.0; i pesi SOMA v1.1 hanno la NVIDIA Open Model License e il modello di testo usa Llama 3 con termini propri: si legge la scheda ufficiale NVIDIA prima di usarlo in un gioco pubblico. Pesi circa 25 GB. Nota: `_docs/ricerca/stefan/2026-08-30_wknRD5g-vvk.md`. [L Stefan]
+- MotionBricks.cpp (locomozione generata in tempo reale): da seguire, non nel metodo.
+
+## Cancello d'uscita
+| Controllo | Soglia | Strumento |
+|---|---|---|
+| Retarget: ossa, root, piedi a terra, scivolamento sulla clip | tabella del passo 4 | `_tools/azione_sample/azione.py` (`prepara`) per le azioni; per la locomozione da definire |
+| Scivolamento in gioco, con l'ABP del personaggio | piede in appoggio sotto 5 cm/s e sotto 2 cm per passo [I, da tarare] | da costruire (audit, proposta 9) |
+| Condizioni di misura | tre velocità, più partenza, arresto e curva | da costruire (audit, proposta 9) |
+| Asset su disco più recenti dei sorgenti | tutti i `.uasset` toccati | in parte: `_tools/cancello.ps1 -Passaggio animazione -File <uasset>...` controlla che i file indicati siano su disco e più recenti dell'apertura del passaggio; il confronto con i sorgenti è da costruire (audit, proposta 19) |
+| Ossa ausiliarie e lunghezze dopo il retarget | passo 4 | da costruire (audit, proposta 19) |
+| Prova a schermo senza input esterni | prova valida, altrimenti ripetuta | `_tools/gioca-finestra.ps1`: scarta le immagini e ripete una volta, al secondo disturbo si ferma (scheda 12) |
+| Velocità di una clip da video generato | durata del ciclo e velocità del piede entro il ±10% di una clip di libreria dello stesso tipo [I, da tarare] | da costruire; oggi a mano con `strobo_appoggio.py` |
+
+Fogli di fotogrammi e strobo dell'appoggio (`_tools/animazione/foglio_fotogrammi.py`, `strobo_appoggio.py`) sono controlli interni. Non vanno all'utente come materiale di ok: fogli approvati e clip bocciate in gioco. [P 3]
+
+## Stop per l'utente
+- Un solo stop: l'ok sull'animazione in gioco, sulla finestra di gioco o su una sequenza registrata lì. [audit, proposta 10]
+- Nessuna domanda tra uno stop e l'altro.
+
+## Strumenti
+| Strumento | Cosa fa |
+|---|---|
+| `_tools/animazione/strobo_appoggio.py` | foglio strobo dell'appoggio da `pose.json`; piede piantato = grappolo fermo, piede che pattina = striscia |
+| `_tools/animazione/foglio_fotogrammi.py` | impagina i fotogrammi di una clip (controllo interno) |
+| `_tools/animazione/asf_amc_a_bvh.py` | converte ASF/AMC della CMU in BVH. CMU richiede di allineare l'altezza del bacino prima dell'uso [P 3] |
+| `_tools/azione_sample/` | copia, retarget, controlli e collegamento di un'azione (vedi `LEGGIMI.md`) |
+| `_tools/prova-gioco.ps1` | apre la finestra di gioco sul livello di prova |
+| `_tools/gioca-finestra.ps1` | tiene premuti i tasti e salva immagini della finestra; `giu:w` ... `su:w` tiene un tasto giù durante una foto (camminata) |
+| `togli_ik_piedi` | scollega il foot IK; posizione nel repository da definire |
+
+Fonti di clip gratuite adatte a un gioco commerciale: Game Animation Sample (Epic), Motifect (Fab), CMU. Si parte dalle librerie; quando il movimento non c'è, si passa al mocap da video con RGB MoCap (sezione "Fonti di clip"). [P 3]
+
+## Lezioni collegate
+- `_docs/lezioni/unreal_animazione.md`
+- `_docs/lezioni/prove_in_gioco.md`

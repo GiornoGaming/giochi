@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="it"><head><meta charset="utf-8">
+<!-- Tavola dei pezzi. Sfondi: gradiente neutro, mettere qui una cattura del proprio livello (url(...)) al posto dei due linear-gradient di .scena e .sch. Legge stile_ui.json (fonte unica). Render: Edge headless 2560x1600 con --allow-file-access-from-files -->
+<style>
+@font-face{font-family:CL;src:url(font_candidati/CormorantGaramond-Light.ttf)}
+@font-face{font-family:CM;src:url(font_candidati/CormorantGaramond-Medium.ttf)}
+@font-face{font-family:CS;src:url(font_candidati/CormorantGaramond-SemiBold.ttf)}
+@font-face{font-family:CMI;src:url(font_candidati/CormorantGaramond-MediumItalic.ttf)}
+@font-face{font-family:AS;src:url(font_candidati/AlegreyaSans-Medium.ttf)}
+*{box-sizing:border-box;margin:0;padding:0}
+body{width:2560px;height:1600px;background:#15120f;color:#cfc3ad;font-family:AS;font-size:20px;padding:40px 56px;overflow:hidden}
+h1{font-family:CS;font-size:44px;color:#f4e7cf;letter-spacing:2px}
+h2{font-family:AS;font-size:19px;letter-spacing:5px;color:#e2b878;margin:0 0 16px;text-transform:uppercase}
+.nota{font-size:17px;color:#9d917c;line-height:1.35}
+.griglia{display:grid;grid-template-columns:780px 820px 820px;gap:36px;margin-top:26px}
+.box{background:#1d1915;border:1px solid #3a3128;border-radius:6px;padding:22px 26px}
+.sw{display:flex;align-items:center;gap:14px;margin:7px 0}
+.sw i{display:block;width:58px;height:34px;border-radius:4px;border:1px solid #444;background-image:linear-gradient(45deg,#333 25%,transparent 25%,transparent 75%,#333 75%),linear-gradient(45deg,#333 25%,transparent 25%,transparent 75%,#333 75%);background-size:12px 12px;background-position:0 0,6px 6px;position:relative}
+.sw i b{position:absolute;inset:0;border-radius:3px}
+.sw span{font-size:17px}
+.scena{background:linear-gradient(160deg,#0b1220,#1a2236 60%,#0e1424);border-radius:4px;padding:18px 22px;position:relative}
+.ts{color:#f4e7cf;text-shadow:0 2px 0 rgba(0,0,0,.9);white-space:nowrap}
+.mis{font-size:15px;color:#8d826f}
+.riga{display:flex;align-items:baseline;justify-content:space-between;gap:12px;border-bottom:1px solid #2e2720;padding:8px 0}
+.stato{display:flex;align-items:center;gap:20px;padding:10px 0 10px 40px;position:relative}
+.fiamma{position:absolute;left:12px;width:12px;height:18px;background:url(../../03_texture/ui/T_UI_Fiamma.png) center/contain no-repeat}
+.tasto{display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;border:1.5px solid rgba(244,231,207,.8);background:rgba(0,0,0,.45);font-family:AS;font-size:19px;color:#f4e7cf}
+.chiave{width:55px;height:22px;-webkit-mask:url(../../03_texture/ui/T_UI_Chiave.png) center/contain no-repeat;background:#f1d9a8}
+.sch{position:relative;background:linear-gradient(160deg,#0b1220,#1a2236 60%,#0e1424);width:384px;height:216px;border-radius:3px;overflow:hidden}
+.sch .safe{position:absolute;left:5%;right:5%;top:5%;bottom:5%;border:1px dashed rgba(255,200,120,.7)}
+.sch .z{position:absolute;background:rgba(255,170,70,.35);border:1px solid #ffb060;font-size:11px;color:#fff;padding:1px 3px}
+</style></head><body>
+<h1>Tavola dei pezzi dell'interfaccia</h1>
+<div class="nota">Derivata dal concept UI approvato (01_concept/ui/). Misure in px a 1080p; in Unreal scala per lato corto (1440p = 1,333). Corpo UMG = px × 0,75. Valori letti da 07_progetti/ui/stile_ui.json: chi cambia lo stile cambia quel file.</div>
+<div class="griglia">
+ <div>
+  <div class="box"><h2>Colori</h2><div id="colori"></div></div>
+  <div class="box" style="margin-top:26px"><h2>Icone e texture (bianche, tinte in UMG)</h2>
+   <div style="display:flex;gap:36px;align-items:center">
+    <div style="text-align:center"><div class="chiave" style="width:110px;height:44px"></div><div class="mis">T_UI_Chiave 240×96<br>a schermo 55×22</div></div>
+    <div style="text-align:center"><div class="fiamma" style="position:static;width:32px;height:48px;margin:auto"></div><div class="mis">T_UI_Fiamma 64×96<br>a schermo 12×18</div></div>
+    <div style="text-align:center"><div style="width:120px;height:60px;background:url(../../03_texture/ui/T_UI_Velo.png) center/contain no-repeat;filter:invert(1)"></div><div class="mis">T_UI_Velo 512×256<br>nero 60%</div></div>
+    <div style="text-align:center"><div style="width:120px;height:60px;background:url(../../03_texture/ui/T_UI_Bagliore.png) center/contain no-repeat"></div><div class="mis">T_UI_Bagliore 256×128<br>tinta brace</div></div>
+   </div></div>
+  <div class="box" style="margin-top:26px"><h2>Margini e scala</h2>
+   <div style="display:flex;gap:22px"><div class="sch"><div class="safe"></div>
+     <div class="z" style="left:5%;top:5%">obiettivo</div><div class="z" style="right:5%;bottom:5%">inventario</div>
+     <div class="z" style="left:44%;top:58%">messaggio</div><div class="z" style="left:66%;top:66%">invito</div></div>
+    <div class="nota" style="width:300px">Margine di sicurezza 96×54 px (5%, come il title safe TV).<br><br>Scala: regola DPI di Unreal per lato corto, 1080 = 1,0. A 1440p tutto ×1,333, a 4K ×2.<br><br>Invito ancorato all'oggetto: punto del mondo proiettato sullo schermo, tenuto dentro il margine.</div></div></div>
+ </div>
+ <div>
+  <div class="box"><h2>Testi</h2><div id="testi"></div></div>
+ </div>
+ <div>
+  <div class="box"><h2>Pulsante: stati</h2>
+   <div class="scena" id="stati"></div>
+   <div class="nota" style="margin-top:10px">Una sola voce (WBP_Voce) per menu, pausa e fine. Selezionato = fuoco della tastiera/pad o mouse sopra: la fiamma compare a 22 px dal testo. Premuto: scala 0,97. Altezza voce 48 px, spazio 6 px in colonna, 80 px in riga.</div></div>
+  <div class="box" style="margin-top:26px"><h2>Cursore (volume, sensibilità)</h2>
+   <div class="scena"><div id="slider"></div></div>
+   <div class="nota" style="margin-top:10px">Traccia 360×4, manopola 18. Passo 5% con frecce o croce del pad; selezionato = alone brace sulla manopola.</div></div>
+  <div class="box" style="margin-top:26px"><h2>Invito e inventario</h2>
+   <div class="scena" style="display:flex;gap:46px;align-items:center">
+    <div style="display:flex;align-items:center;gap:12px"><span class="tasto" style="border-radius:4px">E</span><span class="ts" style="font-family:CM;font-size:30px">Apri il baule</span></div>
+    <div style="display:flex;align-items:center;gap:12px"><span class="tasto" style="border-radius:50%">A</span><span class="ts" style="font-family:CM;font-size:30px">Apri</span></div>
+    <div style="display:flex;align-items:center;gap:14px"><span class="ts" style="font-family:CS;font-size:16px;letter-spacing:6px;color:#e2b878">CON TE</span><div class="chiave"></div></div>
+   </div>
+   <div class="nota" style="margin-top:10px">Tasto: riquadro 34 px, bordo 1,5, raggio 4 (tastiera) o 17 (pad). Il segno cambia con l'ultimo dispositivo usato.</div></div>
+ </div>
+</div>
+<script>
+fetch('stile_ui.json').then(r=>r.json()).then(S=>{
+ const rgba=c=>`rgba(${c[0]},${c[1]},${c[2]},${c[3]})`, hex=c=>'#'+c.slice(0,3).map(v=>v.toString(16).padStart(2,'0')).join('').toUpperCase();
+ document.getElementById('colori').innerHTML=Object.entries(S.colori).map(([n,c])=>`<div class="sw"><i><b style="background:${rgba(c)}"></b></i><span><b style="color:#f4e7cf">${n}</b> &nbsp;${hex(c)} · alfa ${c[3]}</span></div>`).join('');
+ const fam={light:'CL',medium:'CM',semibold:'CS',medium_italic:'CMI',tasti:'AS'};
+ const nomiF={light:'Cormorant Garamond Light',medium:'Cormorant Garamond Medium',semibold:'Cormorant Garamond SemiBold',medium_italic:'Cormorant Garamond Medium Italic',tasti:'Alegreya Sans Medium'};
+ const esempi={titolo:'FARO',titolo_pausa:'PAUSA',sottotitolo:'una notte di tempesta',voce:'Opzioni',etichetta:'ORA',corpo:'Trova la chiave della porta',invito:'Apri il baule',tasto:'E',crediti:'Thunder sounds — Gregor Quendel'};
+ document.getElementById('testi').innerHTML=Object.entries(S.testi).map(([n,t])=>`<div class="riga"><div class="scena" style="padding:6px 14px;max-width:520px;overflow:hidden"><span class="ts" style="font-family:${fam[t.font]};font-size:${Math.min(t.px,96)}px;letter-spacing:${t.spaziatura_px}px;color:${rgba(S.colori[t.colore])}">${esempi[n]}</span></div>
+  <div class="mis" style="text-align:right;min-width:230px"><b style="color:#f4e7cf">${n}</b><br>${nomiF[t.font]}<br>${t.px} px → UMG ${Math.round(t.px*0.75*10)/10} · spaz. ${t.spaziatura_px} px<br>${t.colore}${t.maiuscolo?' · maiuscolo':''}${t.px>96?' (qui ridotto a 96)':''}</div></div>`).join('')+
+  `<div class="nota" style="margin-top:10px">Ombra di ogni testo: offset 0,2 px, nero 90%. Sopra zone chiare (lanterna, stufa) il testo poggia su T_UI_Velo.</div>`;
+ const P=S.pulsante.stati;
+ document.getElementById('stati').innerHTML=Object.entries(P).map(([n,s])=>`<div class="stato">${s.fiamma?'<span class="fiamma"></span>':''}<span class="ts" style="font-family:CM;font-size:36px;color:${rgba(S.colori[s.colore])};${s.bagliore?`text-shadow:0 0 ${20*s.bagliore}px rgba(255,170,70,${s.bagliore}),0 2px 0 rgba(0,0,0,.9)`:''};${s.scala?`transform:scale(${s.scala});transform-origin:left`:''}">Gioca</span><span class="mis" style="color:#d8ccb4">${n}</span></div>`).join('');
+ const sl=(t,v,sel)=>`<div style="margin:10px 0"><div class="ts" style="font-family:CMI;font-size:24px">${t}</div><div style="display:flex;align-items:center;gap:14px;margin-top:8px"><div style="position:relative;width:360px;height:4px;background:${rgba(S.colori.traccia)}"><div style="position:absolute;left:0;top:0;bottom:0;width:${v}%;background:#f4e7cf"></div><div style="position:absolute;left:calc(${v}% - 9px);top:-7px;width:18px;height:18px;border-radius:50%;background:#fff3d6;${sel?'box-shadow:0 0 14px 4px rgba(255,170,70,.75)':''}"></div></div><span class="ts" style="font-family:CM;font-size:24px">${v}</span><span class="mis" style="color:#d8ccb4">${sel?'selezionato':'normale'}</span></div></div>`;
+ document.getElementById('slider').innerHTML=sl('Volume generale',80,true)+sl('Sensibilità del mouse',50,false);
+});
+</script></body></html>
