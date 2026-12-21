@@ -22,7 +22,7 @@ git lfs pull --include "02_modelli/props/<asset>*,07_progetti/blender/<asset>*"
 In PowerShell: `$env:GIT_LFS_SKIP_SMUDGE=1` prima del clone.
 
 ### Asset di terzi
-Gli asset di Fab, Megascans e simili non sono nel repository: l'elenco con i link è in `00_design/TERZI.md`. Scaricali con il tuo account nella cartella indicata.
+Gli asset di Fab, Megascans e simili non sono nel repository: l'elenco con i link è in `00_design/TERZI.md`. Non devi cercarli a mano: fai doppio clic su `PREPARA.bat` nella cartella del gioco. Si apre una pagina con anteprima e link di quello che manca; quando l'hai preso, rilancialo e rifà da solo le nostre modifiche. Serve Unreal della versione scritta in `00_design/da_scaricare.json`.
 
 ## 2. I tuoi strumenti, mai quelli di altri
 - Usi **le tue** chiavi e **i tuoi** crediti (Gemini, Tripo, qualunque servizio). Nessuna chiave sta nel repository e nessun workflow spende crediti.

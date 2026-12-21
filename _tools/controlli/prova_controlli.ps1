@@ -105,6 +105,9 @@ Esito 'bacheca  asset a posto con iterazioni ed esito, liste discordi segnalate,
 $codice = Lancia 'python' @("$strumenti\percorsi.py", '--prova')
 Esito 'percorsi  esiti con percorsi relativi al gioco, a <RADICE> o al solo nome' ($codice -eq 0) "codice $codice"
 
+$codice = Lancia 'python' @("$strumenti\prepara.py", '--prova')
+Esito 'prepara  copie dal motore, pacchetti mancanti o in altra qualita, ricette pronte o in attesa' ($codice -eq 0) "codice $codice"
+
 # 6. controlli dei repository pubblici (_docs/PUBBLICAZIONE.md, 5): ognuno con il suo caso buono e cattivo (--prova)
 foreach ($c in @(
         @('segreti', 'file privati, chiavi, email e percorsi di macchina bloccati; esempi e binari ammessi'),

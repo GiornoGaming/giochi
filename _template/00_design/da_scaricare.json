@@ -1,0 +1,9 @@
+{
+ "gioco": "__NOME_GIOCO__",
+ "unreal": "5.9",
+ "progetto": "07_progetti/unreal/__NOME_GIOCO__/__NOME_GIOCO__.uproject",
+ "mappa": "",
+ "dal_motore": [],
+ "pacchetti": [],
+ "ricette": []
+}

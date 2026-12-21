@@ -9,6 +9,4 @@ Ogni cartella della colonna "Cartella" ha la sua riga nel `.gitignore` del gioco
 | _nessuno per ora_ | | | | | |
 
 ## Come si scaricano
-1. Fab: apri il link, "Aggiungi alla libreria", poi dal plugin Fab di Unreal o dal Launcher "Aggiungi al progetto" sul progetto del gioco.
-2. Controlla che la cartella creata in `Content/` sia quella della tabella.
-3. Apri il progetto: se mancano asset di questa tabella, Unreal segnala riferimenti mancanti (non è un errore del repository).
+Doppio clic su `PREPARA.bat` nella cartella del gioco. Il comando legge `00_design/da_scaricare.json`, copia da Unreal i contenuti di Epic, apre una pagina con anteprima e link dei pacchetti Fab che mancano e, quando ci sono, rifà da solo le nostre modifiche (ricette). Si può rilanciare quante volte si vuole: alla fine dice "Tutto pronto" oppure che cosa manca ancora.
