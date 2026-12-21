@@ -631,7 +631,7 @@ tr:last-child td{border-bottom:none}
 .chip.on{background:var(--ink);border-color:var(--ink);color:var(--bg)}
 .scheda{background:var(--card);border:1px solid var(--line);border-radius:12px;margin-bottom:18px;scroll-margin-top:16px}
 .scheda[hidden]{display:none}
-.scheda.evidenza{border-color:#6b6c69}
+.torna{display:none;margin:0 0 16px;font-weight:600}#v-asset.uno .torna{display:inline-block}#v-asset.uno .titolo,#v-asset.uno .filtri{display:none}
 .testa{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;padding:16px 20px 12px}
 .testa .cod{font:12px Consolas,monospace;color:var(--dim);margin-bottom:2px}
 .testa h3{margin:0;font-size:19px;font-weight:600}
@@ -677,34 +677,34 @@ details.storia[open] summary{margin-bottom:8px}
 footer{margin-top:28px;color:var(--dim);font-size:12px}
 @media (max-width:1100px){.riassunto{grid-template-columns:1fr 1fr}.due{grid-template-columns:1fr}}
 @media (max-width:900px){.wrap{grid-template-columns:1fr}aside{position:static;height:auto}.dati{grid-template-columns:1fr 1fr}
-main{padding:18px 14px}.galleria{grid-template-columns:1fr}.passi li{font-size:0}.passi li.qui{font-size:11px}}
+main{padding:18px 14px}.galleria{grid-template-columns:minmax(0,1fr)}.passi li{font-size:0}.passi li.qui{font-size:11px}}
 """
 
 JS = """
-const scelta={cat:'tutte',passo:'tutti',stato:'tutti',testo:''};
+const scelta={cat:'tutte',passo:'tutti',stato:'tutti',testo:'',sola:''};
 const viste=[...document.querySelectorAll('.vista')];
 function applica(){
   let n=0;
   document.querySelectorAll('.scheda[data-cat]').forEach(s=>{
     const ok=(scelta.cat==='tutte'||s.dataset.cat===scelta.cat)&&(scelta.passo==='tutti'||s.dataset.passo===scelta.passo)
       &&(scelta.stato==='tutti'||s.dataset.stato===scelta.stato)&&(!scelta.testo||s.dataset.cerca.includes(scelta.testo));
-    s.hidden=!ok;if(ok)n++;});
+    s.hidden=scelta.sola?s.id!==scelta.sola:!ok;if(!s.hidden)n++;});
+  document.getElementById('v-asset').classList.toggle('uno',!!scelta.sola);
   document.querySelectorAll('.menu a[data-cerca]').forEach(a=>a.hidden=!!scelta.testo&&!a.dataset.cerca.includes(scelta.testo));
   document.querySelectorAll('.chip').forEach(c=>c.classList.toggle('on',scelta[c.dataset.f]===c.dataset.v));
   document.getElementById('mostrati').textContent=n;
 }
 function mostra(){
   const h=decodeURIComponent(location.hash.slice(1))||'panoramica';
-  let vista=h,scheda=null;
-  if(h.startsWith('a-')){vista='asset';scheda=document.getElementById(h);scelta.cat='tutte';scelta.passo='tutti';scelta.stato='tutti';}
+  let vista=h,scheda=null;scelta.sola='';
+  if(h.startsWith('a-')){vista='asset';scheda=document.getElementById(h);if(scheda)scelta.sola=h;scelta.cat='tutte';scelta.passo='tutti';scelta.stato='tutti';}
   else if(h.startsWith('cat-')){vista='asset';scelta.cat=h.slice(4);}
   else if(h==='asset'){scelta.cat='tutte';}
   if(!document.getElementById('v-'+vista))vista='panoramica';
   viste.forEach(v=>v.hidden=v.id!=='v-'+vista);
   document.querySelectorAll('.menu a').forEach(a=>a.classList.toggle('attivo',a.getAttribute('href')==='#'+h));
-  document.querySelectorAll('.scheda.evidenza').forEach(s=>s.classList.remove('evidenza'));
   applica();
-  if(scheda){scheda.classList.add('evidenza');scheda.scrollIntoView();}else window.scrollTo(0,0);
+  window.scrollTo(0,0);
 }
 document.querySelectorAll('.chip').forEach(b=>b.addEventListener('click',()=>{scelta[b.dataset.f]=b.dataset.v;applica();}));
 document.querySelector('.cerca').addEventListener('input',ev=>{scelta.testo=ev.target.value.trim().toLowerCase();
@@ -815,7 +815,7 @@ def html_scheda(s, gioco, uscita):
                 + galleria_semplice("Render", s["render"], gioco, uscita)
                 + galleria_semplice("In gioco", s["gioco"], gioco, uscita))
     gallerie = f'<div class="gallerie">{gallerie}</div>' if gallerie else '<div class="vuoto">Nessuna immagine nei posti della convenzione.</div>'
-    avvisi = "".join(f'<div class="nota">{a}</div>' for a in s["avvisi"])
+    avvisi = "".join(f'<div class="nota">{a}</div>' for a in s["avvisi"]) if MODO != "pubblica" else ""   # note per chi lavora, non per il pubblico
     categoria = f" · {e(s['categoria'])}" if s["categoria"] else ""
     cerca = e((s["nome"] + " " + (s["codice"] or "")).lower())
     return f"""
@@ -892,7 +892,7 @@ def menu_link(href, testo, n=None, pallino=None, cerca=None):
     return f'<a href="#{href}"{c}>{p}<span class="nome">{e(testo)}</span>{conta}</a>'
 
 
-def scrivi(gioco, modo="locale", uscita=None, comune=""):
+def scrivi(gioco, modo="locale", uscita=None, comune="", giochi=()):
     """modo: locale (bacheca/ del gioco), web (in piu' le versioni web), pubblica (in uscita, solo da web/)."""
     global MODO
     if modo == "web" and not Image:
@@ -929,7 +929,7 @@ def scrivi(gioco, modo="locale", uscita=None, comune=""):
     passi = [p for p in PASSI + ["produzione"] if any(s["passo"] == p for s in elenco)] + (["altro"] if any(not s["passo"] for s in elenco) else [])
     ordine_stati = ["in corso", "attende l'utente", "provvisorio", "approvato", "bocciato", "superato"]
     stati = sorted({s["stato"][0] for s in elenco}, key=lambda x: (ordine_stati.index(x) if x in ordine_stati else 99, x))
-    v_asset = vista("asset", titolo_vista("Asset", f'<span id="mostrati">{len(elenco)}</span> di {len(elenco)}')
+    v_asset = vista("asset", '<a class="torna" href="#asset">← Tutti gli asset</a>' + titolo_vista("Asset", f'<span id="mostrati">{len(elenco)}</span> di {len(elenco)}')
                     + f'<div class="filtri"><div class="g"><span class="l">Categoria</span>{chips("cat", cat_presenti, etichette_cat, "tutte")}</div>'
                     f'<div class="g"><span class="l">Passaggio</span>{chips("passo", passi)}</div>'
                     f'<div class="g"><span class="l">Stato</span>{chips("stato", stati)}</div></div>' + schede_html)
@@ -1074,7 +1074,7 @@ def scrivi(gioco, modo="locale", uscita=None, comune=""):
     if pubblica:
         corpo, menu = vetrina.parole(corpo), vetrina.parole(menu)
     titolo = f'{scheda_vetrina["nome"]} — GiornoGaming' if pubblica else f"{nome_gioco} — bacheca"
-    marchio = vetrina.marchio(scheda_vetrina["nome"], comune) if pubblica else \
+    marchio = vetrina.marchio(scheda_vetrina["nome"], comune, giochi, os.path.basename(uscita)) if pubblica else \
         f'<div class="marchio"><h1>{e(nome_gioco)}</h1><div class="sub">bacheca · {ora}</div></div>'
     icona = f'\n<link rel="icon" href="{e(comune)}/marchio.svg">' if pubblica and comune else ""
     cerca = "Cerca un pezzo" if pubblica else "Cerca un asset"
@@ -1190,7 +1190,7 @@ def prova():
                    "disegno": "../fuori.png", "in_gioco": "01_concept/props/sedia_fronte_it02.png",
                    "fatto": [{"nome": "Sedia", "testo": "c'e'", "asset": "SM_Sedia"}, {"nome": "Nulla", "asset": "SM_Nulla"}]},
                   open(os.path.join(g, "00_design", "vetrina.json"), "w", encoding="utf-8"))
-        pagina_pub, _ = scrivi(g, "pubblica", pub, "../comune")
+        pagina_pub, _ = scrivi(g, "pubblica", pub, "../comune", [{"nome": "Prova", "indirizzo": "giocoprova"}, {"nome": "Altro <i>", "indirizzo": "altro"}, {"nome": "Male", "indirizzo": "../fuori"}])
         avvisi_vetrina = " | ".join(vetrina.AVVISI)
         testo_pub = open(pagina_pub, encoding="utf-8").read()
         immagini_pub = os.listdir(os.path.join(pub, "img"))
@@ -1216,6 +1216,10 @@ def prova():
             ("vetrina: ritaglio applicato", not Image or Image.open(os.path.join(pub, "img", "vetrina_08_test_screenshot_sedia_a.jpg")).size == (1200, 500)),
             ("pubblica: parole senza gergo, locale invariata", all(x not in testo_pub for x in ("Style bible", ">Cancelli<", ">Tutti gli asset<", "Cerca un asset"))
              and ">Cancelli<" in testo and "Cerca un asset" in testo and "v-stato" not in testo),
+            ("pubblica: menu dei giochi, con quello aperto segnato e gli indirizzi strani scartati", 'href="../giocoprova/" aria-current="page"' in testo_pub
+             and 'href="../altro/">Altro &lt;i&gt;<' in testo_pub and "fuori" not in testo_pub and 'class="giochi"' not in testo),
+            ("pubblica: niente avvisi di lavoro nelle schede, in locale si'", "non nella tabella" in testo and "non nella tabella" not in testo_pub),
+            ("un pezzo aperto si vede da solo, con il ritorno all'elenco", 'class="torna" href="#asset">← Tutti i pezzi<' in testo_pub and "scelta.sola" in testo_pub),
             ("pubblica: diario e decisioni presenti", 'id="v-doc-decisioni"' in testo_pub),
         ]
         for nome, ok in attese:
@@ -1229,7 +1233,12 @@ if __name__ == "__main__":
     if len(sys.argv) > 1 and sys.argv[1] == "--prova":
         sys.exit(prova())
     argomenti = sys.argv[1:]
-    modo, uscita, comune = "locale", None, ""
+    modo, uscita, comune, giochi = "locale", None, "", []
+    if "--elenco" in argomenti:            # i giochi del sito, per il menu in alto: [{"nome": ..., "indirizzo": ...}]
+        i = argomenti.index("--elenco")
+        with open(argomenti[i + 1], encoding="utf-8") as f:
+            giochi = json.load(f)
+        del argomenti[i:i + 2]
     if "--comune" in argomenti:
         i = argomenti.index("--comune")
         comune = argomenti[i + 1].rstrip("/") if i + 1 < len(argomenti) else ""
@@ -1244,7 +1253,7 @@ if __name__ == "__main__":
         print(__doc__)
         sys.exit(2)
     try:
-        pagina, elenco = scrivi(argomenti[0], modo, uscita, comune)
+        pagina, elenco = scrivi(argomenti[0], modo, uscita, comune, giochi)
     except RuntimeError as err:
         print(f"Bacheca non scritta: {err}")
         sys.exit(2)

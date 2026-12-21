@@ -9,6 +9,7 @@ del canale e' scritto e il carattere e' quello di sistema.
 import html
 import json
 import os
+import re
 
 FILE = "00_design/vetrina.json"
 AVVISI = []
@@ -111,9 +112,16 @@ def partecipa(repository=""):
             f"<div class=\"ro\"><h3>Costruite un pezzo</h3><p>Un disegno, un modello, un suono, un po' di codice: lo fate con i vostri strumenti, anche a mano, e lo proponete su GitHub.{link}</p></div></div>")
 
 
-def marchio(nome, comune):
+def marchio(nome, comune, giochi=(), aperto=""):
+    """Logo e nome del gioco; con l'elenco dei giochi del sito il nome diventa il menu per cambiare gioco."""
     logo = f'<img src="{e(comune)}/logo.svg" alt="GiornoGaming">' if comune else "GiornoGaming"
-    return (f'<div class="marchio"><a href="../" aria-label="Tutti i giochi">{logo}</a><h1>{e(nome)}</h1></div>'
+    titolo = f"<h1>{e(nome)}</h1>"
+    giochi = [g for g in giochi if re.fullmatch(r"[a-z0-9-]+", g["indirizzo"])]
+    if giochi:
+        voci = "".join(f'<a href="../{g["indirizzo"]}/"{" aria-current=" + chr(34) + "page" + chr(34) if g["indirizzo"] == aperto else ""}>{e(g["nome"])}</a>' for g in giochi)
+        titolo = (f'<details class="giochi"><summary title="Cambia gioco">{titolo}</summary>'
+                  f'<nav aria-label="Cambia gioco">{voci}<a class="casa" href="../">Tutti i giochi</a></nav></details>')
+    return (f'<div class="marchio"><a href="../" aria-label="Tutti i giochi">{logo}</a>{titolo}</div>'
             '<button class="apri" aria-expanded="false">Menu del gioco</button>')
 
 
@@ -124,7 +132,7 @@ PAROLE = [(f'<span class="nome">{a}</span>', f'<span class="nome">{b}</span>') f
         ("Concept", "Disegni"), ("Produzione", "I pezzi del gioco"), ("Qualità", "Dietro le quinte"))] + [(f"<h2>{a}</h2>", f"<h2>{b}</h2>") for a, b in (
             ("Panoramica", "Stato dei lavori"), ("Design (GDD)", "Il progetto"), ("Style bible", "Lo stile"), ("Asset", "I pezzi del gioco"),
             ("Cancelli", "Controlli"), ("Concept · Prop", "Disegni · Oggetti"))] + [
-    ("<h2>Concept · ", "<h2>Disegni · "), (">tutti i prop<", ">tutti gli oggetti<"), ("Cerca un asset", "Cerca un pezzo"),
+    ("<h2>Concept · ", "<h2>Disegni · "), (">tutti i prop<", ">tutti gli oggetti<"), ("Cerca un asset", "Cerca un pezzo"), ("← Tutti gli asset<", "← Tutti i pezzi<"),
     ("<h3>Aspettano l'utente</h3>", "<h3>Aspettano una decisione</h3>"), ("<h3>Ultimi cancelli</h3>", "<h3>Ultimi controlli</h3>"),
     ("<b>Attendono l&#x27;utente</b>", "<b>Aspettano una decisione</b>"), ("<b>Attendono l'utente</b>", "<b>Aspettano una decisione</b>"),
     ("<b>Ok dell'utente</b>", "<b>Ok di Giorno</b>"), ("<b>Cancelli verdi</b>", "<b>Controlli passati</b>"), (">attende l&#x27;utente<", ">aspetta una decisione<"), (">attende l'utente<", ">aspetta una decisione<"),
@@ -171,6 +179,11 @@ body{font:500 15px/1.55 Geist,system-ui,sans-serif}code,.testa .cod,.imm figcapt
 .pannello,.scheda,.cont,.riassunto,.cerca,.filtri,.tag,.chip,.imm img,.nota,.menu a,.menu summary{border-radius:0}
 .marchio a{display:block;margin-bottom:22px;font-weight:700;text-decoration:none}.marchio img{width:128px;display:block}
 .marchio h1{font-size:28px;letter-spacing:-.02em;line-height:1.1;overflow-wrap:anywhere}
+.giochi{position:relative}.giochi summary{display:flex;align-items:center;justify-content:space-between;gap:10px;cursor:pointer;list-style:none;min-height:44px}
+.giochi summary::-webkit-details-marker{display:none}.giochi summary::after{content:"";width:9px;height:9px;border:solid var(--or);border-width:0 3px 3px 0;transform:translateY(-3px) rotate(45deg);flex:none;margin-right:6px}
+.giochi[open] summary::after{transform:translateY(3px) rotate(225deg)}.giochi summary:hover h1{color:var(--or)}.giochi summary:focus-visible{outline:3px solid var(--bl)}
+.giochi nav{background:var(--sc);border:1px solid var(--bd);margin-top:8px}.marchio .giochi nav a{display:flex;align-items:center;min-height:46px;margin:0;padding:0 14px;font-size:16px;border-left:4px solid transparent}
+.marchio .giochi nav a:hover{background:var(--soft)}.marchio .giochi nav a[aria-current]{border-color:var(--or)}.marchio .giochi nav .casa{border-top:1px solid var(--bd);color:var(--gr);font-weight:500}
 .menu a{padding:8px}.menu a.attivo{background:var(--or);color:#fff;box-shadow:none}.menu a.attivo .n{color:#fff}.menu a.zero{display:none}
 .chip.on{background:var(--or);border-color:var(--or);color:#fff}
 code{overflow-wrap:anywhere}.titolo h2{font-size:32px;font-weight:700;letter-spacing:-.02em}.apri{display:none}
@@ -183,8 +196,8 @@ code{overflow-wrap:anywhere}.titolo h2{font-size:32px;font-weight:700;letter-spa
 .carta.nuda{grid-template-columns:1fr}.carta.nuda>div{padding-left:18px}
 a.carta:hover{border-color:var(--or)}.carta img{height:100%;min-height:150px}.carta>div{padding:16px 18px 16px 0}.gg .carta p{font-size:16px;line-height:1.45;margin-top:6px}
 @media(max-width:1200px){.colonne{grid-template-columns:1fr}.gg .tre{gap:24px}}
-@media(max-width:900px){aside{padding:16px;border-right:0;border-bottom:1px solid var(--line)}
-.marchio{display:flex;align-items:center;justify-content:space-between;gap:16px;border:0;margin:0;padding:0 0 12px}.marchio a{margin:0}.marchio img{width:104px}.marchio h1{font-size:22px}
+@media(max-width:900px){aside{padding:16px;border-right:0;border-bottom:1px solid var(--line);position:relative;z-index:5;overflow:visible}.titolo{flex-wrap:wrap;gap:4px 16px}.titolo>*,.testa>*{min-width:0;overflow-wrap:anywhere}.testa .tag{white-space:normal}
+.marchio{display:flex;align-items:center;justify-content:space-between;gap:16px;border:0;margin:0;padding:0 0 12px}.marchio a{margin:0}.marchio img{width:104px}.marchio h1{font-size:22px}.giochi nav{position:absolute;right:0;top:100%;z-index:5;min-width:220px}
 .apri{display:block;width:100%;min-height:46px;background:var(--card);border:1px solid var(--line);color:var(--ink);font:700 16px Geist,system-ui,sans-serif}
 aside:not(.aperto)>.cerca,aside:not(.aperto)>.gruppo{display:none}aside.aperto .cerca{margin-top:12px}
 .inizio .testo,.confronto,.gg .tre{grid-template-columns:1fr;gap:22px}.inizio h2{margin-top:52px}.carta{grid-template-columns:112px 1fr;gap:16px}.passi{overflow:hidden}}
@@ -195,4 +208,7 @@ document.querySelectorAll('[data-vai]').forEach(b=>b.onclick=()=>document.getEle
 const lato=document.querySelector('aside'),apri=document.querySelector('.apri');
 const menuAperto=v=>{lato.classList.toggle('aperto',v);apri.setAttribute('aria-expanded',v)};
 apri.onclick=()=>menuAperto(!lato.classList.contains('aperto'));window.addEventListener('hashchange',()=>menuAperto(false));
+const giochi=document.querySelector('.giochi');
+if(giochi){document.addEventListener('click',ev=>{if(!giochi.contains(ev.target))giochi.open=false});
+giochi.addEventListener('keydown',ev=>{if(ev.key==='Escape'){giochi.open=false;giochi.querySelector('summary').focus()}})}
 """
