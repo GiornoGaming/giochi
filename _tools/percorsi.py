@@ -1,7 +1,7 @@
 """
 Percorsi negli esiti scritti su disco: mai assoluti (regola 10; _docs/CONVENZIONI.md, "Percorsi nei documenti e negli
 script"). Un esito finisce nel repository del gioco e nella bacheca pubblica: un percorso come
-D:/ai/GIOCHI/<Gioco>/02_modelli/... diventa 02_modelli/..., relativo alla cartella del gioco.
+<RADICE>/<Gioco>/02_modelli/... (percorso intero) diventa 02_modelli/..., relativo alla cartella del gioco.
 
     import percorsi
     json.dump(percorsi.ripulisci(esito), f)          # stringhe con percorsi assoluti -> relative al gioco
@@ -73,7 +73,7 @@ def prova():
         casi = [
             ({"file": fbx}, {"file": "02_modelli/props/SM_Sedia.fbx"}),
             ({"log": os.path.join(madre, "_tools", "x.log").replace("\\", "/")}, {"log": "<RADICE>/_tools/x.log"}),
-            ({"foto": ["C:\\altrove\\a.png"]}, {"foto": ["<fuori>/a.png"]}),
+            ({"foto": ["C:\\altrove\\a.png"]}, {"foto": ["<fuori>/a.png"]}),  # segreti: ok (caso di prova)
             ({"asset": "/Game/Faro/BP_X", "testo": "ok", "n": 3}, {"asset": "/Game/Faro/BP_X", "testo": "ok", "n": 3}),
         ]
         for dato, atteso in casi:

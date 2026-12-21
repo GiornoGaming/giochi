@@ -11,6 +11,8 @@ Versioni web (_docs/PUBBLICAZIONE.md, 4 e 6): ogni immagine usata dalla bacheca,
 git normale, fuori da LFS (.gitattributes del gioco), cosi' il sito si costruisce senza scaricare i file LFS.
 --pubblica legge le immagini SOLO da web/ (le sorgenti possono essere puntatori LFS) e lascia fuori i costi
 (COSTI.csv mai pubblico) e i report di 08_test/report; le immagini senza versione web restano fuori e si elencano.
+La prima schermata pubblica viene da <gioco>/00_design/vetrina.json (_tools/bacheca_vetrina.py); con --comune <percorso>
+(relativo alla pagina, es. ../comune) usa logo e font che il sito mette in quella cartella.
 
 Legge STATO.md (tabella "Asset"), 00_design/ASSET_LIST.md, 08_test/cancelli/<Asset>_<passaggio>.md e le immagini
 nei posti fissi della convenzione. Le immagini si copiano ridotte (1200 px, JPG) se c'e' Pillow, altrimenti
@@ -29,6 +31,8 @@ import sys
 
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "controlli"))
 from asset_list import leggi as leggi_asset_list  # noqa: E402
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import bacheca_vetrina as vetrina  # noqa: E402
 
 try:
     from PIL import Image
@@ -39,7 +43,8 @@ LATO = 1200
 MODO = "locale"          # locale | web | pubblica (lo imposta scrivi)
 SENZA_WEB = []           # in modo pubblica: immagini senza versione web, lasciate fuori
 # Crediti e soldi stanno solo in COSTI.csv (_docs/PUBBLICAZIONE.md, 6): --pubblica elenca le righe dei testi pubblici che li nominano
-TESTI_PUBBLICI = ("DIARIO.md", "STATO.md", "00_design/DECISIONI.md", "00_design/GDD.md", "01_concept/STYLE_BIBLE.md", "01_concept/PROMPT_LOG.md")
+TESTI_PUBBLICI = ("DIARIO.md", "STATO.md", "00_design/DECISIONI.md", "00_design/GDD.md", "00_design/vetrina.json",
+                  "01_concept/STYLE_BIBLE.md", "01_concept/PROMPT_LOG.md")
 SPESA = re.compile(r"\d[\d.,]*\s*(crediti|credits|\$|usd|€|euro|dollari)(?![A-Za-z])|[\$€]\s*\d|\bspes[aoie]\b[^.|]*\d", re.I)
 
 
@@ -52,7 +57,7 @@ def spese_nei_testi(gioco):
             continue
         for n, riga in enumerate(open(p, encoding="utf-8"), 1):
             m = SPESA.search(riga)
-            if m:
+            if m and "COSTI.csv" not in riga:  # la riga che ricorda la regola non e' una spesa
                 trovate.append((rel, n, riga[max(0, m.start() - 30):m.end() + 10].strip()))
     return trovate
 ULTIME = 8
@@ -231,6 +236,21 @@ def copia(sorgente, gioco, uscita):
             os.makedirs(os.path.dirname(web), exist_ok=True)
             shutil.copy2(dest, web)
     return "img/" + nome
+
+
+def foto_vetrina(d, gioco, uscita):
+    """Immagine della prima schermata pubblica, con il suo ritaglio (es. la barra del titolo di una cattura)."""
+    src = copia(os.path.join(gioco, *d["file"].split("/")), gioco, uscita)
+    if not src or not d["ritaglio"] or not Image:
+        return src
+    with Image.open(os.path.join(uscita, *src.split("/"))) as im:
+        s, a, dx, b = d["ritaglio"]
+        if s + dx >= im.width or a + b >= im.height:
+            vetrina.AVVISI.append(f"{d['file']}: ritaglio piu' grande dell'immagine")
+            return src
+        nuovo = "img/vetrina_" + os.path.basename(src)
+        im.convert("RGB").crop((s, a, im.width - dx, im.height - b)).save(os.path.join(uscita, *nuovo.split("/")), quality=88)
+    return nuovo
 
 
 # ---------------------------------------------------------------- schede
@@ -862,7 +882,7 @@ def menu_link(href, testo, n=None, pallino=None, cerca=None):
     return f'<a href="#{href}"{c}>{p}<span class="nome">{e(testo)}</span>{conta}</a>'
 
 
-def scrivi(gioco, modo="locale", uscita=None):
+def scrivi(gioco, modo="locale", uscita=None, comune=""):
     """modo: locale (bacheca/ del gioco), web (in piu' le versioni web), pubblica (in uscita, solo da web/)."""
     global MODO
     if modo == "web" and not Image:
@@ -930,6 +950,17 @@ def scrivi(gioco, modo="locale", uscita=None):
                    + f'<div class="pannello" style="margin-bottom:18px"><h3>Avanzamento: asset per categoria e passaggio (esclusi i superati)</h3>{griglia}</div>'
                    + f'<div class="due"><div class="pannello"><h3>Aspettano l\'utente</h3><div class="doc">{attesa}</div></div><div class="pannello"><h3>Provvisorio</h3><div class="doc">{provv}</div></div></div>'
                    + f'<div class="pannello"><h3>Ultimi cancelli</h3>{ultimi}</div>')
+
+    scheda_vetrina = vetrina.leggi(gioco, nome_gioco)
+    if modo == "web":  # le immagini della vetrina possono non stare in nessuna galleria: la versione web si fa qui
+        for d in vetrina.immagini(scheda_vetrina):
+            f = os.path.join(gioco, *d["file"].split("/"))
+            if os.path.isfile(f):
+                copia(f, gioco, uscita)
+    if pubblica:  # davanti la prima schermata per il pubblico; la panoramica tecnica diventa "Stato dei lavori"
+        codici = {s["codice"]: ancora(s) for s in elenco if s["codice"]}
+        v_pano = (vista("panoramica", vetrina.pagina(scheda_vetrina, lambda d: foto_vetrina(d, gioco, uscita), codici.get))
+                  + v_pano.replace('id="v-panoramica"', 'id="v-stato"', 1))
 
     # --- concept
     concept, esiti_concept = leggi_concept(gioco), leggi_prompt_log(gioco)
@@ -1023,34 +1054,41 @@ def scrivi(gioco, modo="locale", uscita=None):
             f'<div class="gruppo menu"><div class="etic">Concept</div>{menu_concept}</div>'
             f'<div class="gruppo menu"><div class="etic">Produzione</div>{menu_link("asset", "Tutti gli asset", len(elenco))}{gruppi_asset}</div>'
             f'<div class="gruppo menu"><div class="etic">Gameplay e livelli</div>{menu_link("azioni", "Azioni", len(azioni))}{menu_link("scene", "Livelli", len(scene))}</div>'
-            f'<div class="gruppo menu"><div class="etic">Qualità</div>{menu_link("cancelli", "Cancelli", len(cancelli))}{"" if pubblica else menu_link("costi", "Costi e tempi", len(costi))}</div>')
+            f'<div class="gruppo menu"><div class="etic">Qualità</div>{menu_link("stato", "Stato dei lavori") if pubblica else ""}{menu_link("cancelli", "Cancelli", len(cancelli))}{"" if pubblica else menu_link("costi", "Costi e tempi", len(costi))}</div>')
 
     corpo = v_pano + v_doc + v_report + v_concept + v_asset + v_azioni + v_scene + v_cancelli + v_costi
     usate = set(re.findall(r'src="img/([^"]+)"', corpo))
     for vecchia in usate_prima - usate:  # solo file nostri: la cartella img/ la scrive questo script
         os.remove(os.path.join(uscita, "img", vecchia))
     ora = datetime.datetime.now().strftime("%Y-%m-%d %H:%M")
+    if pubblica:
+        corpo, menu = vetrina.parole(corpo), vetrina.parole(menu)
+    titolo = f'{scheda_vetrina["nome"]} — GiornoGaming' if pubblica else f"{nome_gioco} — bacheca"
+    marchio = vetrina.marchio(scheda_vetrina["nome"], comune) if pubblica else \
+        f'<div class="marchio"><h1>{e(nome_gioco)}</h1><div class="sub">bacheca · {ora}</div></div>'
+    icona = f'\n<link rel="icon" href="{e(comune)}/marchio.svg">' if pubblica and comune else ""
+    cerca = "Cerca un pezzo" if pubblica else "Cerca un asset"
     pagina = f"""<!DOCTYPE html>
 <html lang="it">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{e(nome_gioco)} — bacheca</title>
-<style>{CSS}</style>
+<title>{e(titolo)}</title>{icona}
+<style>{CSS}{vetrina.font(comune) + vetrina.STILE if pubblica else ""}</style>
 </head>
 <body>
 <div class="wrap">
 <aside>
-  <div class="marchio"><h1>{e(nome_gioco)}</h1><div class="sub">bacheca · {ora}</div></div>
-  <input class="cerca" type="search" placeholder="Cerca un asset…" aria-label="Cerca un asset">
+  {marchio}
+  <input class="cerca" type="search" placeholder="{cerca}…" aria-label="{cerca}">
   {menu}
 </aside>
 <main>
 {corpo}
-<footer>{PIEDE_PUBBLICO if pubblica else PIEDE_LOCALE}</footer>
+<footer>{f"{PIEDE_PUBBLICO} Aggiornata il {ora}." if pubblica else PIEDE_LOCALE}</footer>
 </main>
 </div>
-<script>{JS}</script>
+<script>{JS}{vetrina.JS if pubblica else ""}</script>
 </body>
 </html>
 """
@@ -1134,7 +1172,15 @@ def prova():
         os.makedirs(os.path.join(g, "08_test", "report"))
         open(os.path.join(g, "08_test", "report", "2026-12-16_prova.html"), "w", encoding="utf-8").write("<title>report privato</title>")
         pub = os.path.join(t, "sito", "giocoprova")
-        pagina_pub, _ = scrivi(g, "pubblica", pub)
+        senza_vetrina = open(scrivi(g, "pubblica", pub)[0], encoding="utf-8").read()
+        avvisi_senza = list(vetrina.AVVISI)
+        json.dump({"nome": "Gioco <b>", "tag": "/prova", "frase": "Una sedia.", "repository": "javascript:alert(1)",
+                   "copertina": {"file": "08_test/screenshot/sedia/a.png", "ritaglio": [0, 100, 0, 0]},
+                   "disegno": "../fuori.png", "in_gioco": "01_concept/props/sedia_fronte_it02.png",
+                   "fatto": [{"nome": "Sedia", "testo": "c'e'", "asset": "SM_Sedia"}, {"nome": "Nulla", "asset": "SM_Nulla"}]},
+                  open(os.path.join(g, "00_design", "vetrina.json"), "w", encoding="utf-8"))
+        pagina_pub, _ = scrivi(g, "pubblica", pub, "../comune")
+        avvisi_vetrina = " | ".join(vetrina.AVVISI)
         testo_pub = open(pagina_pub, encoding="utf-8").read()
         immagini_pub = os.listdir(os.path.join(pub, "img"))
         open(os.path.join(g, "DIARIO.md"), "w", encoding="utf-8").write(
@@ -1145,10 +1191,19 @@ def prova():
             ("versioni web scritte per ogni immagine usata", len(web) == 5 and "web/01_concept/props/sedia_fronte_it02.jpg" in web),
             ("pubblica: niente costi", 'id="v-costi"' not in testo_pub and "0.26" not in testo_pub and "Spesa" not in testo_pub),
             ("pubblica: niente report", 'id="v-report"' not in testo_pub and "report privato" not in testo_pub),
-            ("pubblica: immagini solo dalle versioni web", len(immagini_pub) == 4 and SENZA_WEB == ["07_progetti/blender/props/sedia/render/fronte.png"]),
+            ("pubblica: immagini solo dalle versioni web", len([x for x in immagini_pub if not x.startswith("vetrina_")]) == 4 and SENZA_WEB == ["07_progetti/blender/props/sedia/render/fronte.png"]),
             ("pubblica: cattura in gioco trovata in web/ senza la sorgente", any("screenshot" in x for x in immagini_pub)),
             ("pubblica: niente percorsi assoluti", t not in testo_pub and not re.search(r"[A-Za-z]:[\\/]", testo_pub)),
             ("pubblica: licenze nel piede", "CC BY 4.0" in testo_pub),
+            ("vetrina assente: pagina scritta lo stesso, con avviso", vetrina.SENZA_FRASE in senza_vetrina and "GiocoProva" in senza_vetrina
+             and "comune/" not in senza_vetrina and avvisi_senza == ["manca 00_design/vetrina.json"]),
+            ("vetrina: prima schermata, link alla scheda, testo protetto", "Una sedia." in testo_pub and "Gioco &lt;b&gt;" in testo_pub
+             and "Gioco <b>" not in testo_pub and 'class="carta nuda" href="#a-SM_Sedia"' in testo_pub and 'id="v-stato"' in testo_pub),
+            ("vetrina: percorso esterno, link non GitHub e asset inesistente rifiutati", "javascript:" not in testo_pub
+             and "fuori.png" not in testo_pub and all(x in avvisi_vetrina for x in ("disegno", "repository", "SM_Nulla"))),
+            ("vetrina: ritaglio applicato", not Image or Image.open(os.path.join(pub, "img", "vetrina_08_test_screenshot_sedia_a.jpg")).size == (1200, 500)),
+            ("pubblica: parole senza gergo, locale invariata", all(x not in testo_pub for x in ("Style bible", ">Cancelli<", ">Tutti gli asset<", "Cerca un asset"))
+             and ">Cancelli<" in testo and "Cerca un asset" in testo and "v-stato" not in testo),
             ("pubblica: diario e decisioni presenti", 'id="v-doc-decisioni"' in testo_pub),
         ]
         for nome, ok in attese:
@@ -1162,7 +1217,11 @@ if __name__ == "__main__":
     if len(sys.argv) > 1 and sys.argv[1] == "--prova":
         sys.exit(prova())
     argomenti = sys.argv[1:]
-    modo, uscita = "locale", None
+    modo, uscita, comune = "locale", None, ""
+    if "--comune" in argomenti:
+        i = argomenti.index("--comune")
+        comune = argomenti[i + 1].rstrip("/") if i + 1 < len(argomenti) else ""
+        del argomenti[i:i + 2]
     if "--web" in argomenti:
         argomenti.remove("--web"); modo = "web"
     if "--pubblica" in argomenti:
@@ -1173,7 +1232,7 @@ if __name__ == "__main__":
         print(__doc__)
         sys.exit(2)
     try:
-        pagina, elenco = scrivi(argomenti[0], modo, uscita)
+        pagina, elenco = scrivi(argomenti[0], modo, uscita, comune)
     except RuntimeError as err:
         print(f"Bacheca non scritta: {err}")
         sys.exit(2)
@@ -1187,6 +1246,10 @@ if __name__ == "__main__":
             nota += f", {len(spese)} righe dei testi pubblici nominano crediti o soldi (vanno solo in COSTI.csv)"
             for rel, n, estratto in spese[:30]:
                 print(f"  spesa nel testo: {rel}:{n}: ...{estratto}...")
+    if modo == "pubblica" and vetrina.AVVISI:
+        nota += f", vetrina da completare ({len(vetrina.AVVISI)})"
+        for x in vetrina.AVVISI:
+            print(f"  vetrina: {x}")
     if modo == "pubblica" and SENZA_WEB:
         nota += f", {len(SENZA_WEB)} immagini senza versione web lasciate fuori (si fanno con --web al cancello verde)"
         for x in SENZA_WEB[:20]:

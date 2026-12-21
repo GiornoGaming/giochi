@@ -8,7 +8,7 @@ Sigle: [P n] provato nella prova n; [L] letto e mai provato; [L Stefan] dallo st
 - Rig verde: nomi delle ossa, pesi, sei pose a numeri. [L, audit proposta 19]
 - Ok esplicito dell'utente su modello e texture (regola 16).
 - Animation Blueprint (ABP) del personaggio, da scrivere per lui o da convertire.
-- Una base cercata prima (regola 18): progetto d'esempio di Epic, gratuito, in `D:\UnrealCampioni\`.
+- Una base cercata prima (regola 18): progetto d'esempio di Epic, gratuito, in `<campioni_unreal>`.
 
 ## Passi
 1. **Base.** Locomozione e azioni partono da un progetto d'esempio di Epic (Game Animation Sample o simili), mai da zero. La base si modifica con le nostre scelte. [P 3]
