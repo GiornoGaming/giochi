@@ -116,6 +116,7 @@ Aggiornato il 2026-12-15. Resoconto con esempi in `ricerca/2026-12-15_modelli-3d
 | TripoSG (VAST) | MIT | Sì, 8 GB | Solo forma, molto sotto il Tripo a pagamento |
 | PartCrafter | MIT | Sì, 8 GB | Forma già a parti, niente texture |
 | Direct3D-S2 | MIT | Solo a 512 (sconsigliato) | Solo forma, 1024 vuole 24 GB |
+| **Direct3D-V3 1.1** (DreamTech, dic. 2026) | MIT per codice e pesi; da evitare il passo Qwen (licenza di ricerca) e UltraTex/FLUX.2 klein (non commerciale) | Sì: 6-8 GB con i pesi INT8, qualità piena circa 13 GB | **Rifinisce** una forma grezza (VecShape, Pixal3D o TRELLIS.2), anche da 4 viste. Esce un'alta bianca con milioni di facce, senza UV né texture, a volte con buchi. Su Windows solo con i nodi ComfyUI della community. Letto il 2026-12-21, da provare (`ricerca/2026-12-21_direct3d-v3-1-1.md`) |
 | Hi3D 1.0 | Commerciale con soglie (200.000 utenti al mese) | Non verificato (provato su 96 GB) | Rifinisce una mesh grezza. Vedi `ricerca/2026-12-12_stefan-hi3d-locale.md`. Non è il servizio cloud Hitem3D (sotto, "Nomi da non confondere") |
 | UniRig, Puppeteer | MIT, Apache 2.0 | Sì, 8 GB | Rig automatico: per noi solo confronto, il rig lo facciamo da script |
 | MeshAnything V2, BPT, DeepMesh | Da leggere (S-Lab, Tencent) | Sì | Mesh "da artista" ma a triangoli, senza UV, poche facce |

@@ -1,7 +1,7 @@
 ---
 name: revisore-scena
 description: Guarda le catture di una scena (tre camere fisse, larga, media, stretta) accanto al concept e ai riferimenti reali ed elenca cosa tradisce il finto, per disciplina. Da usare a ogni giro di regia prima di decidere la modifica del giro.
-model: sonnet
+model: claude-sonnet-5-6
 tools: Read, Glob
 ---
 

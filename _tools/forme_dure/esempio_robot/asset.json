@@ -1,0 +1,51 @@
+{
+ "nome": "RobotManutenzione",
+ "lavoro": "robot_v3",
+ "tipo": "personaggio",
+ "altezza_m": 1.2,
+ "px_cima": 108,
+ "px_terra": 1785,
+ "px_asse": 966,
+ "px_immagine": 1932,
+ "dettaglio_gioco": 0.6,
+ "risoluzione": 2048,
+ "immagini": {"concept": "../../../01_concept/personaggi/robot_concept_it01.png", "tavola_fronte": "../../../01_concept/personaggi/robot_tavola_fronte_it02.png", "tavola_lato": "../../../01_concept/personaggi/robot_tavola_lato_it02.png"},
+ "ritaglio": [0.2357, 0.0286, 0.7786, 0.9714],
+ "punti_concept": [
+  [82.5, 160, 396, 982, 396],
+  [-82.5, 160, 396, 826, 396],
+  [160, 168, 1010, 1043, 1019],
+  [-160, 168, 1010, 744, 1001],
+  [0, 0, 259, 971, 259],
+  [0, 0, 580, 966, 580],
+  [374, 0, 1028, 1350, 1030],
+  [-374, 0, 1028, 639, 994],
+  [163, 0, 1411, 1121, 1411],
+  [-163, 0, 1411, 814, 1385],
+  [0, 0, 226, 971, 226],
+  [45, 166, 785, 937, 789],
+  [-45, 166, 785, 847, 785],
+  [163, 0, 1183, 1120, 1180],
+  [-163, 0, 1183, 812, 1158],
+  [162, 0, 1655, 1123, 1650],
+  [-162, 0, 1655, 820, 1610]
+ ],
+ "primi_piani": [
+  {"nome": "alto", "occhio": [1.1, -2.2, 1.25], "mira": [0.05, 0, 0.9], "lente": 110},
+  {"nome": "mano", "occhio": [0.75, -1.1, 0.45], "mira": [0.31, 0, 0.36], "lente": 130},
+  {"nome": "gambe", "occhio": [1.0, -1.7, 0.5], "mira": [0.03, -0.03, 0.2], "lente": 120}
+ ],
+ "classi": [
+  {"nome": "Crema", "tipo": "vernice", "colore": [216, 203, 172], "usura": 0.55, "usura_base": -0.001, "roughness": 0.33, "sporco": 0.85, "bordi": "tutti", "usura_vista": 0.46, "vista": {"colore": [0.66, 0.57, 0.38]}},
+  {"nome": "Petrolio", "tipo": "vernice", "colore": [72, 134, 132], "usura": 1, "roughness": 0.34, "sporco": 0.6, "bordi": "scelti", "usura_vista": 0.4, "vista": {"colore": [0.065, 0.235, 0.225]}},
+  {"nome": "Arancio", "tipo": "vernice", "colore": [207, 114, 46], "usura": 0.8, "roughness": 0.34, "sporco": 0.7, "bordi": "scelti", "usura_vista": 0.44, "vista": {"colore": [0.62, 0.135, 0.02]}},
+  {"nome": "Acciaio", "tipo": "metallo", "colore": [172, 168, 164], "roughness": 0.3, "sporco": 0.9, "vista": {"colore": [0.3, 0.29, 0.285], "metallo": 0.85, "rough": 0.34}},
+  {"nome": "Visiera", "tipo": "vetro", "colore": [38, 43, 46], "roughness": 0.12, "sporco": 0.25, "vista": {"colore": [0.018, 0.024, 0.032], "rough": 0.2}},
+  {"nome": "Occhi", "tipo": "luce", "colore": [70, 165, 235], "roughness": 0.3, "sporco": 0.25, "vista": {"colore": [0.07, 0.36, 0.92], "rough": 0.4, "luce": 0.75}}
+ ],
+ "cuciture_gradi": {"busto": 25, "vite_L": 25, "vite_R": 25},
+ "graffi": 64,
+ "scheggiature": 34,
+ "seme": 20,
+ "unreal": {"capsula_mezza_altezza": 58, "capsula_raggio": 27, "braccio_camera": 260, "altezza_camera": 10, "emissione": 8}
+}

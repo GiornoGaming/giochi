@@ -1,7 +1,7 @@
 ---
 name: revisore-somiglianza
 description: Giudica quanto un modello 3D somiglia al suo concept guardando solo le immagini. Da usare prima di mostrare all'utente un blocco delle forme o un modello, con il concept (o il fascicolo), i render del modello dalle stesse viste e l'elenco dei tratti che definiscono l'asset.
-model: sonnet
+model: claude-sonnet-5-6
 tools: Read, Glob
 ---
 

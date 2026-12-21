@@ -4,6 +4,7 @@ Si legge prima di costruire o modificare qualsiasi cosa in Unreal da script o vi
 ## Fare
 | Fare | Motivo | Origine |
 |---|---|---|
+| Nei grafi scritti col DSL dei Blueprint, azzerare una variabile solo dopo averla letta; per gli input del giocatore usare un'azione di Enhanced Input (evento `Started`) invece di `IsInputKeyDown` | Un `bind` di una lettura pura non salva il valore: si rilegge al momento dell'uso, dopo l'azzeramento, e il tasto non fa niente | gioco in prova, blocchi grigi, giro 1 |
 | Lanciare lo script con `UnrealEditor.exe progetto -ExecutePythonScript=script.py`, mai con `-nullrhi` | Senza grafica i materiali non si compilano e mancano sottosistemi | P 9, STR:84, STR:95 |
 | Via MCP: `call_tool` con `toolset_name` e `tool_name` corto; `execute_python` con `script: {language, content}`; per leggere un esito scriverlo in un file | L'output di `print` non torna indietro | P 9, STR:85, STR:97 |
 | Mettere le chiamate `await call_tool` dentro una funzione `async` e, durante build e download, riprovare quando l'editor risponde "slow task" | Ogni chiamata gira in background | P 1, PIP:212 |

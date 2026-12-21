@@ -24,6 +24,11 @@ Si legge prima di portare animazioni su uno scheletro, scrivere o convertire un 
 | Per catturare una posa in un tempo dato usare il PIE con play rate 0 e `set_position`; per guidare il personaggio dare la spinta a ogni frame e leggere `get_anim_instance()` al momento | Nell'editor la posa non si valuta; tra le spinte il personaggio frena | P 3, PIP:350, PIP:352 |
 | Fare il foglio strobo (figura a bastoncini ogni 5 fotogrammi con traccia dei piedi) per vedere lo scivolamento | Piede piantato = grappolo, piede che pattina = striscia | P 3, PIP:376 |
 | Per un clip da una fonte con riposo diverso allineare l'altezza del bacino nelle due pose prima di usarlo | Il bacino finiva 80 cm sotto il pavimento | P 3, PIP:348 |
+| Su un corpo di pezzi rigidi spegnere le clavicole nel retarget (`FK Chains`, `EnableFK=False` per `LeftClavicle` e `RightClavicle`) | Nell'uomo la spalla scorre sul torace; nel robot il braccio usciva dalla flangia di 9,8 cm nel salto, ora 0 | ProvaRobot 2026-12-20, `robot_unreal.py` `corpo_rigido()` |
+| Dopo il retargeter automatico rimettere i piedi in piano nella posa di retarget e confrontare la suola con quella del manichino nella stessa clip | L'allineamento raddrizza coscia e polpaccio e il piede ne eredita l'angolo: 3 gradi di troppo da fermo, ora uguale | ProvaRobot 2026-12-20, `misura_retarget.py` |
+| Nel blend space togliere `snap_to_grid` dall'asse della velocita' prima di scrivere i campioni | La griglia spostava la camminata da 141 a 126 cm/s in silenzio | ProvaRobot 2026-12-20 |
+| Arrotondare **in su** il massimo dell'asse della velocita' e chiedere al blend space i pesi (`get_sample_weights_at_position`) alle velocita' di camminata e corsa | Con il massimo a 272,8 il valore salvato era 272,799988: il campione della corsa cadeva fuori e veniva scartato in silenzio. Il robot andava a velocita' di corsa con la clip della camminata, e il collaudo era passato | ProvaRobot 2026-12-20, `_tools/forme_dure/unreal_personaggio.py` `controllo_miscela()` |
+| Non chiamare il materiale dentro l'FBX come quello di Unreal (`M_<nome>`): lo slot si chiama `Corpo` | L'import crea da se' un'istanza con il nome dello slot e blocca la creazione del nostro materiale | ProvaRobot 2026-12-20 |
 
 ## Non fare
 | Non fare | Motivo | Origine |

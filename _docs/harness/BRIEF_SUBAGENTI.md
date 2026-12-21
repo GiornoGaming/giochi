@@ -17,9 +17,9 @@ Un subagente sa solo ciò che sta nel brief. Ogni brief ha sette voci, in quest'
 | Lavoro | Agente (`.claude/agents/`) | Modello |
 |---|---|---|
 | Trovare e leggere file, elenchi, inventari, rinomine, spostamenti | `lettore` | Haiku |
-| Riassumere per area, riordinare documenti, script semplici | `sintesi` | Sonnet |
-| Votare la somiglianza tra concept e render | `revisore-somiglianza` | Sonnet |
-| Elencare cosa tradisce il finto in una scena | `revisore-scena` | Sonnet |
+| Riassumere per area, riordinare documenti, script semplici | `sintesi` | Sonnet 5.6 (`claude-sonnet-5-6`) |
+| Votare la somiglianza tra concept e render | `revisore-somiglianza` | Sonnet 5.6 (`claude-sonnet-5-6`) |
+| Elencare cosa tradisce il finto in una scena | `revisore-scena` | Sonnet 5.6 (`claude-sonnet-5-6`) |
 | Decisioni di design, stile, architettura, revisione finale | nessuno: restano alla chat | — |
 
 Niente subagente se il compito si chiude in due o tre comandi: il passaggio di consegne costa più del lavoro.

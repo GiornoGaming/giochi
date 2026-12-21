@@ -19,6 +19,7 @@ Durante:
 - A ogni giro l'agente `revisore-scena` elenca i tre difetti peggiori.
 - Revisioni e registro dei giri usano i termini del vocabolario di resa, mai "più realistico" (regola 15).
 - Il lavoro si fa visibile nella viewport dell'editor.
+- Consultazione facoltativa: skill gratuite di Scenario in locale, elenco e limiti in `_docs/STRUMENTI.md` ("Skill di Scenario"). Utili qui: `scenario-unreal-lighting-rendering`, `-materials`, `-world-building`, `-performance`, solo da leggere (mai eseguite nel motore). Valgono sempre le nostre schede.
 
 Per chiudere:
 - Due stop per l'utente: presto sul blocco e sull'inquadratura, tardi sui primi piani.

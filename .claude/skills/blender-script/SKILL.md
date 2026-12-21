@@ -18,6 +18,8 @@ Rileggi la regola 22 e la scheda `_docs/metodo/03_modellazione.md`.
 Se il pezzo è organico, fermati e dillo all'utente. Lo stesso se a un pezzo bocciato rispondi con altra geometria da script: anche lì ti fermi e lo dici.
 
 ## 2. Piano scritto, prima del codice
+Per un asset intero di forme dure usa la skill `forme-dure` (regola 26): costruttori già pronti in `_tools/forme_dure/costruttori.py`, esempio in `esempio_robot/crea.py`. Il perché di ogni scelta è nella scheda 03, sezione C (lettere a-g).
+
 In testa allo script, oppure nel `PARTI.md` dell'asset, scrivi per ogni pezzo:
 - **forma e strumento**, presi dalla tabella del punto 3;
 - **quote**: dalla tavola o dal fascicolo, in pixel e in metri, con la scala dichiarata;
@@ -38,7 +40,9 @@ In testa allo script, oppure nel `PARTI.md` dell'asset, scrivi per ogni pezzo:
 | Profilo estruso (prop dalla sagoma) | Curva o contorno, extrude, bevel 2 mm |
 | Raccordo tra parti già fatte | Smooth, Corrective Smooth, spostamento proporzionale; Weld e chiusura buchi |
 
-Il calcolo dei vertici a mano si fa solo per gabbie piccole, sotto i 50 vertici circa, che poi passano da un modificatore. Gli anelli impilati a fette sono vietati.
+Per smussi e tagli di forme dure si può consultare `scenario-blender-hard-surface` (in locale, `_docs/STRUMENTI.md`, "Skill di Scenario"): smusso di design sugli spigoli scelti, poi i tagli, poi il micro-smusso, normali per ultime.
+
+Il calcolo dei vertici a mano si fa solo per gabbie piccole, sotto i 50 vertici circa, che poi passano da un modificatore. Gli anelli impilati a fette sono vietati per le forme organiche. Per un solido rigido vanno bene sezioni e torniti con il profilo misurato, scritti da costruttori riusabili.
 
 ## 4. Controllo fisso dopo ogni pezzo
 Nel Blender aperto, visibile all'utente:

@@ -53,6 +53,12 @@ Si legge quando il modello ha passato il controllo in grigio e va preparato per 
     - Il bake già "superato" in `_docs/GENERATORI-3D.md` riguardava la mesh decimata, non la bassa a quad.
     - **Lista del bake**, da spuntare a ogni cottura: l'alta resta intatta su disco (si cuoce da una copia); normal, AO, roughness e metallic sono dati, quindi spazio colore lineare (Non-Color in Blender, sRGB spento in Unreal), il base color resta sRGB; normal in formato DirectX; dopo il reimport in Unreal si guarda il modello sotto la luce del gioco, non la texture da sola. [L mr-mak, `materials-to-game`]
 
+14. **Forme dure da script: texture dipinta da script** [P robot v3, approvata dall'utente il 2026-12-20]. Strumenti: `_tools/forme_dure/` (`uv_atlante.py`, `dipingi.py`, `materiale.py`), comandi nella scheda 13.
+    - **UV:** chi costruisce il pezzo scrive su ogni faccia un numero d'isola e il segno del taglio; smussi e tagli se li portano dietro. Fasce piane e fianchi sono isole diverse, il taglio va dietro. Isole che nessuno vede a un terzo di scala.
+    - **Colore:** un texel alla volta, dal suo punto 3D: tinte del concept, usura dalla distanza dagli spigoli smussati, graffi come tratti sulla superficie, sporco nelle fessure. Il rumore sta nello spazio, quindi non si vedono i tagli UV. Niente luce dipinta, niente proiezione.
+    - **Escono** base color, ORM ed emissione. L'ORM nasce insieme al colore perche' metallo scoperto e graffi devono combaciare; la resa si regola poi in Unreal (passo 1).
+    - **Occlusione cotta a piu' oggetti insieme:** margine di 2 px, sempre molto sotto la distanza tra le isole, altrimenti un pezzo scrive sull'isola del vicino.
+
 ## Cancello d'uscita
 | Controllo | Strumento |
 |---|---|
