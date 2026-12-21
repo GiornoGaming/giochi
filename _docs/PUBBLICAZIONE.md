@@ -85,13 +85,13 @@ I repository servono a chi segue il canale per partecipare **con i suoi strument
 - **Apertura e chiusura** con `_tools/diretta.ps1 -Apri|-Chiudi` (da costruire): pull, stato, PR aperte, asset in carico, ramo `diretta/AAAA-MM-GG`; alla chiusura cancello, bacheca, riga in `DIARIO.md`, commit, PR, pubblicazione.
 
 ## 9. Passi per la prima bacheca online
-Prova con una copia ripulita del Faro in due repository **privati**, `faro-prova` e `game-sito`; pubblici solo dopo il collaudo.
+Prova con una copia ripulita del Faro in due repository **privati**, `FaroProva` e `game-sito`; pubblici solo dopo il collaudo.
 1. Utente: email privata attiva sull'account personale (GitHub › Settings › Emails).
 2. ~~Claude: template del gioco e etichetta del metodo~~ fatto il 2026-12-17 (`metodo-2026.12.1`).
 3. ~~Claude: `bacheca.py --pubblica`, versioni web, controlli `segreti`, `licenze`, `lfs-peso`~~ fatto il 2026-12-17 (prova sul Faro: 158 immagini, 11 MB di versioni web).
 4. ~~Claude: copia ripulita del Faro~~ fatto il 2026-12-17 in `_sandbox/FaroProva/`: 1,5 GB in LFS, 33 MB in git, tre controlli verdi. Esiti dei cancelli con percorsi relativi dal 2026-12-17 (`_tools/percorsi.py`). Prima del repository vero: licenze "da verificare" di `TERZI.md` rilette a mano.
-5. Utente (o Claude con `gh`, dopo ok esplicito): i due repository privati.
-6. Claude: primo push e workflow, dopo ok.
+5. ~~I due repository privati, con il primo push~~ fatto il 2026-12-21, riscaricati e confrontati: identici. Prima del push vanno tolti percorsi del PC e nome utente anche dai binari (FBX, `.blend`, `.uasset`): `segreti.py` legge solo i testi, controllo sui binari da costruire.
+6. Claude: workflow dei controlli e di pubblicazione, dopo ok.
 7. Utente: budget GitHub a 0 $, token Cloudflare, ambiente `produzione`, segreti.
 8. Claude: primo deploy su `game-sito.<account>.workers.dev`.
 9. Utente: Custom Domain `game.giornogaming.it`.

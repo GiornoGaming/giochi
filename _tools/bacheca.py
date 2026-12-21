@@ -165,32 +165,40 @@ def serie_e_iterazione(nome_file):
     return (m.group(1), int(m.group(2))) if m else (base, 0)
 
 
+def trova(gioco, *modello):
+    """File e cartelle che rispondono al modello. In modo pubblica anche quelli che esistono solo in web/ (nel repository
+    vanno solo le versioni leggere di molte immagini), al posto della sorgente: copia() ritrova la versione web."""
+    trovati = glob.glob(os.path.join(gioco, *modello), recursive=True)
+    if MODO == "pubblica":
+        ci_sono = {os.path.splitext(f)[0] for f in trovati}
+        web = os.path.join(gioco, "web")
+        for f in glob.glob(os.path.join(web, *modello[:-1], re.sub(r"\.png$", ".jpg", modello[-1])), recursive=True):
+            f = os.path.join(gioco, os.path.relpath(f, web))
+            if os.path.splitext(f)[0] not in ci_sono:
+                trovati.append(f)
+    return trovati
+
+
 def immagini_asset(gioco, cartelle, prefissi):
     concept, tavole, render, gioco_img = {}, {}, [], []
     for prefisso in prefissi:
-        for f in glob.glob(os.path.join(gioco, "01_concept", "**", f"{prefisso}_*"), recursive=True):
+        for f in trova(gioco, "01_concept", "**", f"{prefisso}_*"):
             if not f.lower().endswith(IMMAGINI) or escluso(f):
                 continue
             serie, it = serie_e_iterazione(f)
             dest = tavole if re.search(r"(^|_)(tavola|fasc)(_|$)", serie) else concept
             dest.setdefault(serie, []).append((it, f))
     for c in cartelle:
-        for d in glob.glob(os.path.join(gioco, "07_progetti", "**", c), recursive=True):
-            if not os.path.isdir(d) or escluso(d):
+        for d in trova(gioco, "07_progetti", "**", c):
+            if escluso(d) or os.path.isfile(d):
                 continue
-            render += glob.glob(os.path.join(d, "render", "*"))
-            render += [f for f in glob.glob(os.path.join(d, "*")) if re.match(r"(foglio|confronto)_", os.path.basename(f))]
-        schermate = os.path.join(gioco, "08_test", "screenshot")
-        gioco_img += glob.glob(os.path.join(schermate, c, "*")) + glob.glob(os.path.join(schermate, f"{c}_*"))
-        if MODO == "pubblica":
-            # 08_test/screenshot resta fuori dal repository: nel sito ci sono solo le versioni web.
-            # Si prendono da web/ e si rimettono al posto della sorgente (copia() ritrova la versione web).
-            web = os.path.join(gioco, "web", "08_test", "screenshot")
-            gioco_img += [os.path.join(schermate, os.path.relpath(f, web))
-                          for f in glob.glob(os.path.join(web, c, "*")) + glob.glob(os.path.join(web, f"{c}_*"))]
+            rel = os.path.relpath(d, gioco)
+            render += trova(gioco, rel, "render", "*")
+            render += [f for f in trova(gioco, rel, "*") if re.match(r"(foglio|confronto)_", os.path.basename(f))]
+        gioco_img += trova(gioco, "08_test", "screenshot", c, "*") + trova(gioco, "08_test", "screenshot", f"{c}_*")
     esiste = lambda f: os.path.isfile(f) or (MODO == "pubblica" and os.path.isfile(web_di(f, gioco)))
     data = lambda f: os.path.getmtime(f) if os.path.isfile(f) else os.path.getmtime(web_di(f, gioco))
-    ultime = lambda lista: sorted({f for f in lista if f.lower().endswith(IMMAGINI) and esiste(f)}, key=data)[-ULTIME:]
+    ultime = lambda lista: sorted({f for f in lista if f.lower().endswith(IMMAGINI) and esiste(f)}, key=lambda f: (data(f), f))[-ULTIME:]
     ordina = lambda d: {k: [f for _, f in sorted(v)] for k, v in sorted(d.items())}
     return ordina(concept), ordina(tavole), ultime(render), ultime(gioco_img)
 
@@ -479,14 +487,13 @@ def leggi_prompt_log(gioco):
 
 def leggi_concept(gioco):
     """{cartella: {serie: [file]}} per le sottocartelle di 01_concept (quelle con _ davanti escluse)."""
-    radice = os.path.join(gioco, "01_concept")
     cartelle = [c for c, _ in CONCEPT_CATEGORIE]
-    if os.path.isdir(radice):
-        cartelle += sorted(d for d in os.listdir(radice) if os.path.isdir(os.path.join(radice, d)) and not d.startswith("_") and d not in cartelle)
+    cartelle += sorted({os.path.basename(d) for d in trova(gioco, "01_concept", "*") if not os.path.splitext(d)[1]
+                        and not os.path.isfile(d) and not os.path.basename(d).startswith("_")} - set(cartelle))
     risultato = {}
     for c in cartelle:
         soggetti = {}
-        for f in glob.glob(os.path.join(radice, c, "**", "*"), recursive=True):
+        for f in trova(gioco, "01_concept", c, "**", "*"):
             if not f.lower().endswith(IMMAGINI) or escluso(f):
                 continue
             serie, it = serie_e_iterazione(f)
@@ -504,7 +511,8 @@ def leggi_azioni(gioco, uscita):
         dati = json.load(open(j, encoding="utf-8"))
         md = os.path.join(d, "esito.md")
         corpo = md_html(open(md, encoding="utf-8").read()) if os.path.isfile(md) else ""
-        foto = [x for x in (copia(os.path.join(d, f), gioco, uscita) for f in dati.get("foto", []) if os.path.isfile(os.path.join(d, f))) if x]
+        foto = [x for x in (copia(os.path.join(d, f), gioco, uscita) for f in dati.get("foto", [])
+                            if os.path.isfile(os.path.join(d, f)) or (MODO == "pubblica" and os.path.isfile(web_di(os.path.join(d, f), gioco)))) if x]
         azioni.append({"nome": dati.get("azione", os.path.basename(d)[7:]), "data": dati.get("data", ""), "passa": bool(dati.get("passa")),
                        "livello": dati.get("livello", ""), "oggetto": (dati.get("oggetto") or {}).get("etichetta", ""),
                        "criteri": {k: bool(v.get("passa")) for k, v in (dati.get("criteri") or {}).items()},
@@ -519,7 +527,7 @@ def leggi_scene(gioco, uscita):
         if not os.path.isfile(j):
             continue
         dati = json.load(open(j, encoding="utf-8"))
-        immagini = [x for x in (copia(f, gioco, uscita) for f in sorted(glob.glob(os.path.join(d, "*segnata*.png"))) or sorted(glob.glob(os.path.join(d, "*.png")))[:1]) if x]
+        immagini = [x for x in (copia(f, gioco, uscita) for f in sorted(trova(gioco, os.path.relpath(d, gioco), "*segnata*.png")) or sorted(trova(gioco, os.path.relpath(d, gioco), "*.png"))[:1]) if x]
         livello = dati.get("livello", os.path.basename(d)[6:]).split(".")[-1].split("/")[-1]
         scene.append({"livello": livello, "data": dati.get("data", ""), "esito": dati.get("esito", ""),
                       "conteggi": dati.get("conteggi") or {}, "avvisi": dati.get("avvisi", 0), "immagini": immagini})
@@ -723,10 +731,12 @@ def nota_it(f, ultima):
 
 
 def riga_serie(nome, files, gioco, uscita, esiti=None):
+    senza_est = {os.path.splitext(k)[0]: v for k, v in (esiti or {}).items()}      # del concept puo' esserci solo la versione web
+
     def nota(f, ultima):
         testo = nota_it(f, ultima)
-        chiave = os.path.relpath(f, os.path.join(gioco, "01_concept")).replace("\\", "/")
-        esito = (esiti or {}).get(chiave, "")
+        chiave = os.path.splitext(os.path.relpath(f, os.path.join(gioco, "01_concept")))[0].replace("\\", "/")
+        esito = senza_est.get(chiave, "")
         parole = ("approvato", "scartato", "da rifare", "da valutare", "usato", "bocciato")
         breve = next((x for x in parole if esito.lower().startswith(x)), " ".join(esito.split()[:2])) if esito else ""
         return testo + (" · " + breve if breve else "")
@@ -989,7 +999,7 @@ def scrivi(gioco, modo="locale", uscita=None, comune=""):
         n = sum(len(v) for v in tutte.values())
         v_concept += vista("concept-" + c, titolo_vista(f"Concept · {etichette_concept.get(c, c)}", f"{n} immagini in <code>01_concept/{e(c)}/</code>, iterazioni in fila con l'esito del registro")
                            + ("".join(blocchi) or f'<div class="pannello vuoto">Nessuna immagine in <code>01_concept/{e(c)}/</code>.</div>'))
-    bibbia = sorted(glob.glob(os.path.join(gioco, "01_concept", "_bibbia", "*")))
+    bibbia = sorted(trova(gioco, "01_concept", "_bibbia", "*"))
     bibbia_html = "".join(figure(copia(f, gioco, uscita), os.path.basename(f)) for f in bibbia if f.lower().endswith(IMMAGINI))
 
     # --- gameplay e livelli
@@ -1168,6 +1178,7 @@ def prova():
             if "web" not in f.split(os.sep):
                 open(f, "w").write("version https://git-lfs.github.com/spec/v1\noid sha256:0\nsize 1\n")
         shutil.rmtree(os.path.join(g, "08_test", "screenshot"))          # fuori dal repository: resta solo web/
+        os.remove(os.path.join(g, "01_concept", "props", "sedia_fronte_v001.png"))
         os.remove(os.path.join(g, "web", "07_progetti", "blender", "props", "sedia", "render", "fronte.jpg"))
         os.makedirs(os.path.join(g, "08_test", "report"))
         open(os.path.join(g, "08_test", "report", "2026-12-16_prova.html"), "w", encoding="utf-8").write("<title>report privato</title>")
@@ -1192,6 +1203,7 @@ def prova():
             ("pubblica: niente costi", 'id="v-costi"' not in testo_pub and "0.26" not in testo_pub and "Spesa" not in testo_pub),
             ("pubblica: niente report", 'id="v-report"' not in testo_pub and "report privato" not in testo_pub),
             ("pubblica: immagini solo dalle versioni web", len([x for x in immagini_pub if not x.startswith("vetrina_")]) == 4 and SENZA_WEB == ["07_progetti/blender/props/sedia/render/fronte.png"]),
+            ("pubblica: concept intermedio trovato in web/ senza la sorgente", any("sedia_fronte_v001" in x for x in immagini_pub)),
             ("pubblica: cattura in gioco trovata in web/ senza la sorgente", any("screenshot" in x for x in immagini_pub)),
             ("pubblica: niente percorsi assoluti", t not in testo_pub and not re.search(r"[A-Za-z]:[\\/]", testo_pub)),
             ("pubblica: licenze nel piede", "CC BY 4.0" in testo_pub),
