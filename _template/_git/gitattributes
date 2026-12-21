@@ -67,3 +67,4 @@
 # *.uasset lockable
 # *.umap lockable
 # *.blend lockable
+*.bat text eol=crlf
