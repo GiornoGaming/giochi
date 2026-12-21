@@ -1,0 +1,25 @@
+# Controlli di una proposta, usati da tutti i giochi:  uses: GiornoGaming/giochi/.github/actions/controlli@main
+# Il codice dei controlli arriva da giochi, mai dalla proposta. Prima serve actions/checkout con fetch-depth: 0.
+# Finche' giochi e' privato: Settings > Actions > General > Access > "Accessible from repositories in the organization".
+name: Controlli di una proposta
+description: Nomi dei file, dati personali e chiavi, licenze, peso del repository, firma dei commit
+inputs:
+  licenze:
+    description: "no per i repository che non sono un gioco"
+    default: "si"
+runs:
+  using: composite
+  steps:
+    - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+      with:
+        python-version: "3.14"
+    - shell: bash
+      env:
+        LICENZE: ${{ inputs.licenze }}
+        EVENTO: ${{ github.event_name }}
+      run: |
+        opzioni=()
+        # in una PR il checkout e' l'unione di prova: il primo genitore e' il ramo principale
+        if [ "$EVENTO" = pull_request ]; then opzioni+=(--da "$(git rev-parse 'HEAD^1')"); fi
+        if [ "$LICENZE" = no ]; then opzioni+=(--senza-licenze); fi
+        python -B "$GITHUB_ACTION_PATH/../../../_tools/controlli/proposta.py" . "${opzioni[@]}"

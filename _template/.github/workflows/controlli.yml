@@ -1,0 +1,20 @@
+# Controlli automatici di ogni proposta (giochi/_docs/PUBBLICAZIONE.md, 5). Nessuna chiave, nessun permesso di scrittura.
+# Mai pull_request_target: darebbe i permessi del repository al codice di chi propone.
+name: Controlli
+on:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: controlli-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  controlli:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+      - uses: GiornoGaming/giochi/.github/actions/controlli@main

@@ -1,0 +1,31 @@
+# Ogni proposta al metodo comune: controlli sui file e prove degli strumenti in Python.
+# prova_controlli.ps1 per intero vuole Blender e resta in locale, prima della PR.
+name: Prove
+on:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: prove-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  prove:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+      - uses: ./.github/actions/controlli
+        with:
+          licenze: "no"
+      - name: Prove degli strumenti
+        if: always()
+        run: |
+          pip install --quiet pillow
+          esito=0
+          for s in controlli/segreti controlli/licenze controlli/lfs_peso controlli/proposta pulisci_binari prepara percorsi bacheca; do
+            echo "== $s"; python -B "_tools/$s.py" --prova || esito=1
+          done
+          exit $esito

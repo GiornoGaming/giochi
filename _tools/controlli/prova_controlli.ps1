@@ -105,12 +105,15 @@ Esito 'bacheca  asset a posto con iterazioni ed esito, liste discordi segnalate,
 $codice = Lancia 'python' @("$strumenti\percorsi.py", '--prova')
 Esito 'percorsi  esiti con percorsi relativi al gioco, a <RADICE> o al solo nome' ($codice -eq 0) "codice $codice"
 
+$codice = Lancia 'python' @("$strumenti\pulisci_binari.py", '--prova')
+Esito 'pulisci_binari  percorsi e nome utente tolti a lunghezza uguale, anche nei .blend compressi' ($codice -eq 0) "codice $codice"
 $codice = Lancia 'python' @("$strumenti\prepara.py", '--prova')
 Esito 'prepara  copie dal motore, pacchetti mancanti o in altra qualita, ricette pronte o in attesa' ($codice -eq 0) "codice $codice"
 
 # 6. controlli dei repository pubblici (_docs/PUBBLICAZIONE.md, 5): ognuno con il suo caso buono e cattivo (--prova)
 foreach ($c in @(
-        @('segreti', 'file privati, chiavi, email e percorsi di macchina bloccati; esempi e binari ammessi'),
+        @('proposta', 'nomi, firma dei commit e tutti i controlli insieme, con riassunto'),
+        @('segreti', 'file privati, chiavi, email e percorsi di macchina bloccati; anche dentro i binari'),
         @('licenze', 'licenze e TERZI.md presenti, contenuti di terzi nel repository bloccati'),
         @('lfs_peso', 'binari fuori da LFS, web in LFS, file oltre i limiti e repository oltre 3 GB bloccati'))) {
     $codice = Lancia 'python' @("$PSScriptRoot\$($c[0]).py", '--prova')
