@@ -39,6 +39,28 @@ DerivedDataCache/
 #   07_progetti/unreal/<NomeGioco>/Content/Characters/Mannequins/
 #   07_progetti/unreal/<NomeGioco>/Content/StarterContent/
 
+# --- Su GitHub va solo cio' che serve a far girare e modificare il gioco: il resto rimane sul disco ---
+# Le immagini si vedono sulla bacheca nelle versioni leggere di web/. Di un concept approvato si tiene anche
+# l'originale, con una riga "!": per esempio
+#   !01_concept/props/sedia_it02.png
+01_concept/**/*.png
+01_concept/**/*.jpg
+08_test/cancelli/**/*.png
+08_test/cancelli/**/*.jpg
+08_test/cancelli/**/*.html
+08_test/cancelli/**/*.glb
+08_test/cancelli/**/*.fbx
+08_test/cancelli/**/*.uasset
+07_progetti/**/*.png
+07_progetti/**/*.jpg
+07_progetti/**/*.jpeg
+07_progetti/**/*.webp
+07_progetti/**/*.glb
+07_progetti/**/*.wav
+07_progetti/**/*.npz
+# WAV originali: il gioco usa quelli gia' importati in Unreal; le fonti sono in 06_audio/FONTI_LICENZE.md
+06_audio/**/*.wav
+
 # --- Prove e materiale pesante: restano sul disco ---
 07_progetti/blender/_prove/
 08_test/screenshot/
