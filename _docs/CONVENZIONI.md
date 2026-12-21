@@ -21,6 +21,14 @@ La bacheca del gioco (`_tools/bacheca.ps1`, sotto) trova le immagini solo in que
 
 Analisi e prove intermedie (`_analisi/`, `_giro/`, `_pose/`) non vanno in bacheca. `Cartella` e `Concept` accettano più nomi separati da virgola.
 
+## Vetrina del gioco
+`00_design/vetrina.json` è la prima schermata della bacheca pubblica: parla a chi arriva dal canale, quindi parole semplici, niente codici né passaggi della pipeline. La scrive Claude quando il concept è approvato e la aggiorna quando un pezzo entra nel gioco; i testi li rilegge l'utente prima di pubblicare.
+- `nome`, `tag` (etichetta breve, es. `/prova generale`), `frase` (una riga), `racconto` (poche righe), `repository` (indirizzo GitHub, solo quando è pubblico).
+- `copertina`: cattura vera del gioco appena c'è, prima il concept approvato. `disegno` e `in_gioco`: lo stesso posto come concept e nel gioco; il confronto compare solo se ci sono entrambi.
+- `fatto` e `in_corso`: elenchi di `{"nome", "testo", "asset", "immagine"}`; `asset` è il codice di `ASSET_LIST.md` e collega la scheda.
+- Un'immagine è un percorso relativo al gioco, oppure `{"file", "ritaglio": [sinistra, alto, destra, basso], "posizione": "50% 100%"}`: il ritaglio è in pixel sulla versione web e serve a togliere la barra del titolo dalle catture.
+- `bacheca.py --pubblica` elenca i campi da completare; una vetrina assente o rotta non ferma la pagina.
+
 ## Bacheca del gioco
 - `_tools/bacheca.ps1 -Gioco <cartella>` scrive `<Gioco>/bacheca/index.html` con le immagini ridotte (1200 px, JPG) in `bacheca/img/`. La lancia da sola `_tools/cancello.ps1` alla fine di ogni cancello.
 - Si rigenera e non si tocca a mano. È statica e pubblicabile: niente percorsi assoluti, niente dati di macchina, solo file del gioco.

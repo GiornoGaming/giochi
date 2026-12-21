@@ -7,6 +7,8 @@ Se il gioco ha un suo repository, è clonato dentro la cartella madre (`giochi`)
 ## Stato
 In `STATO.md`: fase, ultimo passaggio approvato, prossimo, asset. La cronaca va in `DIARIO.md`. Creato: __DATA__.
 
+Prima schermata della bacheca pubblica: `00_design/vetrina.json`, in parole semplici; si aggiorna quando un pezzo entra nel gioco (`../_docs/CONVENZIONI.md`, "Vetrina del gioco").
+
 Costi e tempi per asset e passaggio: una riga in `00_design/COSTI.csv` a ogni cancello chiuso. Il file resta solo in locale: è nel `.gitignore` del gioco e non va mai nella bacheca pubblica (`../_docs/PUBBLICAZIONE.md`).
 
 ## Il gioco in due frasi
