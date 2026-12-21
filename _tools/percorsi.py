@@ -12,6 +12,7 @@ Regole di relativo(p):
   - altrimenti                                                            -> "<fuori>/<nome del file>"
 Solo Python standard: si usa anche dentro Blender e Unreal. Prova: python _tools/percorsi.py --prova
 """
+import ntpath
 import os
 import re
 
@@ -40,6 +41,8 @@ def radice_madre(p):
 def relativo(p):
     if not isinstance(p, str) or not ASSOLUTO.match(p):
         return p
+    if os.name != "nt" and re.match(r"[A-Za-z]:[\\/]", p):     # percorso di Windows letto su un altro sistema (in Actions)
+        return "<fuori>/" + ntpath.basename(p)
     p = os.path.normpath(p)
     gioco = radice_gioco(p)
     if gioco:
