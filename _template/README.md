@@ -6,6 +6,11 @@ Un gioco fatto in diretta per la serie YouTube **"Creo il mio gioco in IA"** di 
 - **Metodo comune** (regole, schede, strumenti): [`GiornoGaming/giochi`](https://github.com/GiornoGaming/giochi). Questo gioco è stato provato con la versione scritta in `METODO.txt`.
 - **Dove siamo:** `STATO.md`. **Perché si è deciso così:** `00_design/DECISIONI.md`. **Cronaca:** `DIARIO.md`.
 
+## Provarlo
+1. Installa [Unreal Engine](https://www.unrealengine.com/) e [Git LFS](https://git-lfs.com), poi clona `giochi` e, dentro, questo repository (`CONTRIBUTING.md`).
+2. Doppio clic su `PREPARA.bat`: ti dice quali pacchetti gratuiti prendere su Fab, con anteprima e link.
+3. Presi i pacchetti, rilancia `PREPARA.bat`: rifà da solo le nostre modifiche. Quando dice "Tutto pronto", apri il progetto e premi Play.
+
 ## Partecipare
 Leggi [`CONTRIBUTING.md`](CONTRIBUTING.md). In breve:
 1. clona `giochi` e, dentro, questo repository;

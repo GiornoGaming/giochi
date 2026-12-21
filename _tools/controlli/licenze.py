@@ -8,7 +8,10 @@ Blocca:
   - LICENSE, LICENSE-ASSETS, ATTRIBUZIONI.md o 00_design/TERZI.md mancanti;
   - file di contenuti di terzi non ridistribuibili nel repository: cartelle Fab, Megascans, MSPresets,
     StarterContent, Mannequin di Epic dentro una cartella Content/;
-  - file dentro una cartella elencata in TERZI.md (colonna "Cartella in Content/").
+  - file o cartelle elencati in TERZI.md (colonna "Cartella in Content/", o percorso dalla radice del gioco);
+  - file ricavati da un pacchetto Fab Standard secondo un elenco FONTI_LICENZE*.md, anche se rinominati e
+    in qualunque formato (il .wav e il .uasset importato);
+  - file CC BY di quegli elenchi il cui link non compare in ATTRIBUZIONI.md.
 Avvisa:
   - cartella di TERZI.md che non compare nel .gitignore del gioco;
   - contenuti dei modelli di Epic (ThirdPerson, FirstPerson, LevelPrototyping, ...): da verificare a mano;
@@ -47,6 +50,61 @@ def cartelle_terzi(testo):
     return cartelle
 
 
+def nomi_file(cella):
+    """Nomi senza estensione dei file scritti tra apici: `sfx/passo_01..03` -> passo_01, passo_02, passo_03."""
+    nomi = []
+    for valore in re.findall(r"`([^`]+)`", cella):
+        nome = valore.replace("\\", "/").rsplit("/", 1)[-1]
+        m = re.match(r"^(.*?)(\d+)\.\.(\d+)$", nome)
+        if m:
+            nomi += [f"{m.group(1)}{n:0{len(m.group(2))}d}" for n in range(int(m.group(2)), int(m.group(3)) + 1)]
+        else:
+            nomi.append(re.sub(r"\.[A-Za-z0-9]{2,6}$", "", nome))
+    return nomi
+
+
+def fonti(testo):
+    """[(nomi dei file, licenza, link)] dalle tabelle di un FONTI_LICENZE.md; 'come sopra' ripete la riga prima."""
+    righe, colonna, prima = [], None, ("", "")
+    for riga in testo.splitlines():
+        if not riga.strip().startswith("|"):
+            colonna = None
+            continue
+        celle = [c.strip() for c in riga.strip().strip("|").split("|")]
+        if colonna is None:
+            colonna = next((i for i, c in enumerate(celle) if c.lower().startswith("licenza")), -1)
+            prima = ("", "")
+            continue
+        if colonna < 0 or colonna >= len(celle) or set(celle[colonna]) <= set("-: "):
+            continue
+        link = re.search(r"https?://[^\s|)>]+", riga)
+        licenza, link = celle[colonna], link.group(0) if link else ""
+        if licenza.lower().startswith("come sopra"):
+            licenza, link = prima[0], link or prima[1]
+        prima = (licenza, link)
+        righe.append((nomi_file(celle[0]), licenza, link))
+    return righe
+
+
+def controlla_fonti(cartella, file, esito):
+    per_nome = {}
+    for f in file:
+        if not f.startswith("web/"):
+            per_nome.setdefault(f.rsplit("/", 1)[-1].rsplit(".", 1)[0], []).append(f)
+    p = os.path.join(cartella, "ATTRIBUZIONI.md")
+    crediti = open(p, encoding="utf-8").read() if os.path.isfile(p) else ""
+    for elenco in [f for f in file if re.search(r"(^|/)FONTI_LICENZE[^/]*\.md$", f)]:
+        for nomi, licenza, link in fonti(open(os.path.join(cartella, elenco), encoding="utf-8").read()):
+            dentro = [f for n in nomi for f in per_nome.get(n, [])]
+            if not dentro:
+                continue
+            if re.search(r"fab standard|standard fab|licenza standard", licenza, re.I):
+                esito.blocco(f"{len(dentro)} file ricavati da un pacchetto Fab Standard secondo {elenco} (es. {dentro[0]}): "
+                             "fuori dal repository, elencati in TERZI.md")
+            elif re.search(r"cc[ -]by", licenza, re.I) and (not link or link not in crediti):
+                esito.blocco(f"{len(dentro)} file CC BY senza credito in ATTRIBUZIONI.md secondo {elenco} (es. {dentro[0]}, {link or 'manca il link'})")
+
+
 def controlla(cartella, _opzioni=()):
     esito = Esito("licenze")
     file = file_del_repository(cartella)
@@ -63,11 +121,12 @@ def controlla(cartella, _opzioni=()):
         terzi = cartelle_terzi(open(p_terzi, encoding="utf-8").read())
     gitignore = open(os.path.join(cartella, ".gitignore"), encoding="utf-8").read() if os.path.isfile(os.path.join(cartella, ".gitignore")) else ""
     for c in terzi:
-        dentro = [f for f in file if f"/Content/{c}/" in f"/{f}" or f.startswith(c + "/")]
+        dentro = [f for f in file if any(f"/Content/{c}{x}" in f"/{f}" or f.startswith(c + x) for x in "/.")]
         if dentro:
-            esito.blocco(f"{len(dentro)} file in Content/{c}/, elencata in TERZI.md come contenuto di terzi (es. {dentro[0]})")
+            esito.blocco(f"{len(dentro)} file in {c}, elencato in TERZI.md come contenuto di terzi (es. {dentro[0]})")
         if c not in gitignore:
-            esito.avviso(f"Content/{c}/ e' in TERZI.md ma non nel .gitignore: aggiungi la riga della cartella")
+            esito.avviso(f"{c} e' in TERZI.md ma non nel .gitignore: aggiungi la riga")
+    controlla_fonti(cartella, file, esito)
 
     noti, verifica = {}, {}
     for f in file:
@@ -104,7 +163,19 @@ def prova():
                                       "07_progetti/unreal/Gioco/Content/Characters/Mannequins/SKM_Manny.uasset": b"\0",
                                       "07_progetti/unreal/Gioco/Content/StarterContent/Props/SM_Chair.uasset": b"\0"})
         terzi_dentro = repository_di_prova(os.path.join(t, "terzi_dentro"), {**base, "07_progetti/unreal/Gioco/Content/OldWest/SM_Casa.uasset": b"\0"})
-        for nome, cartella, attesi in (("buono", buono, 0), ("cattivo", cattivo, 5), ("cartella di TERZI.md nel repository", terzi_dentro, 1)):
+        elenco = ("| File | Sorgente | Licenza |\n|---|---|---|\n| `sfx/tuono_01..02` | https://www.fab.com/t | CC-BY 4.0 |\n"
+                  "| `sfx/vento` | https://www.fab.com/v | Licenza standard Fab |\n| `sfx/porta_01..02` | stesso pacchetto | come sopra |\n"
+                  "| `sfx/mare` | https://opengameart.org/m | CC0 |\n")
+        onde = "07_progetti/unreal/Gioco/Content/Gioco/Audio/"
+        liberi = {**base, "06_audio/FONTI_LICENZE.md": elenco, onde + "tuono_02.uasset": b"\0", onde + "mare.uasset": b"\0"}
+        suoni_ok = repository_di_prova(os.path.join(t, "suoni_ok"), {**liberi, "ATTRIBUZIONI.md": "https://www.fab.com/t\n"})
+        suoni_no = repository_di_prova(os.path.join(t, "suoni_no"), {**liberi, "06_audio/sfx/vento.wav": b"\0", onde + "porta_02.uasset": b"\0"})
+        voce = terzi.replace("`OldWest`", "`Gioco/VFX/NS_Pioggia`, `02_modelli/props/lanterna`")
+        singoli = repository_di_prova(os.path.join(t, "singoli"), {**base, "00_design/TERZI.md": voce,
+                                      "07_progetti/unreal/Gioco/Content/Gioco/VFX/NS_Pioggia.uasset": b"\0", "02_modelli/props/lanterna/SM_L.fbx": b"\0"})
+        for nome, cartella, attesi in (("buono", buono, 0), ("cattivo", cattivo, 5), ("cartella di TERZI.md nel repository", terzi_dentro, 1),
+                                       ("suoni liberi con i crediti", suoni_ok, 0), ("suoni Fab rinominati e CC BY senza credito", suoni_no, 3),
+                                       ("file singolo e cartella fuori da Content in TERZI.md", singoli, 2)):
             uscita = io.StringIO()
             with redirect_stdout(uscita):
                 codice = controlla(cartella)
