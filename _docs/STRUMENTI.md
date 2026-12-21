@@ -99,6 +99,29 @@ Asset di prova: lanterna low poly in `_sandbox/PipelineTest`.
 
 **Blender in stile Maya:** attivata la mappa tasti `Industry Compatible` (Alt + mouse per navigare, W/E/R per muovere, ruotare, scalare). Si cambia da Edit > Preferences > Keymap.
 
+## Skill di Scenario, solo la parte gratuita (2026-12-20)
+Fonte: `github.com/scenario-labs/skills`, MIT, commit `ba5474f` (2026-12-14). Decisione dell'utente del 2026-12-20: si prende tutto ciò che non è a pagamento. Copia in `_sandbox/_esterni/scenario-skills`, in locale; chi collabora la scarica da sé:
+
+```powershell
+git clone https://github.com/scenario-labs/skills.git _sandbox/_esterni/scenario-skills; git -C _sandbox/_esterni/scenario-skills checkout ba5474f9524b504f77834029e88bc6eac863325d
+```
+
+**Si consultano, non sono skill attive.** Le nostre skill rimandano qui; si apre la `SKILL.md` del solo argomento che serve. Se dicono una cosa diversa dalle nostre schede, **valgono le schede** (librerie prima, concept, materiali in Unreal, Tripo per ciò che non si trova).
+
+| Lavoro | Cartella in `skills/` | Stato da noi |
+|---|---|---|
+| Pulizia e retopologia di mesh generate | `dcc/blender/scenario-blender-retopology` | moduli caricati in Blender 5.3.1, non provata su un asset |
+| Controllo prima dell'export (parti staccate, z-fighting, normali, scala) | `dcc/blender/scenario-blender-expert`, `bx_audit.deliverable()` | test passati; girato sul robot di ProvaRobot e sulla stufa del Faro, dove ha trovato due facce sovrapposte (z-fighting) che `controllo_pezzo.py` non cerca. Si aggiunge a `controllo_pezzo.py`, che guarda un pezzo alla volta |
+| Export FBX e GLB con rilettura | `dcc/blender/scenario-blender-export` | test passati; preset `unreal` mai importato nel motore, nemmeno dagli autori |
+| Forme dure | `dcc/blender/scenario-blender-hard-surface` | provata il 2026-12-20 su un prop nuovo, la stufa del Faro (`_sandbox/Faro/07_progetti/blender/props/stufa_scenario`): due giri, forme dalla tavola misurata, controlli passati; piaciuta all'utente, che il 2026-12-20 ha chiesto di riprovare con il robot (`_sandbox/ProvaRobot/07_progetti/blender/robot_v3`: 82 pezzi, tre giri, piaciuto). `HS.review` va in errore con il commit fissato (passa un argomento in meno a `bx_review`): si aggira chiamando `bx_review.review` sulle copie. Strada da script riaperta il 2026-12-20 (scheda 03, sezione C) |
+| UV e bake, rig, animazione, capelli, scultura, geometry nodes, luce | `dcc/blender/scenario-blender-*` | rig: test passati su pesi, pose e forme del viso; il resto solo caricato |
+| Unreal: animazione, gameplay, luce, materiali, prestazioni, effetti, livelli | `game-engines/unreal/scenario-unreal-*` | **solo da leggere**: scritte per la 5.8 su Mac e mai eseguite nel motore dagli autori. Script non provati |
+| Maya, ZBrush, 3ds Max, After Effects, Unity, Godot, Roblox | `dcc/`, `game-engines/` | scaricate, non usate né provate |
+
+- **Escluse perché usano il servizio a pagamento:** le 87 skill fuori da `dcc/` e `game-engines/`, `scenario-3dsmax-generation`, `scenario-blender-blockout` (guida un video generato) e i plugin di Scenario. Mai collegare il loro server MCP senza ok (regola 6).
+- **Controllo del codice (ricerca mirata, non lettura riga per riga):** nessun accesso a internet né cancellazione di file nelle famiglie Blender e Unreal. Godot e Roblox scaricano strumenti propri.
+- **Test degli autori su Blender 5.3.1:** i 97 test che girano dentro Blender passano tutti (dichiarano la 5.2).
+
 ## Plugin valutati (non installati)
 
 | Plugin | Cosa fa | Costo / rischio |
@@ -119,7 +142,7 @@ Asset di prova: lanterna low poly in `_sandbox/PipelineTest`.
 Sandbox `_sandbox/Faro`: stanza + 6 prop di contorno, dal GDD al personaggio che cammina, senza fermate. 7 immagini Nano Banana (1 chiave + 6 fogli fronte/lato).
 - **Progetto Unreal senza launcher:** si copiano `Templates/TP_ThirdPersonBP/Content/ThirdPerson` (senza la mappa) e i pacchetti `TemplateResources/High/Characters` e `Input` in `Content/Characters` e `Content/Input` (il nome del pacchetto è la cartella di montaggio), più le `.ini` con il nome sostituito. Manny e i controlli funzionano subito.
 - **Python in Unreal:** con `-run=pythonscript -nullrhi` i materiali non si compilano e alcuni sottosistemi (StaticMeshEditorSubsystem) non esistono. Usare `UnrealEditor.exe progetto -ExecutePythonScript=script.py`: apre l'editor completo, esegue e chiude.
-- **MCP di Unreal, sintassi provata:** `call_tool` con `toolset_name` (es. `EditorToolset.EditorAppToolset`) e `tool_name` corto (`StartPIE`); `execute_python` vuole `script: {language: "Python", content: "..."}`. Utili: `StartPIE`/`StopPIE`, `InputToolset.ApplyInput` (tasti W/A… al personaggio), `SceneCaptureToolset.CaptureGameViewport` (immagine della viewport).
+- **MCP di Unreal, sintassi provata:** `call_tool` con `toolset_name` (es. `EditorToolset.EditorAppToolset`) e `tool_name` corto (`StartPIE`); `execute_python` vuole `script: {language: "Python", content: "..."}` e sta nel toolset `editor_toolset.toolsets.python_scripting.PythonScriptingTools` (nome letto il 2026-12-20). Utili: `StartPIE`/`StopPIE`, `InputToolset.ApplyInput` (tasti W/A… al personaggio), `SceneCaptureToolset.CaptureGameViewport` (immagine della viewport).
 - **Screenshot da consegnare:** `HighResShot 1920x1080` eseguito nel mondo PIE da Python (`unreal.SystemLibrary.execute_console_command`) salva in `Saved/Screenshots/WindowsEditor` a 16:9 anche se la viewport dell'editor è bassa.
 - **Esposizione:** con metodo manuale e camera fisica spenta, il bias è in stop: positivo schiarisce. Per una stanza notturna con lanterna da 60 cd: -2,5.
 - **Coordinate Blender → Unreal** (export Forward -Y, Up Z): Unreal (x, y, z) = Blender (-y, -x, z) × 100; yaw Unreal = -rotazione Z di Blender.
@@ -189,6 +212,7 @@ Elenco completo di ogni file di `_tools` (verificato il 2026-12-15; cancello, co
 | `modello_da_concept/giro_grigio.py` | Rende il modello in grigio da 8 direzioni x 3 altezze, controllo prima di UV e texture | `exec` con `CARTELLA`, `ALTEZZA` (`TESTA_Z` facoltativa) | Blender |
 | `modello_da_concept/giro_impagina.py` | Impagina il giro in grigio in un foglio per corpo e testa | `python giro_impagina.py <cartella> <foglio.png>` | Py (Pillow) |
 | `modello_da_concept/texture_piatta.py` | Texture piatta 1:1 sul layout UV (colore pieno per faccia, export a parte, mai proiezione) piu il layout UV | `exec` con `OGGETTO`, `COLORI`, `LATO`, `USCITA`, `USCITA_LAYOUT` (`UV_PRONTE`, `SOLO_FILE`) | Blender |
+| `forme_dure/` (elenco in `LEGGIMI.md`) | Catena completa delle forme dure, dal concept alla prova in gioco; scheda 13, regola 26 | `passi.py` nel Blender aperto, gli altri come scritto in testa a ciascuno | Blender, Py (uv), PS, Unreal (MCP) |
 | `mesh_generata/pulisci_mesh.py` | Pulisce una mesh da generatore 3D: buchi, grinze, dissolve delle facce complanari, pieghe; restituisce i conteggi prima e dopo | `exec` con `OGGETTO` (`ANGOLO_SPIGOLO`) | Blender |
 | `animazione/asf_amc_a_bvh.py` | Converte il mocap CMU (.asf + .amc) in .bvh per Blender | `python asf_amc_a_bvh.py <scheletro.asf> <clip.amc>... [--uscita] [--fps 30]` | Py (numpy) |
 | `animazione/foglio_fotogrammi.py` | Impagina un foglio di fotogrammi per vista con numero e titolo | `python foglio_fotogrammi.py <cartella> <nome> <uscita.png> [--titolo] [--fotogrammi]` | Py (Pillow) |

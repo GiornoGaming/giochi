@@ -5,6 +5,7 @@ Si legge prima di lanciare il gioco, catturarne immagini, guidarlo da script o d
 | Fare | Motivo | Origine |
 |---|---|---|
 | Lanciare `prova-gioco.ps1` da PowerShell, mai da bash | Da bash gli argomenti si spezzano e la mappa non parte (schermo nero) | P 3, PIP:379 |
+| Chiudere la finestra di gioco prima di compilare o salvare Blueprint da script, e prima di riaprirla confrontare la data dei `.uasset` con l'ultima modifica | Con il gioco aperto il salvataggio fallisce senza errore: l'editor ha il nuovo, il gioco riapre il vecchio | gioco in prova, blocchi grigi, giro 1 |
 | Rifare la cattura qualche secondo dopo l'avvio | La prima cattura può essere nera o col materiale grigio di default per la compilazione degli shader | P 2, PIP:251, STR:105 |
 | Portare il gioco in primo piano prima di premere tasti; per fotografare mentre cammina serve un tasto tenuto giù durante la foto (`giu:w` / `su:w` in `gioca-finestra.ps1`; `guida-gioco.ps1` è stato ritirato il 2026-12-16) | Fuori dal primo piano i tasti finiscono in un'altra finestra | P 3, PIP:379, PIP:378 |
 | Controllare che ogni script di prova segnali gli input esterni e scartare le immagini da quel punto | Un tasto fisico premuto ha prodotto il falso difetto "lanterna già accesa" | P 8, P 9, PIP:650, PIP:713 |

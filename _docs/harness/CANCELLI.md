@@ -13,6 +13,7 @@ Il dettaglio dei controlli è nella scheda di metodo del passaggio. Questa pagin
 | Contorno (prop semplici) | 1 | alla fine, sul modello con texture |
 | Principale: prop eroe, ambiente | 2, più l'ok sul concept | presto, sul blocco delle forme e sull'inquadratura, in grigio; tardi, sui primi piani in gioco |
 | Principale: personaggio | 3, più l'ok sul concept | blocco delle forme; modello e texture in Blender (regola 16); collaudo in gioco |
+| Forme dure da script (regola 26), prop o personaggio | 2 (prop: 1), più l'ok sul concept | modello e texture accanto al concept (regola 16); personaggio: prova in gioco |
 | In serie (varianti) | 1 sul primo, poi a campione | |
 
 Tra uno stop e l'altro non si fanno domande: decide il cancello; dove serve un giudizio lo dà un revisore separato (`.claude/agents/revisore-somiglianza.md`, `revisore-scena.md`).

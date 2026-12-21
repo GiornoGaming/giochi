@@ -26,6 +26,7 @@ Prima di iniziare un lavoro si leggono la scheda del passaggio e le sue lezioni.
 | Blocchi grigi, prototipo giocabile | `00_prototipo` | `prove_in_gioco`, `unreal_editor` | `_docs/FAB-PUNTI-DI-PARTENZA.md` |
 | Concept, tavola, fascicolo | `01_concept`, `02_tavola_fascicolo` | `generatori` | `_docs/CONCEPT-MEMORIA.md` |
 | Modellazione, UV, texture | `03_modellazione`, `04_uv_texture` | `blender_script`, `generatori` | `_docs/GENERATORI-3D.md`, `_docs/CONVENZIONI.md` |
+| Forme dure costruite da noi (robot, macchine, mobili, attrezzi), dal concept al gioco | `13_forme_dure` | `blender_script`, `unreal_animazione` | skill `forme-dure`, `_tools/forme_dure/LEGGIMI.md` |
 | Rig e animazione | `05_rig`, `06_animazione` | `unreal_animazione` | |
 | Interazione e gameplay | `07_interazione`; con i blocchi grigi si prova con il manichino; solo l'azione di un personaggio nostro richiede prima rig e locomozione verdi (`05_rig`, `06_animazione`) e l'oggetto approvato | `unreal_animazione`, `unreal_editor`, `prove_in_gioco` | |
 | Scena, luce, resa | `08_scena_resa` | `unreal_editor` | `_docs/VOCABOLARIO-RESA.md`, `_docs/FAB-PUNTI-DI-PARTENZA.md` |
@@ -79,10 +80,11 @@ I numeri non cambiano: sono citati nei documenti. Il dettaglio di ognuna sta nel
 19. **Niente è perfetto.** La geometria da script passa da imperfezioni misurate; i vani si fanno sulle misure dell'asset vero.
 20. **Tolta il 2026-12-17** (era "sempre a quad"). La topologia non è più una regola: una mesh che si deforma si giudica dal collaudo in gioco, una mesh statica dal peso e dall'aspetto.
 21. **"Fatto" solo con l'esito del collaudo fisso allegato**, mai su un'immagine ferma (`_docs/metodo/12_collaudo.md`).
-22. **Forme dure da script, organici da generatore.** Un blocco delle forme bocciato come "lontano" cambia strada subito; mai più di due versioni complete di un asset sulla stessa strada (`_docs/metodo/03_modellazione.md`). **Dal 2026-12-16 la strada da script è sospesa: ciò che non si trova nelle librerie si modella con Tripo** finché non si trova la quadra in Blender (scheda 03, sezione C).
+22. **Forme dure da script, organici da generatore.** Un blocco delle forme bocciato come "lontano" cambia strada subito; mai più di due versioni complete di un asset sulla stessa strada (`_docs/metodo/03_modellazione.md`). **Dal 2026-12-20 la strada da script è riaperta** per le forme dure che non si trovano nelle librerie, con il metodo della scheda 03, sezione C; gli organici restano a Tripo.
 23. **Rig da una base** (riscritta il 2026-12-17; era "rig proprio"). Si parte dallo scheletro del manichino di Unreal o dal rig di un personaggio di libreria, con le sue animazioni, e lo si adatta: proporzioni, ossa in più, pesi sulla nostra mesh. Rig e clip da zero solo se nessuna base regge il personaggio (per esempio non umanoide), e lo si dice prima. Le animazioni di libreria non rendono l'asset "provvisorio": decide il collaudo in gioco (`_docs/metodo/05_rig.md`, `06_animazione.md`).
 24. **Il repository è la fonte.** Ogni modifica al metodo si scrive prima qui (scheda del suo contesto, e questo file se è una regola dura), poi in memoria con il rimando. Se memoria e repository dicono cose diverse, vale il repository e la nota si corregge.
 25. **Posa ad A, identica in tutte le viste** di tavola e fascicolo: braccia a 45° staccate dal busto, anche nei lati e nel retro. Mai una vista con una posa diversa dalle altre (`_docs/metodo/02_tavola_fascicolo.md`, passo 5).
+26. **Forme dure: sempre la stessa catena** (dal 2026-12-20, approvata dall'utente sul robot di ProvaRobot). Robot, macchine, mobili, attrezzi, architettura che non si trovano in libreria si fanno seguendo `_docs/metodo/13_forme_dure.md`, nell'ordine e con gli strumenti di `_tools/forme_dure/`: concept, modello da script, UV e texture da script, ok dell'utente, rig rigido sullo scheletro del manichino, Unreal, prova in gioco. Non si reinventano passi né script; se uno strumento sbaglia si corregge quello comune.
 
 ## Dove sta la memoria
 - Regole comuni: questo file. Metodo: `_docs/metodo/`. Lezioni delle prove: `_docs/lezioni/`.

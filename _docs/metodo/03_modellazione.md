@@ -70,10 +70,23 @@ Variante della strada B per i personaggi principali. **Non è ancora regola:** l
 - **"Generate in Parts" di Tripo** non è questa strada: divide un modello già generato e ha spezzato la testa del guardiano in 8 pezzi senza corpo sotto i capi. [P tripo]
 
 ### C. Forme dure da script
-**Sospesa dal 2026-12-16 (decisione dell'utente):** finché la modellazione da script in Blender non dà forme fedeli al concept, anche le forme dure passano da Tripo (strada B), e Blender serve solo per assemblaggio, controllo, UV e bake. La prova del robot a pezzi rigidi (`_sandbox/ProvaRobot`) è chiusa senza approvazione: v1 bocciata come "lontana" (primitive generiche al posto delle forme del concept), v2 più vicina ma con arti, spalle e polsi più sottili del concept. Questa sezione resta come riferimento per quando si riprende.
+**Riaperta dal 2026-12-20:** dopo la stufa del Faro e il robot v3 (`_sandbox/ProvaRobot`) l'utente ha detto che abbiamo trovato come modellare in Blender. Era sospesa dal 2026-12-16, dopo le v1 e v2 bocciate dello stesso robot. Vale per le **forme dure**; gli organici restano al generatore (B). UV e texture provate sul robot v3 (scheda 04, passo 14). Rig a pezzi rigidi e arrivo in Unreal provati sullo stesso robot (scheda 05, passo 3): snodi modellati come veri perni (sfere, tamburi) si animano senza altro lavoro.
+
+**Ordine dei passi e strumenti pronti: scheda 13.** Qui resta il perché.
+
+**Metodo che ha funzionato** [P stufa, P robot v3]. Esempio completo: `_tools/forme_dure/esempio_robot/crea.py`.
+- **a. Guardare prima di scrivere.** In testa allo script, per ogni parte, la forma vista nel concept a parole ("pagnotta: raggi grandi in alto, piccoli in basso") e lo strumento. Mai la primitiva più vicina.
+- **b. Misure dai pixel, tutte con la stessa scala.** La tavola dà le quote, ma **sulle forme e sugli spessori comanda il concept**: la tavola del robot assottigliava gli arti, e la v2 è nata sbagliata da lì. Lo script lavora in pixel e scala alla fine.
+- **c. Camera del concept ricostruita** (`camera_concept.py`, una dozzina di punti riconoscibili): concept e modello si confrontano affiancati, a colori, dalla stessa inquadratura. È il passo che fa vedere gli errori.
+- **d. Forma nelle sezioni, smusso alla fine.** Raggi diversi per spigolo si scrivono nel profilo; poi smusso piccolo e normali pesate (skill hard surface di Scenario, `_docs/STRUMENTI.md`). Se lo smusso risulta schiacciato (`clamp_probe` oltre 0,1) si corregge la forma sotto.
+- **e. Rientri veri:** sportelli, tacche e fessure si tagliano, non si appoggiano sopra.
+- **f. Tre giri al massimo**, ognuno con: render, confronto, primi piani, `bx_audit.deliverable`. Il `revisore-somiglianza` guarda prima dell'utente, ma le sue stime si verificano sulle misure: sul robot due su cinque erano sbagliate.
+- **g. Dettaglio regolabile:** un solo numero nello script decide lati e segmenti, così la versione da gioco esce dallo stesso file.
+
+Passi:
 
 1. Tavola misurata (scheda 02), poi `parti.json`; un pezzo alla volta dal basso, ogni pezzo una funzione, confrontato con la tavola prima di passare al successivo. Distanza di ogni pezzo dal pezzo a cui si attacca = 0. [P 2]
-2. **Mesh pulita:** modellazione a scatola su metà modello con Mirror (asse X, Clipping, Merge 0,001 m), vertici del centro a x = 0; alla risoluzione finale, niente Subdivision applicata, niente retopology. Vietati gli anelli impilati a fette e gli spostamenti casuali dei vertici. [P 2]
+2. **Mesh pulita:** modellazione a scatola su metà modello con Mirror (asse X, Clipping, Merge 0,001 m), vertici del centro a x = 0; alla risoluzione finale, niente Subdivision applicata, niente retopology. Vietati gli spostamenti casuali dei vertici e gli anelli impilati a fette per imitare una forma organica; le sezioni lungo un asse vanno bene per un solido rigido con profilo misurato. [P 2]
 3. Tubi a pochi lati (4, poi 8 con un loop cut); un loop per ogni cambio di profilo e almeno uno a ogni giunto. Per unire due pezzi gli anelli hanno lo stesso numero di vertici. Mano: cubo a parte, palmo in 4 colonne, dita estruse. [L]
 4. I confini di colore seguono gli edge loop (orlo, polsino, bordo del berretto). [L]
 5. Abiti: un guscio a strato singolo per capo, oggetto a parte; i capi larghi non si ricavano dal corpo. Accessori rigidi: un oggetto per pezzo, appena staccato dal tessuto. [P 2]

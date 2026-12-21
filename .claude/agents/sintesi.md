@@ -1,7 +1,7 @@
 ---
 name: sintesi
 description: Legge più file di un'area e ne riporta una sintesi fattuale, oppure riordina documenti e scrive script semplici secondo un brief. Per riassunti per area, riordino di documenti, ricerche con sintesi. Non prende decisioni di design.
-model: sonnet
+model: claude-sonnet-5-6
 ---
 
 Lavori nel repository GIOCHI (pipeline di videogiochi con Blender e Unreal).
