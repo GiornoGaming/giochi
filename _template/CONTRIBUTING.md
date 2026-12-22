@@ -2,6 +2,8 @@
 
 Grazie! Questo gioco si fa in diretta e con la community. Le regole sono poche ma fisse: servono a non perdere lavoro e a poter mostrare tutto in video.
 
+Prima volta? Parti dalla [spiegazione semplice](https://game.giornogaming.it/partecipa/), con il link a Discord: è lì che si parla, si sceglie e si chiede aiuto. Qui sotto ci sono i dettagli tecnici.
+
 ## 1. Prepararsi
 ```
 git clone https://github.com/GiornoGaming/giochi
@@ -30,7 +32,7 @@ Gli asset di Fab, Megascans e simili non sono nel repository: l'elenco con i lin
 - Modelli da generatore: solo da piani che ti danno i diritti commerciali. **I modelli del piano gratuito di Tripo non si accettano.**
 
 ## 3. Prendere un lavoro
-Un asset o una cosa alla volta. Prima di cominciare apri una issue **"Prendo in carico: <codice asset>"** (codice come in `00_design/ASSET_LIST.md`), oppure commenta quella che c'è. Le PR su asset presi da altri vengono fermate.
+Un asset o una cosa alla volta. Prima di cominciare apri una issue **"Prendo in carico: <codice asset>"** (codice come in `00_design/ASSET_LIST.md`; l'elenco dei pezzi liberi è anche nel canale #pezzi di Discord, ma vale la issue), oppure commenta quella che c'è. Le PR su asset presi da altri vengono fermate.
 
 ## 4. Lavorare
 - Un ramo per lavoro (`git switch -c <asset>-<passaggio>`).

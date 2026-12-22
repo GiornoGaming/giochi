@@ -73,7 +73,7 @@ def immagini(v):
     return [x for x in [v["copertina"], v["disegno"], v["in_gioco"]] + [c["immagine"] for c in v["fatto"] + v["in_corso"]] if x]
 
 
-def pagina(v, foto, ancora_di):
+def pagina(v, foto, ancora_di, guida=""):
     """foto(immagine) -> percorso nel sito o None; ancora_di(codice) -> ancora della scheda o None."""
     def img(d, alt):
         src = foto(d) if d else None
@@ -101,15 +101,17 @@ def pagina(v, foto, ancora_di):
             f'{f"<p>{e(v["racconto"])}</p>" if v["racconto"] else ""}'
             '<div class="bots"><button class="bot" data-vai="partecipa">Partecipa</button><a class="bot vu" href="#concept-personaggi">Guarda i disegni</a></div></div></div>'
             f'{confronto}{f"""<div class="colonne">{colonne}</div>""" if colonne else ""}'
-            f'<div id="partecipa"><h2>Come si partecipa</h2>{partecipa(v["repository"])}</div></div>')
+            f'<div id="partecipa"><h2>Come si partecipa</h2>{partecipa(v["repository"], guida)}</div></div>')
 
 
-def partecipa(repository=""):
+def partecipa(repository="", guida=""):
+    """guida: indirizzo della pagina "Come si partecipa" del sito (game-sito, partecipa.py)."""
     link = f' <a href="{e(repository)}">Ecco dove</a>.' if repository else ""
     return ('<div class="tre">'
             "<div class=\"bl\"><h3>Scegliete con me</h3><p>In diretta decidiamo l'idea, i disegni dei personaggi e degli ambienti. Bastano la chat e un'opinione.</p></div>"
             '<div class="ar"><h3>Proviamo insieme</h3><p>Ogni pezzo nuovo finisce subito nel gioco e lo proviamo in diretta. Se qualcosa non va me lo dite, e si rifà.</p></div>'
-            f"<div class=\"ro\"><h3>Costruite un pezzo</h3><p>Un disegno, un modello, un suono, un po' di codice: lo fate con i vostri strumenti, anche a mano, e lo proponete su GitHub.{link}</p></div></div>")
+            f"<div class=\"ro\"><h3>Costruite un pezzo</h3><p>Un disegno, un modello, un suono, un po' di codice: lo fate con i vostri strumenti, anche a mano, e lo proponete su GitHub.{link}</p></div></div>"
+            + (f'<div class="bots" style="margin-top:32px"><a class="bot" href="{e(guida)}">Come si fa, passo per passo</a></div>' if guida else ""))
 
 
 def marchio(nome, comune, giochi=(), aperto=""):
