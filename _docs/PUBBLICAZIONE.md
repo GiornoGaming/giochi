@@ -87,6 +87,16 @@ I repository servono a chi segue il canale per partecipare **con i suoi strument
 - **Come:** OBS con cattura per finestra, mai lo schermo intero; ritardo di 20–30 secondi; in diretta Claude non stampa né legge ad alta voce i file privati.
 - **Apertura e chiusura** con `_tools/diretta.ps1 -Apri|-Chiudi` (da costruire): pull, stato, PR aperte, asset in carico, ramo `diretta/AAAA-MM-GG`; alla chiusura cancello, bacheca, riga in `DIARIO.md`, commit, PR, pubblicazione.
 
+### Fine diretta: "aggiorna tutto"
+Deciso dall'utente il 2026-12-22: alla fine di ogni sessione in diretta chiede di aggiornare tutto. Quella richiesta vale come ok per questi passi, in quest'ordine:
+1. **Documenti del gioco:** `STATO.md`, `DIARIO.md`, `DECISIONI.md`, `VOTO_CHAT.md`, `vetrina.json`; poi `bacheca.py <gioco> --web`.
+2. **GitHub:** `controlli/proposta.py` verde, commit firmato su un ramo, push e PR. La unisce l'utente.
+3. **Sito:** dopo l'unione, `gh workflow run pubblica.yml -R GiornoGaming/game-sito -f online=true`, poi si controlla la pagina online. Mai prima che la PR sia unita: il sito legge `main`.
+4. **Discord**, dal Chrome dell'utente, nella sezione del progetto: `📢┃annunci` (cosa è cambiato e prossimo passo, con un'immagine), `🎨┃concept` (disegni nuovi, con lo strumento usato), `📸┃media` (catture e video), `💬┃generale` (domande aperte). Si scrive solo dove c'è qualcosa di nuovo e prima si leggono le risposte ai post precedenti. Regole di stile in `DISCORD.md`.
+5. **Resoconto** in chat: cosa è online, i link, cosa resta all'utente.
+
+Mai: `@everyone`, link che chi legge non può aprire, spoiler del finale o della trama, date di dirette non dette dall'utente. Restano da chiedere ogni volta: rendere pubblico un repository, togliere una protezione, creare, cambiare o cancellare canali.
+
 ## 9. Passi per la prima bacheca online
 Prova con una copia ripulita del Faro in due repository **privati**, `FaroProva` e `game-sito`; pubblici solo dopo il collaudo.
 1. Utente: email privata attiva sull'account personale (GitHub › Settings › Emails).
