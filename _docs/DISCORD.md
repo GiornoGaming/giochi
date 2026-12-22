@@ -22,30 +22,30 @@ Un'informazione sta in un posto solo: le istruzioni lunghe sul sito, i file e le
 - **Perché `idee` è un forum:** ogni idea ha il suo post, si vota e si commenta senza perdersi nella chat. Un canale di testo non si trasforma in forum: se ne crea uno nuovo. Il vecchio `idee`, se dentro ha già qualcosa, si rinomina `idee-vecchie` e si chiude in scrittura, senza cancellarlo.
 - **Solo lo staff scrive** (`inizia-qui`, `annunci`): Modifica canale > Permessi > `@everyone` > spegnere "Invia messaggi", "Crea thread pubblici" e "Crea thread privati".
 - **Argomento:** Modifica canale > Panoramica > Argomento del canale (nei forum si chiama "Linee guida del post").
-- **Nomi:** icona, barra `┃` e nome, come `📕┃regolamento` che c'è già sul server. Si copiano dalla tabella nel nome del canale. Prima si danno i nomi, poi si incollano i messaggi: dopo l'invio i `#canali` devono diventare link; se uno resta testo normale, si modifica il messaggio, si cancella quel nome, si scrive `#` e si sceglie il canale dall'elenco.
+- **Nomi:** icona, barra `┃` e nome, come `📕┃regolamento` che c'è già sul server. Si copiano dalla tabella nel nome del canale. Nei testi niente `#` (scelta dell'utente del 2026-12-22): titoli in grassetto e canali scritti con icona e nome. Così i nomi non sono cliccabili; chi vuole il link scrive `#` nel messaggio e sceglie il canale dall'elenco.
 - I messaggi lunghi qui sotto si incollano nel canale e si fissano (tasto destro > Fissa messaggio).
 
 ## Subito
 
 ### `🧭┃inizia-qui`: messaggio
 ```
-# Facciamo un videogioco insieme
+**Facciamo un videogioco insieme**
 Lo costruiamo in diretta, partendo da zero, con l'intelligenza artificiale e con le vostre idee. Non serve saper fare giochi.
 
-## Cosa potete fare adesso
-**1.** Scrivete la vostra idea in #💡┃idee: cosa si fa, dove siamo, perché è divertente. Bastano due frasi.
+**Cosa potete fare adesso**
+**1.** Scrivete la vostra idea in 💡┃idee: cosa si fa, dove siamo, perché è divertente. Bastano due frasi.
 **2.** Votate con 👍 le idee degli altri che vi piacciono.
-**3.** Venite in diretta: idee e disegni li scegliamo insieme in chat. Giorno e ora sono in #📢┃annunci.
+**3.** Venite in diretta: idee e disegni li scegliamo insieme in chat. Giorno e ora sono in 📢┃annunci.
 
-## Cosa arriva dopo
-Quando parte il primo gioco potrete anche provarlo sul vostro PC e costruirne un pezzo: un disegno, un modello, un suono, un po' di codice. Lo scriviamo in #📢┃annunci.
+**Cosa arriva dopo**
+Quando parte il primo gioco potrete anche provarlo sul vostro PC e costruirne un pezzo: un disegno, un modello, un suono, un po' di codice. Lo scriviamo in 📢┃annunci.
 
-## Dove si scrive
-**#📢┃annunci** dirette e novità
-**#💡┃idee** cosa vorreste nel gioco
-**#🎨┃concept** disegni, i vostri e quelli da votare
-**#📸┃media** schermate e video del gioco
-**#💬┃generale** tutto il resto
+**Dove si scrive**
+**📢┃annunci** dirette e novità
+**💡┃idee** cosa vorreste nel gioco
+**🎨┃concept** disegni, i vostri e quelli da votare
+**📸┃media** schermate e video del gioco
+**💬┃generale** tutto il resto
 
 📺 <https://www.youtube.com/@GiornoGaming>
 🟣 <https://www.twitch.tv/giornogaming>
@@ -53,7 +53,7 @@ Quando parte il primo gioco potrete anche provarlo sul vostro PC e costruirne un
 
 ### `🧭┃inizia-qui`: secondo messaggio, le regole
 ```
-# Le regole
+**Le regole**
 **Solo roba vostra.** Niente immagini, modelli o suoni presi da altri giochi, film o artisti. Come riferimento va bene un link, scrivendo che è un riferimento.
 
 **Quello che proponete può finire nel gioco e nei video.** Se scrivete un'idea o pubblicate un disegno qui, ci state dando il permesso di usarlo nel gioco e di mostrarlo in diretta con il vostro nome utente.
@@ -76,10 +76,10 @@ Dirette, novità del gioco e decisioni prese. Scrive solo lo staff.
 
 ### `📢┃annunci`: messaggio di partenza
 ```
-# Si parte: facciamo un gioco insieme
+**Si parte: facciamo un gioco insieme**
 La sezione del progetto è aperta. Il gioco non è ancora deciso, e lo scegliamo insieme.
 
-👉 Leggete #🧭┃inizia-qui, poi scrivete la vostra idea in #💡┃idee.
+👉 Leggete 🧭┃inizia-qui, poi scrivete la vostra idea in 💡┃idee.
 
 Le idee che piacciono di più le guardiamo in diretta: **[GIORNO E ORA]** su Twitch e YouTube.
 ```
@@ -110,17 +110,17 @@ Disegni di personaggi, luoghi e oggetti, a mano o con l'IA. Scrivete cos'è e co
 
 ### `📸┃media`: argomento
 ```
-Schermate, video e render del gioco. I disegni vanno in #🎨┃concept.
+Schermate, video e render del gioco. I disegni vanno in 🎨┃concept.
 ```
 
 ### `💬┃generale`: argomento
 ```
-Chiacchiere sul progetto. Le idee vanno in #💡┃idee, così non si perdono.
+Chiacchiere sul progetto. Le idee vanno in 💡┃idee, così non si perdono.
 ```
 
 ### `regolamento` del server: una riga in fondo
 ```
-Volete partecipare al gioco che facciamo in diretta? Aprite #🧭┃inizia-qui nella sezione del progetto.
+Volete partecipare al gioco che facciamo in diretta? Aprite 🧭┃inizia-qui nella sezione del progetto.
 ```
 
 ## All'apertura
@@ -128,26 +128,26 @@ Solo quando il sito è pubblico e il primo gioco è su GitHub: prima di allora i
 
 ### `🧭┃inizia-qui`: il primo messaggio si modifica così
 ```
-# Facciamo un videogioco insieme
+**Facciamo un videogioco insieme**
 Lo costruiamo in diretta, partendo da zero, con l'intelligenza artificiale e con le vostre idee. Ci sono tre modi per partecipare.
 
-**1. Dire la vostra.** Scrivete in #💡┃idee, votate, venite in diretta. Non serve installare niente.
-**2. Provare il gioco.** Lo scaricate sul PC e ci dite in #🎮┃prove cosa si rompe e cosa annoia.
-**3. Costruire un pezzo.** Ne scegliete uno libero in #🧩┃pezzi e lo fate con i vostri strumenti.
+**1. Dire la vostra.** Scrivete in 💡┃idee, votate, venite in diretta. Non serve installare niente.
+**2. Provare il gioco.** Lo scaricate sul PC e ci dite in 🎮┃prove cosa si rompe e cosa annoia.
+**3. Costruire un pezzo.** Ne scegliete uno libero in 🧩┃pezzi e lo fate con i vostri strumenti.
 
 👉 **Come si fa, passo per passo:** <https://game.giornogaming.it/partecipa/>
 🎮 **A che punto siamo:** <https://game.giornogaming.it/>
 📁 **I file del gioco:** <[LINK GITHUB DEL GIOCO]>
 
-## Dove si scrive
-**#📢┃annunci** dirette e novità
-**#💡┃idee** cosa vorreste nel gioco
-**#🎨┃concept** disegni, i vostri e quelli da votare
-**#🧩┃pezzi** cosa c'è da costruire e chi lo fa
-**#🎮┃prove** cosa succede quando giocate
-**#🛟┃aiuto** non parte, non si scarica, non capite GitHub
-**#📸┃media** schermate e video del gioco
-**#💬┃generale** tutto il resto
+**Dove si scrive**
+**📢┃annunci** dirette e novità
+**💡┃idee** cosa vorreste nel gioco
+**🎨┃concept** disegni, i vostri e quelli da votare
+**🧩┃pezzi** cosa c'è da costruire e chi lo fa
+**🎮┃prove** cosa succede quando giocate
+**🛟┃aiuto** non parte, non si scarica, non capite GitHub
+**📸┃media** schermate e video del gioco
+**💬┃generale** tutto il resto
 
 📺 <https://www.youtube.com/@GiornoGaming>
 🟣 <https://www.twitch.tv/giornogaming>
