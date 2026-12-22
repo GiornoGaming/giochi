@@ -969,7 +969,7 @@ def scrivi(gioco, modo="locale", uscita=None, comune="", giochi=()):
                 copia(f, gioco, uscita)
     if pubblica:  # davanti la prima schermata per il pubblico; la panoramica tecnica diventa "Stato dei lavori"
         codici = {s["codice"]: ancora(s) for s in elenco if s["codice"]}
-        v_pano = (vista("panoramica", vetrina.pagina(scheda_vetrina, lambda d: foto_vetrina(d, gioco, uscita), codici.get))
+        v_pano = (vista("panoramica", vetrina.pagina(scheda_vetrina, lambda d: foto_vetrina(d, gioco, uscita), codici.get, "../partecipa/" if comune else ""))
                   + v_pano.replace('id="v-panoramica"', 'id="v-stato"', 1))
 
     # --- concept
@@ -1219,6 +1219,7 @@ def prova():
             ("pubblica: menu dei giochi, con quello aperto segnato e gli indirizzi strani scartati", 'href="../giocoprova/" aria-current="page"' in testo_pub
              and 'href="../altro/">Altro &lt;i&gt;<' in testo_pub and "fuori" not in testo_pub and 'class="giochi"' not in testo),
             ("pubblica: niente avvisi di lavoro nelle schede, in locale si'", "non nella tabella" in testo and "non nella tabella" not in testo_pub),
+            ("pubblica: link alla guida per partecipare, solo dentro il sito", 'href="../partecipa/"' in testo_pub and "../partecipa/" not in senza_vetrina),
             ("un pezzo aperto si vede da solo, con il ritorno all'elenco", 'class="torna" href="#asset">← Tutti i pezzi<' in testo_pub and "scelta.sola" in testo_pub),
             ("pubblica: diario e decisioni presenti", 'id="v-doc-decisioni"' in testo_pub),
         ]

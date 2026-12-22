@@ -38,7 +38,7 @@ Prima di iniziare un lavoro si leggono la scheda del passaggio e le sue lezioni.
 | Lavoro a un subagente | | | `_docs/harness/BRIEF_SUBAGENTI.md` |
 | Strumenti, percorsi, macchina nuova | | | `_docs/STRUMENTI.md`, `AVVIO.md` |
 | Fasi del gioco e catena dell'asset | | | `_docs/PIPELINE.md` (indice) |
-| Pubblicazione, repository dei giochi, PR, licenze, sito, dirette | | | `_docs/PUBBLICAZIONE.md` |
+| Pubblicazione, repository dei giochi, PR, licenze, sito, dirette | | | `_docs/PUBBLICAZIONE.md`; canali e testi di Discord: `_docs/DISCORD.md` |
 
 Se una scheda e un documento della colonna "Altro" si contraddicono, **vale la scheda**. Dove una scheda scrive "da costruire (audit, proposta N)" lo strumento non esiste ancora: il controllo si fa a mano e si passa al cancello con `-AMano`. Ogni passaggio si apre e si chiude con `_tools/cancello.ps1`, che scrive l'esito in `08_test/cancelli/` del gioco. Non serve leggere l'audit.
 
