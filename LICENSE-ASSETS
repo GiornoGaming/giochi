@@ -1,0 +1,15 @@
+GiornoGaming/giochi — licenza dei documenti
+
+Copyright (c) 2026 GiornoGaming e contributori
+
+I documenti di questo repository (metodo, lezioni, schede, modelli di testo)
+sono distribuiti con la licenza Creative Commons Attribuzione 4.0
+Internazionale (CC BY 4.0):
+https://creativecommons.org/licenses/by/4.0/deed.it
+Testo legale: https://creativecommons.org/licenses/by/4.0/legalcode.it
+
+Il codice (script Python e PowerShell, workflow) e' sotto licenza MIT, nel
+file LICENSE.
+
+Cosa NON copre: i caratteri in _libreria/font/, che restano sotto SIL OFL 1.1
+(vedi _libreria/font/FONTI_LICENZE.md).
