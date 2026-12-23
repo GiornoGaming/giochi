@@ -26,7 +26,7 @@ Sigle: [P n] provato nella prova n; [L] letto e mai provato; [L Stefan] dallo st
 4. **Immagine finale dallo screenshot del gray box:** si cattura il gray box dalla camera di gioco e lo si dà a Nano Banana con il concept e la bibbia dello stile; l'immagine generata tiene volumi e inquadratura del blocco e diventa il riferimento della resa di quella zona. È la regola 4 applicata al livello: prima l'immagine approvata, poi il 3D finale. Si salva in `01_concept/` con le iterazioni numerate.
 5. **Finale:** asset e luce sostituiscono il grigio seguendo quell'immagine (passi 3-6).
 
-**3. Asset.** Prima Fab e Megascans gratuiti, poi Blueprint Bin e Texel Atlas, poi ricerca online (regola 18). [P 9]
+**3. Asset.** Prima Fab e Megascans gratuiti, poi le librerie CC0 di Blender (`_docs/FAB-PUNTI-DI-PARTENZA.md`), poi Blueprint Bin e Texel Atlas, poi ricerca online (regola 18). [P 9]
 - **Kit di pezzi dal concept** (dal 2026-12-16): dal concept approvato si ricava l'elenco dei pezzi ripetibili (muro dritto, angolo, muro con vano, pavimento, scala, infissi, trim) con la misura della griglia; si fanno o si cercano i pezzi del kit, poi si assembla con la scala nota. Il kit va nell'elenco degli asset con fonte e licenza come tutto il resto. [L Stefan]
 - **Una scena da una sola immagine** (Rodin WorldGen e simili): solo per il blocco, mai come geometria finale. [L Stefan]
 - Lista da approvare prima di scaricare. Insieme, la scheda visiva: una pagina con anteprima, nome, gruppo, licenza e link di tutti gli asset scelti, salvata in `00_design/` del gioco e mostrata all'utente. Si aggiorna con le catture vere dal motore quando gli asset sono posati.

@@ -109,3 +109,34 @@ La galleria pubblica di Tripo Studio (`studio.tripo3d.ai`, ricerca per parola ch
 - **Costo:** l export (FBX con preset Blender, Maya o 3ds Max, texture fino a 4K) costa 5 crediti. **Provato il 2026-12-14: con il piano gratuito lo scaricamento dalla galleria non si sblocca**, serve un piano a pagamento (ok dell utente, regola 6).
 - **Licenza, da controllare caso per caso** (condizioni d uso del 2026-11-13): i modelli fatti da utenti **gratuiti** sono rinunciati al pubblico (uso anche commerciale, senza attribuzione, sezione 5.2.1). Per i modelli fatti da utenti **a pagamento** e resi pubblici le condizioni danno una licenza solo a Tripo per la promozione (5.2.3): il permesso per gli altri utenti non e scritto, quindi non si usano in un gioco venduto senza un permesso scritto. Il piano dell autore si vede dal distintivo accanto al nome (es. "MAX").
 - **Qualita:** mesh da generatore (topologia quad se fatta con P2.0), texture con luce dipinta da controllare; retopologia, UV, rig e pesi restano da fare o da verificare come per un modello generato da noi.
+
+## Librerie CC0 dentro Blender (aggiunte il 2026-12-23)
+
+Fonte fissa per tutti i giochi, decisa dall'utente. Si guarda **subito dopo Fab** per modelli, materiali e cieli, e prima di costruire da script una forma dura (regola 26). Sono **CC0**: si usano e si modificano senza citare nessuno e possono stare in un repository pubblico, al contrario di Fab Standard e Megascans.
+
+| Libreria | Voci | Cosa ci si prende |
+|---|---|---|
+| Charge Open Movie Library (Blender Studio) | 494 | Realistico industriale: attrezzi, bidoni, tubi, robot e nastri da fabbrica, rottami, lamiere, ruote, pallet |
+| Poly Haven Lite | 304 | Modelli, materiali e cieli HDRI realistici |
+| rileyb3d Models | 136 | Arredi, lampade, contenitori, esterni, veicoli |
+| Cube Diorama (Blender Studio) | 46 | Arredi e materiali per piccole scene |
+| ambientCG Lite | 2.675 | Circa 2.200 materiali, 436 cieli, 34 modelli |
+| Digital Paleontology | 10 | Fossili e animali, anche con rig |
+| Bradley Node Presets, Cartesian Caramel's Everyday Nodes | 594 | Nodi pronti: servono in Blender, non arrivano in Unreal |
+
+- **Come si prendono:** Blender 5.3 o successivo, Preferences > Get Extensions, tipo "asset library". L'estensione è solo un collegamento: ogni pezzo si scarica dall'Asset Browser quando serve. Serve l'accesso online: lo concede `_tools/blender-mcp.ps1` per quella sessione, oppure Preferences > System > Network. Le installazioni si fanno una alla volta: molte richieste insieme danno errore 429.
+- **Come si cerca:** in locale c'è un catalogo con anteprime e ricerca, `_docs/ricerca/librerie_cc0/index.html` (dati in `indice.json`). Chi non lo ha usa l'elenco in linea: `https://extensions.blender.org/asset-libraries/`.
+- **Peso:** misurata solo Charge (77 pezzi, livello di vista). Attrezzi a mano 1.000-15.000 triangoli; robot, nastri, telecamere 90.000-790.000, da alleggerire. Per le altre si misura il pezzo quando lo si prende.
+- **Prima di Unreal:** in Charge tutti i materiali misurati usano nodi procedurali di Blender, quindi si cuociono in texture. Le UV si controllano pezzo per pezzo.
+- **Stile:** quasi tutto è realistico. Per uno stile cartoon le forme si rifanno più piene; materiali e cieli si adattano meglio.
+
+## PBR Surface Library (aggiunta il 2026-12-23)
+
+`https://pbr.corysimmons.com/`, sorgente `https://github.com/corysimmons/pbr`. 667 materiali piastrellabili di Cory Simmons, approvata dall'utente per tutti i giochi come **fonte di riserva**: si guarda dopo Fab e le librerie CC0, soprattutto per **metalli e vernici** (robot, macchine, lamiere, pavimenti industriali, fantascienza).
+
+- **Contenuto:** 197 vernici, 175 metalli, 145 pietre e terreni, 38 cementi, 30 gomme, 28 tessuti, 19 polimeri, 16 legni, 10 pelli, 9 carbonio.
+- **Come si cerca:** dal sito, oppure Claude legge il catalogo `https://pbr.corysimmons.com/api/v1/catalog.json` e porta le anteprime.
+- **Come si prende:** solo il materiale che serve, da Export, formato Unreal (normali DirectX, occlusione, ruvidità e metallo in una sola immagine ARM). Le mappe originali hanno invece normali OpenGL: in Unreal va invertito il verde. Mai la libreria intera (circa 95 GB).
+- **Scala:** il catalogo dà la larghezza della piastrella in metri (`tileMeters`), indicativa: si controlla in scena.
+- **Licenza MIT, non CC0:** la nota di copyright va conservata. Chi usa un materiale lo elenca in `00_design/TERZI.md` del gioco con il testo della licenza.
+- **Limiti:** generati da calcolo, 51 famiglie in più colori; ruggine e graffi si ripetono e da vicino sono meno credibili delle fonti da foto. Esportazione e resa in Unreal non ancora provate: si verificano al primo uso.
