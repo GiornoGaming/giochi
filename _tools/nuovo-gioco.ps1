@@ -48,6 +48,10 @@ foreach ($f in $daSostituire) {
     $t = [IO.File]::ReadAllText($f.FullName)
     $t = $t.Replace('__NOME_GIOCO__', $Nome).Replace('__DATA__', $data).Replace('__RADICE_GIOCO__', $dest).
         Replace('__SLUG__', $slug).Replace('__METODO__', $metodo)
+    # In _sandbox il gioco sta una cartella piu' sotto: i rimandi alle regole comuni salgono di un livello in piu'.
+    if ($Sandbox -and $f.Extension -eq '.md') {
+        $t = $t -replace '(?<![./\w])((?:\.\./)+)(?=CLAUDE\.md|_docs/)', '../$1'
+    }
     [IO.File]::WriteAllText($f.FullName, $t, (New-Object Text.UTF8Encoding $false))
 }
 
