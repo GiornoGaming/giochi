@@ -27,7 +27,7 @@ Stato verificato il 2026-12-12; decisioni dallo studio dei video di Stefan aggiu
 |---|---|---|
 | Concept | Nano Banana (Gemini) | API, vedi `CONCEPT-MEMORIA.md` |
 | Modellazione | Blender | MCP ufficiale Blender Lab (richiede Blender 5.1+) |
-| Generazione 3D | Tripo Pro (P2.0 bassa, H3.5 alta da cuocere) | Studio dal browser; scelte e alternative in `GENERATORI-3D.md` |
+| Generazione 3D | AssetFurnace in locale; Tripo Pro di riserva (P2.0 bassa, H3.5 alta da cuocere) | Riga di comando e pagina nel browser; scelte e alternative in `GENERATORI-3D.md` |
 | Texture e materiali | Texture nostre sulle UV, Megascans e Fab; PBR nei materiali di Unreal | Megascans di nuovo gratis su Fab da nov 2026; niente Substance (2026-12-16) |
 | Personaggi | MetaHuman Creator | Dentro Unreal dalla 5.6; gratis sotto 1 M$ di ricavi |
 | Mocap | RGB MoCap (locale, 6–8 GB VRAM), MetaHuman Animator | |
@@ -98,6 +98,22 @@ Asset di prova: lanterna low poly in `_sandbox/PipelineTest`.
 **Regola di lavoro:** si modella nel Blender aperto (avviato con `_tools\blender-mcp.ps1`), così il lavoro si vede. La modalità senza interfaccia si usa solo per operazioni in serie.
 
 **Blender in stile Maya:** attivata la mappa tasti `Industry Compatible` (Alt + mouse per navigare, W/E/R per muovere, ruotare, scalare). Si cambia da Edit > Preferences > Keymap.
+
+## Skill nano-code2video, per teaser e filmati da codice (2026-12-24)
+Fonte: `github.com/NVlabs/nanolize`, cartella `nano-skill/nano-code2video`, Apache 2.0, commit `e9a8f1c` (2026-12-23). Decisione dell'utente del 2026-12-24, dopo il primo teaser di Damn Cactus: si riusa. Si consulta, non si installa (si attiverebbe sulle stesse richieste di HyperFrames). Copia in `_sandbox/_esterni/nanolize`, in locale; chi collabora la scarica da sé:
+
+```
+git clone https://github.com/NVlabs/nanolize.git _sandbox/_esterni/nanolize; git -C _sandbox/_esterni/nanolize checkout e9a8f1cde0f42a4d872ef262871bb54c50eaa5dc
+```
+
+Per ora solo Blender, provata su un gioco: esempio completo in `DamnCactus/07_progetti/blender/teaser/`. Per filmati con scene già in Unreal lo strumento resta Sequencer.
+
+- **Cosa si prende:** una tabella `SHOTS` con tempi, camera, bersaglio, lente, fuoco e movimento di ogni inquadratura; tutto in funzione del tempo; un foglio di provini prima del render completo.
+- **Una camera per inquadratura**, legata da un marcatore: con una camera sola il motion blur attraversa gli stacchi.
+- **Ritmo:** stacchi e colpi su una griglia di mezzo secondo, inquadrature brevi all'inizio, camera che arriva di colpo e poi rallenta, silenzio prima del momento forte (la v001, con quattro inquadrature lente nei primi 15 secondi, all'utente è sembrata lenta).
+- **Scritte dentro la scena**, solide e con lo stesso carattere e materiale del titolo; mai sovrapposte piatte (bocciate dall'utente).
+- **Provino, poi anteprima in movimento** a un quarto di risoluzione, poi il render: a schermo, al massimo due processi sulla stessa scheda video (tre insieme vanno più piano).
+- **I fotogrammi già fatti si mettono al sicuro** in una cartella che nessuno script cancella: colore, audio e montaggio si rifanno in pochi secondi, il render no.
 
 ## Skill di Scenario, solo la parte gratuita (2026-12-20)
 Fonte: `github.com/scenario-labs/skills`, MIT, commit `ba5474f` (2026-12-14). Decisione dell'utente del 2026-12-20: si prende tutto ciò che non è a pagamento. Copia in `_sandbox/_esterni/scenario-skills`, in locale; chi collabora la scarica da sé:

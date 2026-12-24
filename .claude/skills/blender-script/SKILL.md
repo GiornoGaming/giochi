@@ -15,7 +15,9 @@ Rileggi la regola 22 e la scheda `_docs/metodo/03_modellazione.md`.
   - **raccordi tra parti di un personaggio**: polsi nelle maniche, bacino sotto il cappotto, collo. Questi escono già uniti dal generatore (corpo vestito in un pezzo, scheda 03, B2).
 - **Da script, ma come uno scultore:** spostare, lisciare, chiudere un buco, spingere un sopracciglio sopra una lente. Mai costruire geometria nuova per un raccordo.
 
-Se il pezzo è organico, fermati e dillo all'utente. Lo stesso se a un pezzo bocciato rispondi con altra geometria da script: anche lì ti fermi e lo dici.
+**Eccezione dal 2026-12-24, per il momento:** figure vestite, stoffa e bende con quattro viste coerenti si fanno da script più Sculpt, seguendo il passo B0 della scheda 03. Volti e creature no.
+
+Fuori da quel caso, se il pezzo è organico, fermati e dillo all'utente. Lo stesso se a un pezzo bocciato rispondi con altra geometria da script: anche lì ti fermi e lo dici.
 
 ## 2. Piano scritto, prima del codice
 Per un asset intero di forme dure usa la skill `forme-dure` (regola 26): costruttori già pronti in `_tools/forme_dure/costruttori.py`, esempio in `esempio_robot/crea.py`. Il perché di ogni scelta è nella scheda 03, sezione C (lettere a-g).

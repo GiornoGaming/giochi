@@ -107,6 +107,8 @@ Si aggiungono circa 0,65 $ di Nano Banana per concept e viste di un personaggio.
 
 ## Modelli locali (gratis, sulla RTX 4080 16 GB)
 
+**AssetFurnace, prima scelta fra i generatori dal 2026-12-24** (decisione dell'utente, per il momento). Programma locale che mette in fila Pixal3D (forma e colore), scontorno, copia dei pixel dal disegno e versione leggera; ha una pagina nel browser per guardare i modelli. Sul venditore di Damn Cactus: quattro viste, circa tre minuti e mezzo, 37.447 triangoli con texture. Quando usarlo e cosa controllare: `metodo/03_modellazione.md`, passo B0. Tripo resta di riserva: il confronto sugli stessi disegni non è ancora fatto.
+
 Aggiornato il 2026-12-15. Resoconto con esempi in `ricerca/2026-12-15_modelli-3d-locali.html`. **Nessun modello locale dà una bassa a quad con UV**: in locale si fanno alte. Per quad e UV resta Tripo (Smart Mesh P2.0 + Smart UV).
 
 | Modello | Licenza | Sta in 16 GB | Note |
