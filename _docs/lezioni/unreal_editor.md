@@ -6,6 +6,9 @@ Si legge prima di costruire o modificare qualsiasi cosa in Unreal da script o vi
 |---|---|---|
 | Nei grafi scritti col DSL dei Blueprint, azzerare una variabile solo dopo averla letta; per gli input del giocatore usare un'azione di Enhanced Input (evento `Started`) invece di `IsInputKeyDown` | Un `bind` di una lettura pura non salva il valore: si rilegge al momento dell'uso, dopo l'azzeramento, e il tasto non fa niente | gioco in prova, blocchi grigi, giro 1 |
 | Lanciare lo script con `UnrealEditor.exe progetto -ExecutePythonScript=script.py`, mai con `-nullrhi` | Senza grafica i materiali non si compilano e mancano sottosistemi | P 9, STR:84, STR:95 |
+| Per uno script che lavora a passi davanti a chi guarda usare `-ExecCmds="py script.py"` | Con `-ExecutePythonScript` l'editor si chiude appena lo script ritorna, prima dei passi | DamnCactus 2026-12-24 |
+| Cambiando i materiali di una Skeletal Mesh da Python riscrivere l'elemento nella lista (`mm[i] = x`), poi rileggere i nomi | Il ciclo lavora su copie: la mano era a scacchi grigi e nessun errore lo diceva | DamnCactus 2026-12-24 |
+| Dopo aver aperto l'editor guardare che cosa ha scritto in `Config/`: aggiunge da solo un `SecurityToken` di Android in `DefaultEngine.ini` | Non deve finire in un repository pubblico | DamnCactus 2026-12-24 |
 | Via MCP: `call_tool` con `toolset_name` e `tool_name` corto; `execute_python` con `script: {language, content}`; per leggere un esito scriverlo in un file | L'output di `print` non torna indietro | P 9, STR:85, STR:97 |
 | Mettere le chiamate `await call_tool` dentro una funzione `async` e, durante build e download, riprovare quando l'editor risponde "slow task" | Ogni chiamata gira in background | P 1, PIP:212 |
 | Prima di ogni sessione via MCP fare un commit; una funzione per richiesta con prova in gioco in mezzo; dopo due correzioni fallite tornare all'ultimo commit | Si limita il danno di una catena di script | P 2, PIP:117 |

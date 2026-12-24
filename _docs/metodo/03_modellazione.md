@@ -1,6 +1,6 @@
 # 03 — Modellazione
 
-Si legge dopo tavola o fascicolo e prima di UV e texture. Sigle: [P n] provato nella prova n (tabella in `_docs/ricerca/2026-12-14_audit-qualita.md`), [P tav] fascicolo da 18 immagini, [P tripo] prove Tripo Pro, [P h35] prova H3.5 a quad e corpo base del 2026-12-16, [L] letto e mai provato, [L Stefan] dallo studio dei video di Stefan 3D AI (`_docs/ricerca/stefan/`), non ancora provato da noi, [I] ipotesi.
+Si legge dopo tavola o fascicolo e prima di UV e texture. Sigle: [P n] provato nella prova n (tabella in `_docs/ricerca/2026-12-14_audit-qualita.md`), [P tav] fascicolo da 18 immagini, [P tripo] prove Tripo Pro, [P h35] prova H3.5 a quad e corpo base del 2026-12-16, [L] letto e mai provato, [L Stefan] dallo studio dei video di Stefan 3D AI (`_docs/ricerca/stefan/`), non ancora provato da noi, [P vend] venditore di Damn Cactus fatto in Blender e in AssetFurnace il 2026-12-24, [I] ipotesi.
 
 ## Ingressi richiesti
 - Concept approvato e tavola (forme dure) o fascicolo ridotto (organici): scheda 02.
@@ -14,16 +14,39 @@ Si legge dopo tavola o fascicolo e prima di UV e texture. Sigle: [P n] provato n
 
 **Prova pratica, prima della prima mesh:** si scrive `parti.json`. Se una parte non si descrive senza scrivere "modellata a mano" o "scolpita", quella parte non è da script. [L]
 
-**Vietato insistere con lo script** su superfici a doppia curvatura senza quote: corpi, visi, mani, stoffa, capelli, animali, piante, rocce. Unica eccezione: lo stile squadrato dichiarato nel concept. [P 2]
+**Vietato insistere con lo script** su superfici a doppia curvatura senza quote: corpi, visi, mani, stoffa, capelli, animali, piante, rocce. Eccezioni: lo stile squadrato dichiarato nel concept [P 2] e, dal 2026-12-24, le figure vestite con quattro viste coerenti, per la strada del passo B0 [P vend].
 
 **Tetto:**
 - per parte: tre giri di correzione, poi si mostra;
 - per asset: **un solo blocco delle forme mostrato all'utente**. Se lo boccia come "lontano", la strada cambia subito. Mai una seconda versione da script della stessa forma;
 - su qualsiasi strada: al massimo due versioni complete dello stesso asset. Alla terza ci si ferma e si propone il cambio.
 
-**Generatore 3D** per ciò che si scolpirebbe: personaggi, animali, pieghe di stoffa. Il gusto resta all'utente.
+**Organici** (personaggi, animali, pieghe di stoffa): si sceglie al passo B0. Il gusto resta all'utente.
 
-### B. Strada fissa per gli organici
+### B0. Organici: script più Sculpt, oppure AssetFurnace
+Decisione dell'utente del 2026-12-24, **valida per il momento**: provata su un personaggio solo, senza rig né Unreal. [P vend]
+
+| Strada | Quando |
+|---|---|
+| **Blender: script più Sculpt** | figure vestite, stoffa, bende, cactus; pezzi separati, misure precise, parti che si muovono |
+| **AssetFurnace**, in locale | corpi interi in fretta, creature, forme molto irregolari, sfondo; volti, finché non si prova Blender |
+| **Tutte e due** | personaggi importanti: corpo da AssetFurnace; oggetti, correzioni e Sculpt in Blender |
+| **Tripo**, riserva | se le altre non reggono, o servono i quad; la sua ricetta è al passo B |
+
+**In comune:** quattro viste coerenti (scheda 02): bastano a tutte e due e battono la vista singola. Rig sempre in Blender e Unreal (scheda 05).
+
+**Script più Sculpt, nell'ordine:**
+1. Forma di base da script, con le quote lette dalle quattro viste.
+2. Pieghe grandi già nella forma di partenza; simulazione di stoffa solo per rifinirle. Allargare il tessuto nella simulazione lo accartoccia.
+3. Sculpt da script, con Blender aperto a schermo: mesh rada (circa 4 mm) per lisciare e spostare, poi fitta (circa 2 mm) per pieghe e cuciture, poi di nuovo rada per fonderle. Forza del pennello Draw fra 0,10 e 0,20. Lontano dai bordi aperti.
+4. Foto dalle stesse viste dei disegni dopo ogni giro: il pennello non vede il risultato. Vale il tetto di tre giri per parte.
+5. Se serve, ultimo tocco dell'utente con la penna, su una copia: rilanciare lo script riscrive il file.
+
+**AssetFurnace:** quattro viste, `--pixel-match`, poi versione leggera. Da controllare sempre: strappi sulla schiena, oggetti piccoli fusi al corpo, vetro.
+
+Esempi in locale: `_sandbox/VenditoreBlender/` (pennelli in `sculpt/`) e `_sandbox/AssetFurnaceProva/`.
+
+### B. Ricetta Tripo per gli organici (riserva dal 2026-12-24)
 
 | # | Passo | Chi | Provato? |
 |---|---|---|---|
@@ -145,9 +168,9 @@ Limiti trovati, da correggere prima dell'uso su un asset vero:
 Ogni geometria fatta da script passa da imperfezioni misurate prima di andare in scena: fuori piombo e ondulazioni di 1-2 cm, spigoli smussati e irregolari, piccole rotazioni. Valori già usati: fuori piombo 1,2 cm, grana 3 mm, rotazione 0,6°, seme fisso. [P 9] I vani si fanno sulle misure dell'asset vero che li riempie. Modulo comune e controllo che segnala la geometria "perfetta" (più di metà dell'area su un piano entro 1 mm): `_tools/geometria/imperfezioni.py`, dal 2026-12-16 (uso nella scheda `08_scena_resa.md`, passo 4).
 
 ### Strade non usate
-- **Scultura da agente:** fuori dal metodo. Mai arrivata a un asset, giudicata dall'utente troppo costosa e poco precisa. Condizione di rientro: una fonte che pubblichi il flusso e un costo sotto l'ora per asset. [L]
+- **Scultura da agente da zero:** fuori dal metodo, giudicata dall'utente troppo costosa e poco precisa. [L] Dal 2026-12-24 i pennelli guidati da script sono ammessi per rifinire una forma già fatta (passo B0).
 - **Image-to-sculpt in locale**, **generatore da una vista sola**, **decimate come base di un personaggio**, **Tripo gratuito da una vista**. Bocciati. [P 5, P tav, P tripo]
-- **Modelli 3D locali:** nessuno dà una bassa a quad con UV; in locale si fanno solo alte (`_docs/GENERATORI-3D.md`). [L]
+- **Quad da un modello 3D locale:** nessuno li dà. AssetFurnace esce a triangoli, con la versione leggera già texturizzata; se servono i quad si passa da Blender o da Tripo (`_docs/GENERATORI-3D.md`). [P vend]
 
 ### H3.5 a quad: prova fatta, resta il P2.0
 Prova minima del 2026-12-16 sul guardiano (audit, proposta 3). Riferimento: H3.5 Ultra, 1.931.704 triangoli, senza UV. File, script e fogli in `_sandbox/Faro/07_progetti/blender/prova_h35_quad/` (locale). Sigla: [P h35].
@@ -209,7 +232,8 @@ Tra uno stop e l'altro non arrivano domande. Il foglio del blocco delle forme ha
 ## Strumenti
 - Blender (script, MCP), `_tools/modello_da_concept/`, `_tools/mesh_generata/pulisci_mesh.py`.
 - `_tools/cancello.ps1` e `_tools/controlli/mesh.py` per il cancello; `_tools/controlli/prova_controlli.ps1` dopo ogni modifica alle soglie.
-- Tripo Studio: P2.0, Smart UV, H3.5 come alta da cuocere (B2). `_docs/GENERATORI-3D.md` (ricetta e prezzi), `_docs/ricerca/2026-12-15_tripo-pro-studio.md`.
+- AssetFurnace, in locale (passo B0): `_docs/GENERATORI-3D.md`.
+- Tripo Studio, di riserva: P2.0, Smart UV, H3.5 come alta da cuocere (B2). `_docs/GENERATORI-3D.md` (ricetta e prezzi), `_docs/ricerca/2026-12-15_tripo-pro-studio.md`.
 - RetopoFlow (add-on gratuito di Blender) per l'assemblaggio della strada B2: installazione approvata il 2026-12-16, non ancora installato.
 - Fab e `FabToolset` (MCP di Unreal) per le basi.
 
