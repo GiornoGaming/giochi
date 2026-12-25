@@ -31,6 +31,7 @@ Niente subagente se il compito si chiude in due o tre comandi: il passaggio di c
 - **Chi posa oggetti in una scena esegue il cancello della posa** prima di consegnare (`_docs/metodo/08_scena_resa.md`).
 - Lavori indipendenti partono insieme, in parallelo. Due subagenti non scrivono mai lo stesso file.
 - Un subagente non chiede ok all'utente e non spende: se serve, si ferma e lo riporta.
+- **Niente ripieghi silenziosi.** Se la strada chiesta non funziona o manca uno strumento, il subagente si ferma e lo riporta; non consegna un risultato ottenuto in un altro modo senza dirlo. Per un lavoro in Unreal la voce 3 elenca per nome ciò che non deve cambiare (percorso, Player Start, comandi, camera, oggetti approvati). [L, 2026-12-25]
 
 ## Esempio
 
