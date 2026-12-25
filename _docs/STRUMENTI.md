@@ -45,6 +45,24 @@ Stato verificato il 2026-12-12; decisioni dallo studio dei video di Stefan aggiu
 
 Nella 5.9 il server parte da solo con l'editor e l'agente può fare screenshot della viewport, render, profilazione e provare il gameplay. C'è anche un toolset Fab (cerca e scarica asset). Solo locale, senza autenticazione. Dettagli in `ricerca/2026-12-12_unreal-5-9.md`.
 
+### Istruzioni di Epic per gli agenti (dal 2026-12-25)
+Decisione dell'utente del 2026-12-25: si usano. La 5.9 contiene oltre quaranta "Agent Skill", istruzioni scritte da Epic per chi lavora nell'editor via MCP. Non c'è niente da installare. **Lette nei file del motore, non ancora provate con l'editor aperto.**
+
+- **Come si leggono:** con l'editor aperto, `call_tool` con `toolset_name` `ToolsetRegistry.AgentSkillToolset` e `tool_name` `ListSkills` (elenco con descrizione), poi `GetSkills` con `SkillPaths`, la lista dei percorsi scelti. Si caricano solo quelle dell'area su cui si lavora.
+- **A editor chiuso** si leggono dai file, in `Engine/Plugins/Experimental/Toolsets/<toolset>/Content/Python/**/skills/*.py` e `Engine/Plugins/PCG/Skills/`.
+- **Se dicono una cosa diversa dalle nostre schede, valgono le schede.**
+
+| Lavoro | Istruzioni |
+|---|---|
+| Blueprint, materiali, posa di attori, luce per esterni | `EditorToolset`: `blueprint_basics`, `material_basics`, `placing_actors`, `default_outdoor_lighting` |
+| Distribuzione procedurale (PCG) | `PCGToolset`: `Skill_PCGGraphGeneration` per prima, poi biomi, terreno e grammatica delle forme; `Plugins/PCG/Skills` per generazione durante il gioco, prestazioni e controllo |
+| Effetti | `NiagaraToolsets`: `fundamentals` per prima, poi `renderers`, `optimization`, `blueprint_interop` |
+| Interfaccia | `EditorToolset`: `umg_basics`, `widget_animation`, `debug_runtime_ui_bug` |
+| Audio | `MetaSoundToolset`: `fundamentals` per prima, poi `recipes`, `presets` |
+| Sequencer e render | `AnimationAssistantToolset`: `sequencer_core` per prima; `MovieRenderPipelineToolset` |
+
+Il plugin gratuito di Epic per Claude Code (`unreal-engine-skills-for-claude-code`) non è installato: aggiunge istruzioni d'uso del server, a cui siamo già collegati.
+
 ## Strumenti dell'agente in Unreal (dallo studio di Stefan, 2026-12-16)
 Secondo Stefan il vantaggio di Unity per gli agenti sta negli strumenti (Unity CLI, MCP di AnkleBreaker con molte skill). L'utente ha deciso il 2026-12-16 di portare in Unreal tutta la tabella "Da Unity a Unreal" dello studio (`ricerca/stefan/STUDIO_STEFAN.html`, sezione 5). Per noi il punto va **rafforzato, non è un motivo per cambiare motore** (regola 8). Pratiche:
 - **Server MCP di Unreal e Python dell'editor** sono il canale dell'agente: tutto ciò che si fa a mano nell'editor si prova prima a fare da script (sezioni sopra e `_tools/`).
