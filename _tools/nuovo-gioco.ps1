@@ -50,7 +50,7 @@ foreach ($f in $daSostituire) {
         Replace('__SLUG__', $slug).Replace('__METODO__', $metodo)
     # In _sandbox il gioco sta una cartella piu' sotto: i rimandi alle regole comuni salgono di un livello in piu'.
     if ($Sandbox -and $f.Extension -eq '.md') {
-        $t = $t -replace '(?<![./\w])((?:\.\./)+)(?=CLAUDE\.md|_docs/)', '../$1'
+        $t = $t -replace '(?<![./\w])((?:\.\./)+)(?=CLAUDE\.md|_docs/|_reference/)', '../$1'
     }
     [IO.File]::WriteAllText($f.FullName, $t, (New-Object Text.UTF8Encoding $false))
 }

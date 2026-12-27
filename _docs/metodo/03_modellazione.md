@@ -1,6 +1,6 @@
 # 03 — Modellazione
 
-Si legge dopo tavola o fascicolo e prima di UV e texture. Sigle: [P n] provato nella prova n (tabella in `_docs/ricerca/2026-12-14_audit-qualita.md`), [P tav] fascicolo da 18 immagini, [P tripo] prove Tripo Pro, [P h35] prova H3.5 a quad e corpo base del 2026-12-16, [L] letto e mai provato, [L Stefan] dallo studio dei video di Stefan 3D AI (`_docs/ricerca/stefan/`), non ancora provato da noi, [P vend] venditore di Damn Cactus fatto in Blender e in AssetFurnace il 2026-12-24, [I] ipotesi.
+Si legge dopo tavola o fascicolo e prima di UV e texture. Sigle: [P n] provato nella prova n (tabella in `_docs/ricerca/2026-12-14_audit-qualita.md`), [P tav] fascicolo da 18 immagini, [P tripo] prove Tripo Pro, [P h35] prova H3.5 a quad e corpo base del 2026-12-16, [L] letto e mai provato, [L Stefan] dallo studio dei video di Stefan 3D AI (`_docs/ricerca/stefan/`), non ancora provato da noi, [P vend] venditore di Damn Cactus fatto in Blender e con Pixal3D il 2026-12-24, [P gara] prova di 35 modelli del 2026-12-25 (`_sandbox/Gara3D/`, in locale), [I] ipotesi.
 
 ## Ingressi richiesti
 - Concept approvato e tavola (forme dure) o fascicolo ridotto (organici): scheda 02.
@@ -9,7 +9,23 @@ Si legge dopo tavola o fascicolo e prima di UV e texture. Sigle: [P n] provato n
 
 ## Passi
 
-### A. Scelta della strada e tetto di tentativi
+### A0. Quale strumento
+Decisione dell'utente del 2026-12-25, dopo la prova di 35 modelli su cinque oggetti. [P gara]
+
+| Cosa serve | Strumento |
+|---|---|
+| Qualsiasi cosa | prima Fab e le librerie gratuite (regola 18) |
+| Parti che si muovono o si staccano, misure precise, vetro; macchine, mobili, attrezzi, architettura | **Blender** da script: scheda 13 per le forme dure, passo B0 per gli organici |
+| Importante, pezzo unico, decorato | **Pixal3D**, meglio con quattro viste |
+| Generico o di sfondo, organici compresi | **TRELLIS.2 Turbo**, da un'immagine |
+| Organico importante, pezzo unico | **testa a testa** fra Blender, Pixal3D e Turbo (passo B0) |
+
+- **Gli organici si fanno in locale** (ribadito dall'utente il 2026-12-26). Tripo e gli altri generatori a pagamento non si usano e non si propongono, nemmeno di riserva, salvo richiesta dell'utente. Se un documento più vecchio dice "con Tripo", vale questa riga.
+- Conta se l'oggetto ha pezzi, non se è interagibile: un sasso che si raccoglie è un pezzo unico; una macchina ferma in primo piano resta in Blender.
+- Pixal3D e Turbo girano in locale dentro ComfyUI: `_docs/GENERATORI-3D.md`, "Modelli locali".
+- **Non ancora provato:** l'arrivo in Unreal di un modello di Pixal3D o Turbo. Si prova sul primo oggetto vero di un gioco.
+
+### A. Script o no, e tetto di tentativi
 **Script in Blender** quando ogni parte si descrive con quote: sezioni costanti o di rivoluzione, estrusioni, smussi, pezzi rigidi separati. In pratica prop, architettura, veicoli, macchine, personaggi dichiaratamente a pezzi duri. [P 2]
 
 **Prova pratica, prima della prima mesh:** si scrive `parti.json`. Se una parte non si descrive senza scrivere "modellata a mano" o "scolpita", quella parte non è da script. [L]
@@ -21,19 +37,24 @@ Si legge dopo tavola o fascicolo e prima di UV e texture. Sigle: [P n] provato n
 - per asset: **un solo blocco delle forme mostrato all'utente**. Se lo boccia come "lontano", la strada cambia subito. Mai una seconda versione da script della stessa forma;
 - su qualsiasi strada: al massimo due versioni complete dello stesso asset. Alla terza ci si ferma e si propone il cambio.
 
-**Organici** (personaggi, animali, pieghe di stoffa): si sceglie al passo B0. Il gusto resta all'utente.
+**Organici** (personaggi, animali, piante, pieghe di stoffa): passi A0 e B0. Il gusto resta all'utente.
 
-### B0. Organici: script più Sculpt, oppure AssetFurnace
-Decisione dell'utente del 2026-12-24, **valida per il momento**: provata su un personaggio solo, senza rig né Unreal. [P vend]
+### B0. Organici importanti: testa a testa
+Decisione dell'utente del 2026-12-25; sostituisce quella del 2026-12-24. Gli organici con pezzi da staccare (le spine di un cactus) vanno diretti in Blender, quelli di sfondo diretti a Turbo (passo A0).
 
-| Strada | Quando |
+**Il testa a testa, una volta sola per asset:**
+1. Quattro viste coerenti (scheda 02). Blender e Pixal3D le usano tutte e quattro; Turbo solo il fronte.
+2. Blender: blocco delle forme da script, senza rifiniture. Pixal3D e Turbo: due tentativi ciascuno, perché un difetto può essere un caso.
+3. Foto dalle stesse viste, un foglio solo accanto al concept. L'utente sceglie; gli altri si cancellano.
+4. Può vincere una combinazione: corpo da Pixal3D, oggetti e correzioni in Blender.
+
+| Strada | Dalle prove |
 |---|---|
-| **Blender: script più Sculpt** | figure vestite, stoffa, bende, cactus; pezzi separati, misure precise, parti che si muovono |
-| **AssetFurnace**, in locale | corpi interi in fretta, creature, forme molto irregolari, sfondo; volti, finché non si prova Blender |
-| **Tutte e due** | personaggi importanti: corpo da AssetFurnace; oggetti, correzioni e Sculpt in Blender |
-| **Tripo**, riserva | se le altre non reggono, o servono i quad; la sua ricetta è al passo B |
+| **Blender: script più Sculpt** | oggetti e pezzi separati migliori, misure esatte; stoffa peggiore [P vend] |
+| **Pixal3D** | personaggi e decorazioni: il migliore sul venditore (quattro viste) e sull'ascia (una); colori a volte da correggere. Da una vista sola saguaro e botte pendono di lato [P gara] |
+| **TRELLIS.2 Turbo** | piante e forme semplici: il migliore su saguaro e botte, dritto e pulito; sul venditore chiude il cappuccio con una parete [P gara] |
 
-**In comune:** quattro viste coerenti (scheda 02): bastano a tutte e due e battono la vista singola. Rig sempre in Blender e Unreal (scheda 05).
+Rig sempre in Blender e Unreal (scheda 05).
 
 **Script più Sculpt, nell'ordine:**
 1. Forma di base da script, con le quote lette dalle quattro viste.
@@ -42,11 +63,12 @@ Decisione dell'utente del 2026-12-24, **valida per il momento**: provata su un p
 4. Foto dalle stesse viste dei disegni dopo ogni giro: il pennello non vede il risultato. Vale il tetto di tre giri per parte.
 5. Se serve, ultimo tocco dell'utente con la penna, su una copia: rilanciare lo script riscrive il file.
 
-**AssetFurnace:** quattro viste, `--pixel-match`, poi versione leggera. Da controllare sempre: strappi sulla schiena, oggetti piccoli fusi al corpo, vetro.
+**Pixal3D e Turbo, dopo la generazione:** si controllano inclinazione, retro, colori, oggetti piccoli fusi al corpo e vetro. Escono solo triangoli, circa 200.000 con il limite usato in prova, in 1.000-2.400 isole UV: si alleggeriscono secondo il livello dell'asset, cuocendo normali e colore sulla versione leggera. Un personaggio da animare va rifatto di topologia. [P gara]
 
-Esempi in locale: `_sandbox/VenditoreBlender/` (pennelli in `sculpt/`) e `_sandbox/AssetFurnaceProva/`.
+Esempi in locale: `_sandbox/VenditoreBlender/` (pennelli in `sculpt/`) e `_sandbox/Gara3D/`.
 
-### B. Ricetta Tripo per gli organici (riserva dal 2026-12-24)
+### B. Ricetta Tripo per gli organici (archivio)
+**Non si usa più dal 2026-12-26**: organici in locale, passi A0 e B0. Resta per le lezioni e per i modelli già fatti così.
 
 | # | Passo | Chi | Provato? |
 |---|---|---|---|
@@ -75,7 +97,8 @@ Dettagli di passo:
 - **Passo 7, spessore dei gusci:** Unreal non disegna le facce posteriori, quindi un guscio senza spessore da sotto è bucato. Guscio interno di 8 mm con orlo a quad, costruito a mano: copia delle facce spostata lungo la normale, facce girate, anello di quad sull'orlo. `bmesh.ops.solidify` sulle mesh di Tripo spara vertici fino a 1 m dove le normali sono storte. Controllo: nessuno spigolo oltre 15 cm. [P tripo]
 - **Passo 10:** il collaudo in Blender usa `use_backface_culling`, per vedere ciò che vedrebbe il motore. [P tripo]
 
-### B2. Parte per parte — IN PROVA dal 2026-12-16
+### B2. Parte per parte — archivio, era in prova dal 2026-12-16
+**Non si usa più dal 2026-12-26**, come il passo B da cui dipende.
 Variante della strada B per i personaggi principali. **Non è ancora regola:** la prova è il guardiano semi-realistico del prompt 2 (`_docs/ricerca/stefan/PROMPT_DOPO_AUDIT.md`); se il collaudo passa, prende il posto dei passi 3-4 della tabella sopra. Fino ad allora vale la strada B. Motivo: nello studio dei video di Stefan (sezione 2) è la differenza principale tra il suo personaggio e il nostro; decisione dell'utente del 2026-12-16 di provarla. [L Stefan]
 
 | # | Passo | Note |
@@ -119,14 +142,14 @@ Passi:
 9. Dopo un voxel remesh: tenere solo il guscio più grande, controllare i bordi non manifold; i tappi delle primitive vanno a triangoli, non a n-gon. [P 2]
 
 ### D. Prop da scansione
-- Base da Fab prima di tutto (regola 18): è la strada normale per ogni asset, non solo per le scansioni. Tripo e la catena da zero entrano solo se la ricerca non ha dato una base. Si chiede prima di adattarla (la usiamo così o cambiamo qualcosa?). [P 4]
+- Base da Fab prima di tutto (regola 18): è la strada normale per ogni asset, non solo per le scansioni. I generatori in locale e la catena da zero entrano solo se la ricerca non ha dato una base. Si chiede prima di adattarla (la usiamo così o cambiamo qualcosa?). [P 4]
 - Con mesh, UV, texture e LOD già finiti **non si rifanno UV né modello**: si lavora solo dove manca qualcosa (vetro in uno slot a parte, ritinta sulle UV originali). [P 4]
 - Nanite per mesh opache e statiche; bake su modello leggero per traslucidi, deformabili o dove conta la memoria. [P 4]
 - La mesh di collisione `UCX_` dell'FBX esportato si toglie in Blender. [P 4]
 
 ### E. Topologia (la regola dei quad è tolta dal 2026-12-17)
 - **La regola 20 non c'è più**: nessuna quota di quad da rispettare, nessun retopo fatto solo per arrivarci. Decisione dell'utente del 2026-12-17.
-- Una mesh che si deforma (personaggio) si giudica dal collaudo in gioco: se spalle, gomiti e ginocchia reggono, la topologia va bene. Smart Mesh P2.0 resta la partenza consigliata perché ha i loop per piegarsi, non perché è a quad. [P tripo]
+- Una mesh che si deforma (personaggio) si giudica dal collaudo in gioco: se spalle, gomiti e ginocchia reggono, la topologia va bene. Un modello generato in locale esce a triangoli: se non si piega bene si rifà la topologia in Blender. [P tripo]
 - Una mesh statica si giudica da peso e aspetto: i triangoli vanno bene, il motore triangola comunque.
 - `_tools/mesh_generata/pulisci_mesh.py` triangola: va bene per gli oggetti rigidi e per le alte da cui si cuoce.
 
@@ -170,7 +193,7 @@ Ogni geometria fatta da script passa da imperfezioni misurate prima di andare in
 ### Strade non usate
 - **Scultura da agente da zero:** fuori dal metodo, giudicata dall'utente troppo costosa e poco precisa. [L] Dal 2026-12-24 i pennelli guidati da script sono ammessi per rifinire una forma già fatta (passo B0).
 - **Image-to-sculpt in locale**, **generatore da una vista sola**, **decimate come base di un personaggio**, **Tripo gratuito da una vista**. Bocciati. [P 5, P tav, P tripo]
-- **Quad da un modello 3D locale:** nessuno li dà. AssetFurnace esce a triangoli, con la versione leggera già texturizzata; se servono i quad si passa da Blender o da Tripo (`_docs/GENERATORI-3D.md`). [P vend]
+- **Quad da un modello 3D locale:** nessuno li dà. Pixal3D e Turbo escono a triangoli; se servono i quad si passa da Blender. [P vend]
 
 ### H3.5 a quad: prova fatta, resta il P2.0
 Prova minima del 2026-12-16 sul guardiano (audit, proposta 3). Riferimento: H3.5 Ultra, 1.931.704 triangoli, senza UV. File, script e fogli in `_sandbox/Faro/07_progetti/blender/prova_h35_quad/` (locale). Sigla: [P h35].
@@ -193,7 +216,7 @@ Prova minima del 2026-12-16 sul guardiano (audit, proposta 3). Riferimento: H3.5
 - **Limiti di B:** le faccette piccole (barba, berretto) si attenuano e i bottoni esagonali escono tondi; le UV hanno 379 isole (215 sulla testa) contro il tetto di 100; lo Smart UV sul risultato (20 crediti) non è stato eseguito; niente rig né collaudo in gioco, quindi l'animabilità non è verificata. [P h35]
 - **C, bocciata da noi dopo due versioni** (tetto del passo A): il volume si avvicina ma i piani netti non tornano, perché i loop del P2.0 non cadono sugli spigoli della H3.5; le dita dei due modelli non coincidono e le mani si rompono. Non si riprova. [P h35]
 - **Il P2.0 del guardiano è sotto la soglia del 95% di quad** (92,3%): la soglia va rivista o il P2.0 va ripulito (passo E).
-- **Scelta dell'utente (2026-12-16): resta il P2.0.** Lo standard per i personaggi organici è la strada del passo B (Smart Mesh P2.0 a quad più Smart UV). La strada H3.5 più retopo a quad di Tripo come **bassa** del personaggio intero non entra nel metodo.
+- **Scelta dell'utente (2026-12-16): resta il P2.0.** Era lo standard per i personaggi organici (passo B); dal 2026-12-26 gli organici si fanno in locale, passi A0 e B0. La strada H3.5 più retopo a quad di Tripo come **bassa** del personaggio intero non entra nel metodo.
 - La raccomandazione di Claude era H3.5 più retopo per i personaggi a piani netti: non accolta. La H3.5 resta un'alta di riferimento (statue, oggetti rigidi, confronto con il concept).
 - **Scelta chiusa dall'utente il 2026-12-16, dopo lo studio dei video di Stefan:** **P2.0 a quad = bassa standard dei personaggi; H3.5 = alta da cui cuocere normali e AO, solo per i pezzi ricchi** (sezione B2, passo 4). Motivo: da settembre a dicembre Stefan indica il P2 come bassa migliore per lo stilizzato e la serie H come alta per il dettaglio fine; la prova qui sopra ha bocciato la H3.5 come bassa, non come alta. La cottura sulla bassa P2.0 resta **in prova** (scheda 04, passo 13).
 - Per riaprire la strada B servirebbero tre prove, nessuna fatta: Smart UV sul retopo (20 crediti), rig di prova e collaudo in gioco.
@@ -232,8 +255,8 @@ Tra uno stop e l'altro non arrivano domande. Il foglio del blocco delle forme ha
 ## Strumenti
 - Blender (script, MCP), `_tools/modello_da_concept/`, `_tools/mesh_generata/pulisci_mesh.py`.
 - `_tools/cancello.ps1` e `_tools/controlli/mesh.py` per il cancello; `_tools/controlli/prova_controlli.ps1` dopo ogni modifica alle soglie.
-- AssetFurnace, in locale (passo B0): `_docs/GENERATORI-3D.md`.
-- Tripo Studio, di riserva: P2.0, Smart UV, H3.5 come alta da cuocere (B2). `_docs/GENERATORI-3D.md` (ricetta e prezzi), `_docs/ricerca/2026-12-15_tripo-pro-studio.md`.
+- ComfyUI in locale con Pixal3D e TRELLIS.2 Turbo (passi A0 e B0): `_docs/GENERATORI-3D.md`.
+- Tripo Studio, non più in uso dal 2026-12-26: P2.0, Smart UV, H3.5 come alta da cuocere (B2). `_docs/GENERATORI-3D.md` (ricetta e prezzi), `_docs/ricerca/2026-12-15_tripo-pro-studio.md`.
 - RetopoFlow (add-on gratuito di Blender) per l'assemblaggio della strada B2: installazione approvata il 2026-12-16, non ancora installato.
 - Fab e `FabToolset` (MCP di Unreal) per le basi.
 

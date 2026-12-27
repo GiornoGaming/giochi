@@ -16,6 +16,7 @@ Stato verificato il 2026-12-12; decisioni dallo studio dei video di Stefan aggiu
 | UnwrellaConnect 1.1.1 + Packer-IO 1.5.0 (ex UV-Packer) | Estensione installata e attiva il 2026-12-16; programma Packer-IO scaricato, **installatore non firmato, da lanciare a mano** | Fonte: uv-packer.com/blender → GitHub `3d-io/unwrella-connect-for-blender` (MIT) e `uv-packer.com/wp-content/uploads/Packer-IO_1.5.0.exe` (gratis), in `<strumenti_esterni>\_scaricati\` |
 | `_tools/blender/controllo_pezzo.py` (nostro) | Dal 2026-12-16 | Controllo fisso di un pezzo nel Blender aperto: numeri di `controlli/mesh.py` piu' compenetrazioni (con i pezzi `infilati` apposta come avviso), pezzi staccati, ventagli, facce stirate, bocche aperte; fogli 8 x 3, primi piani sui difetti, sovrapposizione alla tavola. Procedura nella skill `blender-script`. Provato sugli occhiali e sui pantaloni bocciati del guardiano: trova sopracciglia e inforcatura |
 | dcc-mcp-blender 0.2.32 (DCC Buddy, add-on Blender) | Installato il 2026-12-16, **spento** dopo la prova | Fonte: GitHub `dcc-mcp/dcc-mcp-blender`, release v0.2.32 (2026-12-14), MIT (zip Extensions GPL), zip in `<strumenti_esterni>\_scaricati\`. Server MCP HTTP dentro Blender (porta scelta all'avvio), 101 comandi; client `_tools/blender/dcc.py`. Prova sul guardiano: `create_primitive` fallisce su Blender 5.3.1 ("did not expose the created mesh as active"), `validate_mesh` da' valido anche i pezzi bocciati (controlla solo la validita' di base). Da riprovare a una versione nuova; l'idea utile e' il ciclo comando tipizzato + rilettura + confronto col riferimento |
+| ComfyUI 0.50.0 (portable per Windows) | Installato il 2026-12-25 in `<strumenti_esterni>\comfyui` | Solo in locale (`127.0.0.1:8188`), nodi a pagamento spenti, nessun pacchetto della community. Modelli: Pixal3D a una e a quattro viste, TRELLIS.2 Turbo |
 | RGB MoCap | Non installato; uso approvato il 2026-12-16 | Prima: licenze di SMPL-X e MANO, poi ok all'installazione (regola 6); prova nel prompt 3 |
 | Git, Git LFS, Node, Python 3.14, ffmpeg, yt-dlp, winget | Presenti | |
 | GitHub CLI (`gh`) 2.108.0 | Presente dal 2026-12-16, con login attivo | Repository, PR e segreti dal terminale. I repository stanno nell'organizzazione `GiornoGaming` |
@@ -27,7 +28,7 @@ Stato verificato il 2026-12-12; decisioni dallo studio dei video di Stefan aggiu
 |---|---|---|
 | Concept | Nano Banana (Gemini) | API, vedi `CONCEPT-MEMORIA.md` |
 | Modellazione | Blender | MCP ufficiale Blender Lab (richiede Blender 5.1+) |
-| Generazione 3D | AssetFurnace in locale; Tripo Pro di riserva (P2.0 bassa, H3.5 alta da cuocere) | Riga di comando e pagina nel browser; scelte e alternative in `GENERATORI-3D.md` |
+| Generazione 3D | ComfyUI in locale con Pixal3D e TRELLIS.2 Turbo; Tripo non si usa più (2026-12-26) | API locale di ComfyUI e sua pagina nel browser; scelte e alternative in `GENERATORI-3D.md` |
 | Texture e materiali | Texture nostre sulle UV, Megascans e Fab; PBR nei materiali di Unreal | Megascans di nuovo gratis su Fab da nov 2026; niente Substance (2026-12-16) |
 | Personaggi | MetaHuman Creator | Dentro Unreal dalla 5.6; gratis sotto 1 M$ di ricavi |
 | Mocap | RGB MoCap (locale, 6–8 GB VRAM), MetaHuman Animator | |
@@ -100,7 +101,7 @@ Asset di prova: lanterna low poly in `_sandbox/PipelineTest`.
 **Blender in stile Maya:** attivata la mappa tasti `Industry Compatible` (Alt + mouse per navigare, W/E/R per muovere, ruotare, scalare). Si cambia da Edit > Preferences > Keymap.
 
 ## Skill nano-code2video, per teaser e filmati da codice (2026-12-24)
-Fonte: `github.com/NVlabs/nanolize`, cartella `nano-skill/nano-code2video`, Apache 2.0, commit `e9a8f1c` (2026-12-23). Decisione dell'utente del 2026-12-24, dopo il primo teaser di Damn Cactus: si riusa. Si consulta, non si installa (si attiverebbe sulle stesse richieste di HyperFrames). Copia in `_sandbox/_esterni/nanolize`, in locale; chi collabora la scarica da sé:
+Fonte: `github.com/NVlabs/nanolize`, cartella `nano-skill/nano-code2video`, Apache 2.0, commit `e9a8f1c` (2026-12-23). Decisione dell'utente del 2026-12-24, dopo il primo teaser di Damn Cactus: si riusa. Dal 2026-12-26 è installata globale (`~/.claude/skills/nano-code2video`) e prima di usarla si chiede sempre all'utente: questa o qualcosa di più semplice. Copia in `_sandbox/_esterni/nanolize`, in locale; chi collabora la scarica da sé:
 
 ```
 git clone https://github.com/NVlabs/nanolize.git _sandbox/_esterni/nanolize; git -C _sandbox/_esterni/nanolize checkout e9a8f1cde0f42a4d872ef262871bb54c50eaa5dc
@@ -122,7 +123,7 @@ Fonte: `github.com/scenario-labs/skills`, MIT, commit `ba5474f` (2026-12-14). De
 git clone https://github.com/scenario-labs/skills.git _sandbox/_esterni/scenario-skills; git -C _sandbox/_esterni/scenario-skills checkout ba5474f9524b504f77834029e88bc6eac863325d
 ```
 
-**Si consultano, non sono skill attive.** Le nostre skill rimandano qui; si apre la `SKILL.md` del solo argomento che serve. Se dicono una cosa diversa dalle nostre schede, **valgono le schede** (librerie prima, concept, materiali in Unreal, Tripo per ciò che non si trova).
+**Si consultano, non sono skill attive.** Le nostre skill rimandano qui; si apre la `SKILL.md` del solo argomento che serve. Se dicono una cosa diversa dalle nostre schede, **valgono le schede** (librerie prima, concept, materiali in Unreal, modelli in locale per ciò che non si trova).
 
 | Lavoro | Cartella in `skills/` | Stato da noi |
 |---|---|---|
@@ -147,7 +148,7 @@ git clone https://github.com/scenario-labs/skills.git _sandbox/_esterni/scenario
 | Sensei environment workflow | Da un'immagine a un ambiente completo in Blender, poi Unreal | Gratis (MIT), Blender 5.2+; installa cartelle sue nel progetto: provarlo in `_sandbox` |
 | Mr. Mak Workspace | App desktop con chat + pagine progetto, 20 skill | Gratis (MIT); è un'app in più, la nostra struttura copre già memoria e contesto. Si prende solo la vista d'insieme (bacheca del gioco, prompt 1 di `ricerca/stefan/PROMPT_DOPO_AUDIT.md`) |
 | Higgsfield | Abbonamento con molti modelli di immagine, video e 3D, MCP | **Non si usa, mai** (decisione dell'utente del 2026-12-16): è servito solo a capire quali strumenti usa Stefan |
-| fal.ai (Patina e altri) | Modelli a consumo via API | Non si usa (decisione del 2026-12-16): con il nostro setup le immagini passano dall'API di Nano Banana e il 3D da Tripo Pro |
+| fal.ai (Patina e altri) | Modelli a consumo via API | Non si usa (decisione del 2026-12-16): con il nostro setup le immagini passano dall'API di Nano Banana e il 3D dai modelli locali |
 | Unreal Canvas (5.9) | Generazione di immagini, video e mesh dentro l'editor | Sperimentale; usa le proprie chiavi API |
 
 ## Sicurezza

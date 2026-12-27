@@ -29,15 +29,16 @@ import sys
 import urllib.error
 import urllib.request
 
-MODELLO_PREDEFINITO = "gemini-3-pro-image"
+MODELLO_PREDEFINITO = "gemini-nano-banana-3"
 BASE = "https://generativelanguage.googleapis.com/v1beta"
 MACCHINA = os.path.join(os.path.dirname(os.path.abspath(__file__)), "macchina.json")
 MAX_RIFERIMENTI = 14
 RISOLUZIONI = ["1K", "2K", "4K"]  # lato lungo circa 1024, 2048, 4096 px; senza parametro l'API usa 1K
-# Prezzi indicativi Gemini 3 Pro Image (USD per milione di token), solo per la stima a schermo
-PREZZO_INGRESSO = 2.0
-PREZZO_USCITA_IMMAGINE = 120.0
-PREZZO_RAGIONAMENTO = 12.0
+# Prezzi indicativi (USD per milione di token: ingresso, immagine, ragionamento), solo per la stima a schermo
+PREZZI = {
+    "gemini-nano-banana-3": (1.5, 30.0, 7.5),
+    "gemini-3-pro-image": (2.0, 120.0, 12.0),
+}
 TIPI = ["esplorazione", "personaggi", "ambienti", "props", "ui"]
 MIME = {".png": "image/png", ".jpg": "image/jpeg", ".jpeg": "image/jpeg", ".webp": "image/webp"}
 
@@ -139,15 +140,20 @@ def scrivi_log(concept_dir, file_rel, modello, riferimenti, prompt):
         f.write(testo)
 
 
-def stampa_costo(uso):
+def stampa_costo(uso, modello):
     """Stima del costo dalla risposta (token contati dall'API, prezzi in testa al file)."""
     if not uso:
         return
     ingresso = uso.get("promptTokenCount", 0)
     uscita = uso.get("candidatesTokenCount", 0)
     pensiero = uso.get("thoughtsTokenCount", 0)
-    costo = (ingresso * PREZZO_INGRESSO + uscita * PREZZO_USCITA_IMMAGINE + pensiero * PREZZO_RAGIONAMENTO) / 1e6
-    print(f"Token: ingresso {ingresso}, uscita {uscita}, ragionamento {pensiero}. Costo stimato: {costo:.3f} USD")
+    if modello in PREZZI:
+        p_ingresso, p_immagine, p_ragionamento = PREZZI[modello]
+        costo = (ingresso * p_ingresso + uscita * p_immagine + pensiero * p_ragionamento) / 1e6
+        stima = f"Costo stimato: {costo:.3f} USD"
+    else:
+        stima = "Costo non stimato: prezzi di questo modello non in PREZZI"
+    print(f"Token: ingresso {ingresso}, uscita {uscita}, ragionamento {pensiero}. {stima}")
 
 
 def percorso_breve(file, base):
@@ -229,7 +235,7 @@ def main():
                 scrivi_log(concept_dir, file_rel, a.modello, nomi_ref, a.prompt)
                 print(f"Salvato: {uscita}")
                 print(f"Riferimenti inviati: {len(riferimenti)}")
-                stampa_costo(dati.get("usageMetadata", {}))
+                stampa_costo(dati.get("usageMetadata", {}), a.modello)
                 return
             if "text" in parte:
                 print(f"Testo dal modello: {parte['text'][:400]}")

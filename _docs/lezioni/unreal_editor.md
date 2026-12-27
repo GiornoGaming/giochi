@@ -4,6 +4,7 @@ Si legge prima di costruire o modificare qualsiasi cosa in Unreal da script o vi
 ## Fare
 | Fare | Motivo | Origine |
 |---|---|---|
+| Salvare la copia di una mappa (`save_asset`) prima di aprirla con `load_level` | Una copia non salvata viene rifiutata | Damn Cactus, picchio, 2026-12-26 |
 | Nei grafi scritti col DSL dei Blueprint, azzerare una variabile solo dopo averla letta; per gli input del giocatore usare un'azione di Enhanced Input (evento `Started`) invece di `IsInputKeyDown` | Un `bind` di una lettura pura non salva il valore: si rilegge al momento dell'uso, dopo l'azzeramento, e il tasto non fa niente | gioco in prova, blocchi grigi, giro 1 |
 | Lanciare lo script con `UnrealEditor.exe progetto -ExecutePythonScript=script.py`, mai con `-nullrhi` | Senza grafica i materiali non si compilano e mancano sottosistemi | P 9, STR:84, STR:95 |
 | Per uno script che lavora a passi davanti a chi guarda usare `-ExecCmds="py script.py"` | Con `-ExecutePythonScript` l'editor si chiude appena lo script ritorna, prima dei passi | DamnCactus 2026-12-24 |
@@ -46,10 +47,16 @@ Si legge prima di costruire o modificare qualsiasi cosa in Unreal da script o vi
 | Su `r.GPUSkin.Support16BitBoneIndex` e `UnlimitedBoneInfluences` riavviare il progetto una volta | Le propone il Creator con "Abilita mancante" | P 1, PIP:211 |
 | Con un crash GPU (`DXGI_ERROR_DEVICE_HUNG`) leggere i "GPU breadcrumbs" nel log: se è Lumen in async compute, `r.Lumen.AsyncCompute=0` | Ombre sulla coda grafica con Lumen in parallelo | P 1, PIP:202 |
 | Prima di guardare la viewport dell'editor in secondo piano chiamare `editor_invalidate_viewports()` | Non ridisegna in secondo piano | P 4, PIP:441 |
+| In Python gli enum del C++ perdono la E iniziale (`EMotoPezzo` diventa `unreal.MotoPezzo`) | `AttributeError` alla prima riga dello script | Damn Cactus 2026-12-27 |
+| Chi lancia uno script all'apertura dell'editor controlla che sia partito: senza esito e con un errore di Python nel registro, chiude (`DamnCactus/07_progetti/unreal/script/lancia_editor.ps1`) | L'editor era rimasto aperto nove minuti senza fare niente | Damn Cactus 2026-12-27 |
+| Una luce tenuta in mano da un personaggio si tara sul suo colore | 40 candele a 30 cm sbiancavano gli stracci neri del venditore; ne bastano 7 | Damn Cactus 2026-12-27 |
+| Fogli e scritte che si leggono da vicino: `never_stream` acceso sulla texture | Il motore ne teneva in memoria una versione piccola e i testi erano sfocati | Damn Cactus 2026-12-27 |
+| Un personaggio che cammina su un percorso ripetuto: la somma delle svolte di un giro non dev'essere un multiplo di 360 gradi, altrimenti si calcola che torni al punto di partenza | Cinghiale e serpente si allontanavano di qualche metro a ogni giro, fino a sparire dal livello | Damn Cactus 2026-12-27 |
 
 ## Non fare
 | Non fare | Motivo | Origine |
 |---|---|---|
+| Usare `save_directory` sulla cartella del gioco a fine import | Riscrive anche gli asset che non c'entrano: 27 file del gioco da ripristinare. Si salvano solo quelli toccati | Damn Cactus, picchio, 2026-12-26 |
 | Cancellare e ricreare una mappa da uno script con l'editor aperto | La mappa resta in memoria e gli attori finiscono in un livello temporaneo | P 1, STR:94 |
 | Cancellare in modo forzato un widget o un Blueprint usato da altri asset | Ha fatto crollare l'editor | P 10, PIP:783 |
 | Usare una mesh con vetri trasparenti con Nanite acceso | Nanite non li disegna | P 1, PIP:204 |

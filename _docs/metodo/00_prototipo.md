@@ -24,7 +24,7 @@ Niente di questa scheda è stato ancora provato su un gioco vero: il primo proto
 - Tavole, modelli nostri, texture, rig.
 - Rifinire. Un difetto che non cambia la risposta a "diverte?" resta dov'è.
 
-Un segnaposto nostro (per esempio un modello grezzo di Tripo) si importa a mano dall'editor: `_tools/unreal_importa_fbx.py` rifiuta ciò che non è "approvato" in `ASSET_LIST.md`, ed è giusto così per gli asset nostri.
+Un segnaposto nostro (per esempio un modello grezzo di Turbo) si importa a mano dall'editor: `_tools/unreal_importa_fbx.py` rifiuta ciò che non è "approvato" in `ASSET_LIST.md`, ed è giusto così per gli asset nostri.
 
 ## Restano valide anche qui
 - Nomi e cartelle (regole 1 e 2), decisioni scritte (regola 5), nessuna spesa o installazione senza ok (regola 6).

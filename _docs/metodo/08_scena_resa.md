@@ -13,7 +13,7 @@ Sigle: [P n] provato nella prova n; [L] letto e mai provato; [L Stefan] dallo st
 ## Passi
 **1. Brief del luogo.** [L Teddy] [P 9 per i numeri smentiti]
 - Descrive il luogo fisico: chi ci vive, come sono fatti e come invecchiano i materiali, cosa c'è, ora e stagione.
-- Include i riferimenti reali cercati prima (foto vere del tipo di luogo, scritte come note prima del primo oggetto, in `00_design/riferimenti/` con una riga su cosa si prende da ciascuna) e le inquadrature di prova: frasi controllabili su un'immagine.
+- Include i riferimenti reali cercati prima (foto vere del tipo di luogo, scritte come note prima del primo oggetto, in `<Gioco>/_reference/` con una riga su cosa si prende da ciascuna) e le inquadrature di prova: frasi controllabili su un'immagine.
 - Niente numeri di luce, niente tecnica. I numeri scritti nel brief sono stati smentiti dai giri. [P 9]
 - Il vocabolario di resa non va nel brief.
 

@@ -52,7 +52,7 @@ Apri la PR verso `main` con il modello giusto: **asset**, **codice** o **documen
 ## 6. Cosa non inviare
 - Chiavi, token, password, file `.env`, `CLAUDE.local.md`, `macchina.json`, `.mcp.json`.
 - Asset di terzi non ridistribuibili (Fab Standard, Megascans, Starter Content, Mannequin).
-- Riferimenti e immagini di altri (`00_design/riferimenti/`, `_inbox/`).
+- Riferimenti e immagini di altri (`_reference/`, `_inbox/`).
 - File di prova pesanti, build, video.
 
 ## 7. Licenze e dirette

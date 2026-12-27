@@ -38,6 +38,18 @@ Sigle: [P n] provato nella prova n; [L] letto e mai provato; [L Stefan] dallo st
 10. **Prova in gioco.** Finestra di gioco vera con `_tools/prova-gioco.ps1`, lanciato da PowerShell. Input con `_tools/gioca-finestra.ps1`. Prove annunciate, a schermo.
 11. **Fisica di capi e appendici.** Coda, sciarpa, falde, mantello: in Unreal con Physics Asset, Chaos Cloth o il nodo AnimDynamics nell'ABP, sulle ossa extra della scheda 05 (passo 13). Collider sul corpo perché la stoffa non entri. Un capo simulato con Chaos Cloth si fa a piano singolo con materiale a due facce: è un'eccezione allo spessore dei gusci (scheda 03, passo 7), da provare sul primo capo simulato. Parallelo VFX: un nCloth in Maya con i collider sul corpo. [L Stefan]
 
+12. **Quando la clip la facciamo noi (animali, creature).** Nata dalla bocciatura di Damn Cactus del 2026-12-27: «ingessate, poco naturali». [P Damn Cactus]
+    - **Un umano parte da un attore vero** (Game Animation Sample e simili), anche solo per l'attesa. A mano si aggiunge ciò che manca: stoffa, oggetti, gesto delle dita.
+    - **Prima gli appoggi, poi il corpo.** Le zampe si piantano in punti fissi del mondo; il bacino si muove verso chi regge il peso. Mai il corpo che oscilla da solo con le gambe che lo seguono.
+    - **Niente seni in fase.** Ogni osso ha una molla con la sua frequenza; testa, orecchie e coda arrivano in ritardo sul corpo.
+    - **Cicli di quattro o più falcate, tutte diverse,** e attese di dieci secondi o più con due o tre gesti riconoscibili.
+    - **Partenza e arresto sono clip,** e la velocità si scrive fotogramma per fotogramma: il gioco sposta l'animale di quanto si sposta la clip.
+    - **Nelle curve il corpo si piega sulla strada,** non ruota tutto insieme come un modellino.
+    - **Fra due clip niente dissolvenza secca:** la nuova parte subito e la differenza dalla vecchia svanisce in 0,2-0,5 secondi.
+    - **Un gesto lungo della mano è una curva sola** che passa per i punti (`naturale.filo`), non una fila di tappe: con le tappe la mano si ferma a ogni punto e si vede.
+    - **Le compenetrazioni si misurano su tutta la clip** (`compenetra.py`: mani e avambracci contro corpo, altra mano, stoffa e oggetti), poi si guardano da vicino i fotogrammi peggiori. La stoffa si scosta davanti al braccio, non il contrario.
+    - Esempio: `DamnCactus/07_progetti/blender/_comuni/peso.py` e `naturale.py`; in Unreal `AnimMano.cpp` e `Animale.cpp`.
+
 ### Fonti di clip (decisioni del 2026-12-16)
 Ordine (decisione dell'utente del 2026-12-16, dopo la verifica delle licenze):
 1. **Fab**: clip e pacchetti di animazione gratuiti, poi le librerie sotto "Strumenti" (Game Animation Sample, Motifect, CMU).

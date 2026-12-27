@@ -140,3 +140,13 @@ Fonte fissa per tutti i giochi, decisa dall'utente. Si guarda **subito dopo Fab*
 - **Scala:** il catalogo dà la larghezza della piastrella in metri (`tileMeters`), indicativa: si controlla in scena.
 - **Licenza MIT, non CC0:** la nota di copyright va conservata. Chi usa un materiale lo elenca in `00_design/TERZI.md` del gioco con il testo della licenza.
 - **Limiti:** generati da calcolo, 51 famiglie in più colori; ruggine e graffi si ripetono e da vicino sono meno credibili delle fonti da foto. Esportazione e resa in Unreal non ancora provate: si verificano al primo uso.
+
+## NVIDIA SimReady (aggiunta il 2026-12-26)
+
+`https://huggingface.co/datasets/nvidia/simready-assets`. 3.285 oggetti realistici di NVIDIA, nati per la simulazione dei robot, segnalati dall'utente. **Fonte di riserva**: si guarda dopo Fab e le librerie CC0, soprattutto per cibo, stoviglie, attrezzi, scatole, magazzino e pezzi d'auto.
+
+- **Come si cerca:** in locale c'è un catalogo con ricerca, `_docs/ricerca/nvidia_simready/index.html` (anteprime caricate dalla rete). Chi non lo ha sfoglia le cartelle su Hugging Face: il nome comincia con la categoria (`food_`, `handTool_`, `kitchenware_`).
+- **Come si prende:** solo la cartella dell'oggetto che serve, mai la libreria intera (circa 506 GB secondo chi l'ha segnalata). Mediana di circa 50 MB a oggetto sui 1.800 misurati, fino a 2,4 GB.
+- **Formato:** USD con texture PNG (colore, normali, ORM), in metri, Z in alto. La fisica è scritta per i simulatori (PhysX, MuJoCo, Newton): in Unreal collisioni e massa si controllano o si rifanno.
+- **Licenza CC BY 4.0, non CC0:** si usa e si modifica, anche in un gioco venduto, citando NVIDIA, la licenza e le modifiche fatte. Chi usa un oggetto lo elenca in `00_design/TERZI.md` del gioco.
+- **Limiti:** triangoli, LOD, UV e importazione in Blender e Unreal non ancora provati: si misurano sul primo oggetto che si prende. Lo stile è realistico: per un cartoon le forme si rifanno.

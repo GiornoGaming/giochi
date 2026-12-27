@@ -43,7 +43,7 @@ Si legge dopo l'ok sul concept e prima di modellare o di generare un modello 3D.
    - **posa ad A, identica in tutte le viste** (regola 25): braccia a circa 45° e staccate dal busto, gomiti appena flessi, palmi in basso, dita un po' aperte, piedi alla larghezza delle spalle. Anche nei lati e nel retro le braccia restano ad A, mai lungo i fianchi. La T solo se un generatore o un rig automatico la chiede per iscritto. Prova del 2026-12-17: Humanoit adattato sulla ragazza R2 con il fronte ad A e il lato a braccia giù ha tenuto la posa iniziale e il lato è rimasto al 60%. Con il corpo messo ad A, fronte e retro sono passati dal 62-64% all'80% [P humanoit];
    - stessa luce, stesso sfondo bianco o grigio piatto, stesso stile, stessa scala e stessa linea dei piedi; soggetto al 70-90% del quadro, fronte centrato, PNG, JPG o WebP da 512 x 512;
    - nello **stile finale**, mai in argilla: Tripo copia lo stile che riceve [P tripo];
-   - il lato mancante si genera in Tripo (Image, Nano Banana Pro, 4 proposte; il riquadro accetta un'immagine sola) dal solo fronte [P tripo]. La vista opposta si ottiene specchiando il lato, se il personaggio è simmetrico;
+   - il lato mancante si genera con Nano Banana 3 (`_tools/concept.py`) dal solo fronte. Alla prima prova il profilo è uscito un po' girato: si vedevano il secondo orecchio e le zampe lontane. Prima di usarlo si controlla che le parti lontane siano coperte; se non lo sono si chiede una modifica mirata [I]. La vista opposta si ottiene specchiando il lato, se il personaggio è simmetrico;
    - negli slot: Left è il lato in cui il personaggio guarda a sinistra, Right quello in cui guarda a destra [P tripo].
 6. **Il volume in argilla serve solo all'occhio** dell'utente (stop della scheda 03). Non entra mai nel generatore.
 7. **Correggere una tavola:** modifica mirata dell'immagine, non rigenerazione. Un pezzo che manca vuol dire una tavola che manca, non una forma inventata. Primi piani per pezzo difficile (mano, viso, cappuccio): [L], non fanno parte del fascicolo ridotto.
@@ -73,7 +73,7 @@ Secondo la proposta 17 nessuno stop sulla tavola: non arrivano domande tra il co
 ## Strumenti
 - `_tools/concept.py` per generare le tavole (stesso script della scheda 01).
 - `_tools/modello_da_concept/misura_concept.py`.
-- Tripo Studio (Image) per il lato mancante; Nano Banana Pro per le viste.
+- Nano Banana 3 per tutte le viste, anche il lato mancante.
 
 ## Lezioni collegate
 - `_docs/lezioni/generatori.md`
