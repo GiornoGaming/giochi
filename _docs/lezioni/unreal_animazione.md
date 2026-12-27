@@ -4,6 +4,8 @@ Si legge prima di portare animazioni su uno scheletro, scrivere o convertire un 
 ## Fare
 | Fare | Motivo | Origine |
 |---|---|---|
+| Se la posizione dell'attore cambia insieme alla clip (dal volo alla posa), `Corpo->AddTickPrerequisiteActor(this)` in `BeginPlay` | Senza, la posa si calcola prima dello spostamento e il corpo salta per un fotogramma (35 cm sul picchio) | Damn Cactus, picchio, 2026-12-26 |
+| Misurare in ogni clip se dita e zampe entrano nel corpo, non solo guardare i filmati | In volo un artiglio entrava nella pancia; visto solo ingrandendo i fotogrammi del gioco | Damn Cactus, picchio, 2026-12-26 |
 | Chiamare le ossa con i nomi del manichino di Unreal | Il retargeter automatico riconosce lo scheletro senza mapparlo a mano | P 2, PIP:242 |
 | Correggere il retarget alla fonte, nel retargeter: posa di retarget di root e pelvi, un'impostazione alla volta misurando lo scivolamento | Dopo non si può più correggere senza riscrivere chiavi | P 3, PIP:363, PIP:375 |
 | Con gambe più corte del manichino mettere a 0 il Blend to Source delle gambe | Con 1 il piede va dove lo metterebbe il manichino e striscia (9,4 contro 2,6 cm/s) | P 3, PIP:374 |
@@ -29,10 +31,16 @@ Si legge prima di portare animazioni su uno scheletro, scrivere o convertire un 
 | Nel blend space togliere `snap_to_grid` dall'asse della velocita' prima di scrivere i campioni | La griglia spostava la camminata da 141 a 126 cm/s in silenzio | ProvaRobot 2026-12-20 |
 | Arrotondare **in su** il massimo dell'asse della velocita' e chiedere al blend space i pesi (`get_sample_weights_at_position`) alle velocita' di camminata e corsa | Con il massimo a 272,8 il valore salvato era 272,799988: il campione della corsa cadeva fuori e veniva scartato in silenzio. Il robot andava a velocita' di corsa con la clip della camminata, e il collaudo era passato | ProvaRobot 2026-12-20, `_tools/forme_dure/unreal_personaggio.py` `controllo_miscela()` |
 | Non chiamare il materiale dentro l'FBX come quello di Unreal (`M_<nome>`): lo slot si chiama `Corpo` | L'import crea da se' un'istanza con il nome dello slot e blocca la creazione del nostro materiale | ProvaRobot 2026-12-20 |
+| Allargare l'ingombro della mesh (`positive/negative_bounds_extension`) a un cubo grande quanto il lato più lungo, per chi si piega o si alza | Fuori dall'ingombro il motore non aggiorna le ombre: il serpente lasciava pezzi d'ombra sulla sabbia | Damn Cactus, 2026-12-27, `importa_animali.py` `ingombro()` |
+| Calcolare le curve del percorso con gli stessi conti del gioco (`percorsi.py`) | A occhio il giro non si chiude e l'animale esce di scena | Damn Cactus, 2026-12-27 |
+| Provare un'interazione con il personaggio che cammina e il tasto vero, anche da lontano e a metà gesto | Far partire la clip da codice non prova né l'invito né la distanza | Damn Cactus, 2026-12-27, `prova_compra.sh` |
+| Cercare una cattura per il corpo e fare a mano solo il gesto che manca | Nessuna raccolta di casa ha un venditore o una mano in tasca; peso e respiro dell'attore bastano a rendere credibile anche la mano fatta da noi | Damn Cactus, venditore, 2026-12-27, `anima_venditore.py` |
 
 ## Non fare
 | Non fare | Motivo | Origine |
 |---|---|---|
+| Animare un corpo con seni tutti alla stessa frequenza, o un ciclo da un passo solo ripetuto | Misure verdi e movimento «ingessato» (utente): i piedi non scivolavano, ma niente aveva peso | Damn Cactus, 2026-12-27; metodo in scheda 06, passo 12 |
+| Confrontare le ossa di un FBX di sola animazione partendo dalla sua posa di riposo | Un FBX con sole ossa non la porta: scarti assurdi. Si confrontano le posizioni assolute | Damn Cactus, picchio, 2026-12-26 |
 | Leggere le pose e riscriverle con `set_bone_track_keys`, o scrivere le traslazioni dello scheletro di riferimento | Le ossa si accorciano a ogni passaggio (da 56 a 45 cm bacino-testa) | P 3, PIP:354 |
 | Usare `resize_number_of_frames` per tagliare o invertire una clip | Accorcia solo dalla fine e le chiavi non scorrono | P 3, PIP:349 |
 | Assegnare l'ABP del template al corpo MetaHuman senza retarget | Il corpo non usa lo scheletro di Manny | P 1, PIP:208 |

@@ -16,7 +16,7 @@ credentials/
 00_design/COSTI.csv
 # File passati in chat e immagini di riferimento di terzi
 _inbox/
-00_design/riferimenti/
+_reference/
 # Bacheca: si rigenera (in locale con cancello.ps1, per il sito in CI)
 bacheca/
 

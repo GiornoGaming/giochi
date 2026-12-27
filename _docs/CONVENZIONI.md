@@ -44,6 +44,36 @@ Ogni immagine o file che l'utente passa in chat per un gioco si salva in `<Gioco
 - Il file non si sposta: se diventa un riferimento o un concept, se ne fa una copia nel posto giusto (regola 1) e la colonna "Dove è finito" lo dice.
 - Se l'immagine è solo incollata in chat e non esiste come file su disco, si chiede all'utente di salvarla in `_inbox/` o di trascinarla dal disco: un'immagine che non sta su disco non entra nella pipeline.
 
+## Reference
+Deciso dall'utente il 2026-12-26: ciò che trova online e gli piace non si deve perdere.
+
+**Due posti.**
+- `_reference/` nella cartella madre: la bibbia comune a tutti i giochi. `tipi/<nome>/` per il genere di gioco o di mondo (`looter_shooter_cittadino_notturno`), `elementi/<nome>/` per una cosa sola che piace (`atmosfera`, `animazioni`).
+- `<Gioco>/_reference/`: le reference da seguire per quel gioco. Nei giochi creati prima del 2026-12-26 è `00_design/riferimenti/`.
+
+**Quando l'utente ne manda una:**
+1. Tipo o elemento lo dice l'utente. Se non lo dice, la reference si salva comunque sotto "Da smistare" in `_reference/INDICE.md` e glielo si chiede. Mai inventare una cartella; se ne esiste già una quasi uguale, si propone quella. Una cartella nuova si crea con la sua prima reference.
+2. L'immagine si salva nella cartella come `AAAA-MM-GG_<descrizione>.<estensione>`, senza passare da `_inbox/`. Se è solo incollata in chat e non esiste come file, si chiede di salvarla o trascinarla dal disco.
+3. Di un link si salvano indirizzo, titolo e autore, più un'immagine della pagina o un fotogramma: i link spariscono. Se la pagina non si apre, si tiene il link e lo si scrive.
+4. Una voce in cima alla `SCHEDA.md` della cartella, con il modello qui sotto. "Cosa piace" riporta le parole dell'utente; se non l'ha detto si scrive "da chiedere", non si indovina.
+5. Si aggiorna la riga della cartella in `_reference/INDICE.md`.
+
+```
+## <titolo breve>
+![](AAAA-MM-GG_descrizione.jpg)
+- Data:
+- Link:
+- Autore o gioco:
+- Cosa piace:
+- Vedi anche:
+```
+
+Se una reference vale per un tipo e per un elemento, il file sta in un posto solo e l'altra scheda la richiama in "Vedi anche".
+
+**Quando nasce un gioco:** si guarda l'indice comune con l'utente, e quelle scelte si copiano nella `SCHEDA.md` del gioco con cosa si prende da ognuna. Prima di un concept si legge quella scheda.
+
+**Limiti:** sono opere di altri. Si guardano per capire cosa funziona, non si copiano; non vanno mai in un repository, sul sito, nella bacheca o su Discord (lì solo il link).
+
 ## Report di una prova o di una ricerca
 - Modello: `_template/08_test/report/report_modello.html` (titolo, data, cosa si è provato, esito, numeri, immagini, decisioni aperte).
 - Una prova di un gioco: `<Gioco>/08_test/report/AAAA-MM-GG_<argomento>.html`, immagini in `08_test/report/img/<argomento>/`. Una ricerca: `_docs/ricerca/<argomento>/` (solo in locale, regola 10).

@@ -4,7 +4,7 @@ Aggiornato il 2026-12-16 (Tripo Pro provato su tre personaggi; prova H3.5 a quad
 
 **Scelta chiusa dall'utente il 2026-12-16: Smart Mesh P2.0 a quad è la bassa standard dei personaggi; la H3.5 è l'alta da cui cuocere normali e AO, solo per i pezzi ricchi** (pieghe, fibbie, cuoio lavorato). Motivo: da settembre a dicembre Stefan indica il P2 come bassa migliore per lo stilizzato, anche contro Hy3D 3.6, e la serie H come alta per il dettaglio fine; la nostra prova del 2026-12-16 ha bocciato la H3.5 come bassa, non come alta. La strada parte per parte e la cottura sulla bassa P2.0 sono **in prova** (`metodo/03_modellazione.md`, B2; `metodo/04_uv_texture.md`, passo 13). Se questa pagina e le schede si contraddicono, valgono le schede.
 
-**Non si usano Higgsfield e fal.ai** (decisione dell'utente del 2026-12-16): Higgsfield è servito solo a capire quali strumenti usa Stefan; con il nostro setup le immagini passano dall'API di Nano Banana e il 3D da Tripo Pro.
+**Non si usano Higgsfield e fal.ai** (decisione dell'utente del 2026-12-16): Higgsfield è servito solo a capire quali strumenti usa Stefan; con il nostro setup le immagini passano dall'API di Nano Banana e il 3D dai modelli locali (dal 2026-12-26 Tripo non si usa più).
 
 ## Cosa alleggeriscono e cosa no
 
@@ -23,22 +23,25 @@ Regola emersa da tutti i test: **oggetti complessi sempre generati in parti sepa
 
 | Asset | Metodo |
 |---|---|
-| Hard surface semplice (mobili, casse, edifici, kit modulari) | Modellazione in Blender guidata dall'agente: gratis, topologia pulita |
-| Organico o molto ornato (statue, rocce, creature, cibo, armature decorate) | Generatore 3D, poi pulizia in Blender |
-| Riempimento di scena, oggetti lontani | Generatore locale (gratis) o Megascans/Fab |
-| Asset in primo piano | Generatore a pagamento con più viste + retopo e bake |
+| Parti mobili o staccabili, misure, vetro; macchine, mobili, attrezzi, edifici | Blender da script |
+| Pezzo unico importante e decorato (statue, armi ornate, armature) | Pixal3D, meglio con quattro viste, poi pulizia in Blender |
+| Riempimento di scena, oggetti lontani | Fab e librerie gratuite, poi TRELLIS.2 Turbo |
+| Organico importante, pezzo unico | Testa a testa fra Blender, Pixal3D e Turbo |
+
+Tabella completa e motivi: `metodo/03_modellazione.md`, passo A0 (2026-12-25).
 
 ## Servizi a pagamento
 
 | Servizio | Punto forte | Costo | Collegamento |
 |---|---|---|---|
 | **Meshy 7.5** | Texture migliori, low poly + bake automatico, rig | Pro 19 €/mese (1.000 crediti); modello con texture 30 crediti ≈ 0,57 € | MCP ufficiale, API dal piano Pro |
-| **Tripo (Pro, in uso)** | Forma fedele da tre viste in ogni stile; generazione già divisa in parti | 20 $/mese, 3.000 crediti; personaggio a parti 60 crediti ≈ 0,40 $ | Studio dal browser; ricetta sotto |
+| **Tripo (Pro, non più in uso dal 2026-12-26)** | Forma fedele da tre viste in ogni stile; generazione già divisa in parti | 20 $/mese, 3.000 crediti; personaggio a parti 60 crediti ≈ 0,40 $ | Studio dal browser; ricetta sotto |
 | **Rodin (Hyper3D)** | — | 30 $/mese, ~0,50 $ a modello; API solo dal piano da 120 $ | Nei test di Stefan il peggiore |
 
 Piano gratuito di Meshy: licenza CC BY, non adatto a un gioco commerciale. Piano gratuito di Tripo (controllato il 2026-12-12, fonti discordi): 200–300 crediti al mese, circa 8 modelli; i modelli richiedono attribuzione e secondo la documentazione Tripo la proprietà resta a Tripo; i diritti commerciali pieni ci sono solo nei piani a pagamento (Pro circa 20 $/mese). Quindi Tripo non è un'alternativa gratuita a Meshy: entrambi vanno bene gratis solo per le prove. Tripo ha anche un'API a consumo (secondo Kensei 1 credito = 0,01 $, circa 0,60 $ per un personaggio con texture): da verificare se si può usare senza abbonamento e con quali diritti. Metodo completo in `ricerca/2026-12-12_kensei-modelli-claude-blender-tripo.md`. I video di Stefan su Meshy e Tripo hanno link affiliati.
 
-## Tripo Pro: ricetta (provata il 2026-12-15)
+## Tripo Pro: ricetta (archivio, provata il 2026-12-15)
+**Non si usa più dal 2026-12-26:** gli organici si fanno in locale (`metodo/03_modellazione.md`, passo A0).
 
 Provato su tre personaggi (stilizzato, realistico, sci-fi). Esito completo in `ricerca/2026-12-15_tripo-pro-studio.md`, punto 11.
 
@@ -107,9 +110,21 @@ Si aggiungono circa 0,65 $ di Nano Banana per concept e viste di un personaggio.
 
 ## Modelli locali (gratis, sulla RTX 4080 16 GB)
 
-**AssetFurnace, prima scelta fra i generatori dal 2026-12-24** (decisione dell'utente, per il momento). Programma locale che mette in fila Pixal3D (forma e colore), scontorno, copia dei pixel dal disegno e versione leggera; ha una pagina nel browser per guardare i modelli. Sul venditore di Damn Cactus: quattro viste, circa tre minuti e mezzo, 37.447 triangoli con texture. Quando usarlo e cosa controllare: `metodo/03_modellazione.md`, passo B0. Tripo resta di riserva: il confronto sugli stessi disegni non è ancora fatto.
+**Pixal3D e TRELLIS.2 Turbo, prima scelta fra i generatori dal 2026-12-25** (decisione dell'utente). Girano dentro ComfyUI, con i soli nodi ufficiali. Quale usare: `metodo/03_modellazione.md`, passo A0. **Gli organici si fanno solo così o in Blender, in locale** (ribadito dall'utente il 2026-12-26); Tripo non si propone più, salvo richiesta.
 
-Aggiornato il 2026-12-15. Resoconto con esempi in `ricerca/2026-12-15_modelli-3d-locali.html`. **Nessun modello locale dà una bassa a quad con UV**: in locale si fanno alte. Per quad e UV resta Tripo (Smart Mesh P2.0 + Smart UV).
+| | Pixal3D | TRELLIS.2 Turbo |
+|---|---|---|
+| Ingresso | una o quattro viste | una vista |
+| Tempo su RTX 4080, a 1536 | 46-157 s | 38-94 s; 642 s sulla macchinetta, con la memoria video quasi piena |
+| Licenza | MIT | MIT |
+
+- Memoria: 10,5-15,5 GB di video e fino a 30,6 GB di RAM su 32. Si chiudono Unreal e Blender prima di lanciare.
+- Sfondo tolto prima (BiRefNet, nel flusso), figura intera, un oggetto per immagine.
+- Limite di triangoli e misura delle texture si scelgono nel flusso. Provati solo 200.000 triangoli e texture da 2048: una versione più leggera è da provare.
+- In locale il lancio da terminale è `_sandbox/Gara3D/gara.py`, i flussi pronti sono in `_sandbox/Gara3D/flussi/`.
+- Provati e scartati nello stesso giorno: TRELLIS.2 normale (come Turbo, più lento), Sculta (forme pulite ma senza texture).
+
+Aggiornato il 2026-12-15. Resoconto con esempi in `ricerca/2026-12-15_modelli-3d-locali.html`. **Nessun modello locale dà una bassa a quad con UV**: in locale si fanno alte. Quad e UV si fanno in Blender.
 
 | Modello | Licenza | Sta in 16 GB | Note |
 |---|---|---|---|
@@ -127,7 +142,7 @@ Aggiornato il 2026-12-15. Resoconto con esempi in `ricerca/2026-12-15_modelli-3d
 | Dust (Sandflow) | **CC BY-NC, tutte le taglie** | Forse 2B-4B quantizzati | 3D come codice, solo per idee |
 | Step1X-3D | Apache 2.0 | **No**, 27 GB | Escluso per VRAM |
 
-Catena locale, se un giorno serve per prop e riempimento: TRELLIS.2 o Pixal3D (forma + PBR) → eventuale rifinitura → Blender (retopo, UV, bake). Richiede ComfyUI installato, quindi l'ok (regola 6).
+Catena locale: Pixal3D o TRELLIS.2 Turbo (forma + PBR) in ComfyUI → Blender (versione leggera, UV, bake) → Unreal.
 
 **Servizi a confronto con Tripo (letto il 2026-12-15).**
 - **Meshy:** 7.5 e T3 Preview, quad di default ma "quad-dominant". Le sue UV triangolano e rifiutano i quad. Ha l'auto rig sullo scheletro UE5. Da provare solo come confronto sulle stesse 4 viste.
@@ -161,6 +176,6 @@ Anche i creatori di ComfyUI ammettono che i servizi chiusi danno ancora risultat
 
 1. **Si parte con la modellazione agentica in Blender**, asset semplici e low poly. Prima il gioco deve funzionare, il dettaglio arriva dopo.
 2. **Si misura il consumo di token** dei primi modelli fatti in Blender (prova in `_sandbox`) prima di valutare Meshy Pro o altri servizi.
-3. **ComfyUI si usa solo per i concept**, non per generare mesh. TRELLIS.2 e Hi3D restano opzioni da riaprire se la modellazione in Blender costa troppo o quando serviranno asset organici dettagliati.
+3. **Superato il 2026-12-25:** ComfyUI si usa per generare mesh con Pixal3D e TRELLIS.2 Turbo (sopra, "Modelli locali"); i concept restano a Nano Banana.
 
-Spazio su disco stimato per ComfyUI + modelli immagine + TRELLIS.2: 40–60 GB (stima, da misurare).
+Spazio su disco di ComfyUI con Pixal3D e TRELLIS.2 Turbo: circa 24 GB.

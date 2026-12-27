@@ -17,7 +17,7 @@ _da scrivere_
 ## Cartelle
 | Cartella | Contenuto |
 |---|---|
-| `00_design` | GDD, decisioni, lista asset, riferimenti |
+| `00_design` | GDD, decisioni, lista asset |
 | `01_concept` | Style bible, registro prompt, concept approvati |
 | `02_modelli` | Modelli pubblicati, pronti per Unreal |
 | `03_texture` | Texture e materiali pubblicati |
@@ -27,6 +27,7 @@ _da scrivere_
 | `07_progetti` | File di lavoro: Blender, Substance, Unreal |
 | `08_test` | Scene e livelli di prova, esiti dei cancelli, report delle prove (`report/`) |
 | `09_delivery` | Build, trailer, materiale store e stampa |
+| `_reference` | Reference da seguire per questo gioco: immagini, link e cosa si prende da ognuna (`SCHEDA.md`). Solo in locale |
 | `_inbox` | File passati in chat, con data, e il loro `INDICE.md` |
 | `bacheca` | Vista d'insieme generata da `_tools/bacheca.ps1`: non si modifica a mano, non va nel repository |
 | `.github` | Modelli di PR e `CODEOWNERS`, per il repository pubblico |

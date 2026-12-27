@@ -20,12 +20,12 @@ def lati(k): return k if D >= 1 else max(8, 2 * round(k * (D + .1) / 2))
 cos, sin, pi = math.cos, math.sin, math.pi
 
 # ---------- materiali: uno per classe di asset.json; MAT["crema"]
-def materiale(n, col, metal=0.0, rough=0.45, em=0.0):
+def materiale(n, col, metal=0.0, rough=0.45, em=0.0, alfa=1.0):
     m = bpy.data.materials.get(n) or bpy.data.materials.new(n); m.use_nodes = True
     b = next(x for x in m.node_tree.nodes if x.type == "BSDF_PRINCIPLED")
-    for k, v in (("Base Color", (*col, 1)), ("Metallic", metal), ("Roughness", rough), ("Emission Color", (*col, 1)), ("Emission Strength", em)):
+    for k, v in (("Base Color", (*col, 1)), ("Metallic", metal), ("Roughness", rough), ("Emission Color", (*col, 1)), ("Emission Strength", em), ("Alpha", alfa)):
         b.inputs[k].default_value = v
-    m.diffuse_color = (*col, 1); m.metallic = metal; m.roughness = rough; return m
+    m.diffuse_color = (*col, alfa); m.use_backface_culling = alfa < 1; m.surface_render_method = "BLENDED" if alfa < 1 else "DITHERED"; m.metallic = metal; m.roughness = rough; return m
 def usurato(nome, base, quota):
     """Metallo scoperto sui bordi, interrotto da rumore: aiuto di lettura, la texture vera si fara' sulle UV."""
     m = materiale(nome, (0.40, 0.385, 0.36), 0.2, 0.5); nt = m.node_tree; b = next(x for x in nt.nodes if x.type == "BSDF_PRINCIPLED")
@@ -37,7 +37,7 @@ def usurato(nome, base, quota):
     return m
 MAT, USURA, BORDI = {}, {}, set()
 for c in A["classi"]:
-    v = c["vista"]; m = MAT[c["nome"]] = materiale("M_" + c["nome"], v["colore"], v.get("metallo", 0), v.get("rough", .45), v.get("luce", 0))
+    v = c["vista"]; m = MAT[c["nome"]] = materiale("M_" + c["nome"], v["colore"], v.get("metallo", 0), v.get("rough", .45), v.get("luce", 0), v.get("alfa", .3 if c["tipo"] == "trasparente" else 1))
     if "usura_vista" in c: USURA[m.name] = usurato("M_" + c["nome"] + "Usura", v["colore"], c["usura_vista"])
     if c.get("bordi") == "scelti": BORDI.add(m)
 
@@ -147,3 +147,27 @@ def ruota(nomi, gradi, asse, perno):
     """Imperfezione misurata (regola 19): piccola rotazione cotta nella mesh attorno a un perno in px."""
     q = perno * S
     for k in nomi: bpy.data.objects[k].data.transform(Matrix.Translation(q) @ Matrix.Rotation(math.radians(gradi), 4, asse) @ Matrix.Translation(-q))
+
+# ---------- dalla macchinetta di Damn Cactus (2026-12-26): un crea.py che ha gia' funzioni con questi nomi usa le sue
+def tubo(nome, p, r, mat, seg=8, **k):
+    """Tubo lungo una linea di punti; r numero o funzione di 0..1. La terna e' trasportata: non si torce."""
+    seg = seg if D >= 1 else max(5, seg - 2); R = []; t0 = (p[1] - p[0]).normalized(); u = t0.orthogonal().normalized()
+    for i, c in enumerate(p):
+        t = (p[min(i + 1, len(p) - 1)] - p[max(i - 1, 0)]).normalized(); u = (u - t * u.dot(t)).normalized(); w = t.cross(u); q = r(i / (len(p) - 1)) if callable(r) else r
+        R.append([c + (u * cos(2 * pi * j / seg) + w * sin(2 * pi * j / seg)) * q for j in range(seg)])
+    return giri(nome, R, mat, micro=k.pop("micro", .3), ang=k.pop("ang", 80), **k)
+def fondi(nome, obs):
+    """Pezzi uguali in un oggetto solo: isole UV rinumerate, stessi modificatori del primo."""
+    a = obs[0]; bm = bmesh.new(); li = bm.faces.layers.int.new("isola"); bm.faces.layers.int.new("taglio"); base = 0
+    for o in obs:
+        n = len(bm.faces); bm.from_mesh(o.data); bm.faces.ensure_lookup_table()
+        for f in bm.faces[n:]: f[li] += base
+        base = max(f[li] for f in bm.faces) + 1
+    bm.to_mesh(a.data); bm.free()
+    for o in obs[1:]: bpy.data.objects.remove(o, do_unlink=True)
+    a.name = a.data.name = nome; return a
+def scava(ob, rings):
+    """Toglie da ob il solido tra le sezioni date (booleana, isole UV sue)."""
+    t = giri(f"taglio_{ob.name}_{len(ob.modifiers)}", rings, ob.data.materials[0])
+    for q in t.data.attributes["isola"].data: q.value += 50 + len(ob.modifiers) * 10
+    t.modifiers.clear(); HS.as_cutter(t, ob); HS.add_boolean(ob, t)

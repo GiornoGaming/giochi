@@ -26,7 +26,7 @@ Aggiornato il 2026-12-12. Prezzi e modelli da ricontrollare al momento dell'uso.
 - **Quando lo stile di un gioco è deciso** (10–20 immagini approvate): addestrare in locale una LoRA di stile per quel gioco, più una per ogni personaggio principale. Da lì la produzione in serie (props, varianti, icone) si fa in locale, coerente e gratis. Nano Banana resta per le immagini chiave e le correzioni.
 - Le immagini approvate in `_bibbia/` sono anche il materiale di addestramento: nessun lavoro doppio.
 
-Modelli locali adatti a 16 GB e con licenza commerciale: Z-Image base, FLUX.2 klein 4B (entrambi Apache-2.0). Da evitare per uso commerciale: klein 9B, Qwen-Image 2.1. Addestramento con ai-toolkit (MIT).
+Modelli locali adatti a 16 GB e con licenza commerciale: Z-Image base, FLUX.2 klein 4B (entrambi Apache-2.0; klein 4B è ultimo su 62 nella classifica di modifica di Artificial Analysis, 2026-12-26). Da valutare per la LoRA: FLUX 3 Image Klein, 8 GB di memoria video, fino a 10 riferimenti, uso commerciale gratuito sotto i 5 milioni di dollari di ricavi (testo della licenza da leggere prima). Da evitare per uso commerciale: klein 9B, Qwen-Image 2.1. Addestramento con ai-toolkit (MIT).
 
 ## Cos'è ComfyUI
 - Programma open source e gratuito che gira sul PC: un editor a nodi per modelli AI, come Nuke per il compositing. Il sito a pagamento (Comfy Cloud) è solo la versione ospitata.
@@ -53,7 +53,7 @@ Un'immagine entra in `_bibbia/` solo dopo approvazione esplicita. I concept si n
 
 | Modello | ID | Prezzo indicativo per immagine |
 |---|---|---|
-| Nano Banana 3 | `gemini-nano-banana-3` | ~0,03 $ (1K) – 0,11 $ (4K) — fonte non ufficiale |
+| **Nano Banana 3, in uso dal 2026-12-26** | `gemini-nano-banana-3` | 0,034 $ (1K), 0,05 $ (2K), 0,11 $ (4K), più il ragionamento: 0,06-0,07 $ misurati a 2K |
 | Nano Banana Pro | `gemini-3-pro-image` | 0,13 $ (1K/2K), 0,24 $ (4K) |
 | Nano Banana 2 | `gemini-3.1-flash-image` | 0,07 $ (1K), 0,15 $ (4K) |
 
@@ -66,7 +66,7 @@ python _tools/concept.py --modelli
 ```
 - Allega da solo tutte le immagini in `01_concept/_bibbia/` e il "Blocco di prompt fisso" di `STYLE_BIBLE.md`.
 - Salva in `01_concept/<tipo>/<nome>_itNN.png` (iterazioni, `CONVENZIONI.md`) e aggiunge la voce in `PROMPT_LOG.md`.
-- Modello predefinito: `gemini-3-pro-image`.
+- Modello predefinito: `gemini-nano-banana-3`. Scelto dall'utente il 2026-12-26 dopo la prova sull'armadillo di Damn Cactus contro Pro (`DamnCactus/01_concept/esplorazione/confronto_armadillo.jpg`): più fedele al personaggio, meno della metà del costo; Pro era migliore solo sul profilo esatto.
 - Chiave: la propria, nella variabile d'ambiente `GEMINI_API_KEY`; se manca, dal file indicato in `_tools/macchina.json` (`file_chiave_gemini`), fuori dal repository. Nessuna chiave di riserva: chi collabora usa la sua. Mai scriverla dentro il repository.
 
 Prova in `_sandbox/PipelineTest`: scheda personaggio generata senza riferimenti, poi una scena con la sola scheda come riferimento e senza ridescrivere il personaggio. Personaggio e stile mantenuti. Non provato: più scene in sessioni diverse, più personaggi insieme, dettagli fini (scritte, simboli).

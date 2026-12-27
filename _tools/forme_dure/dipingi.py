@@ -1,12 +1,13 @@
 """Pittore della texture sulle UV, dai dati di asset.json. Nessuna proiezione e nessuna luce dipinta: ogni texel conosce il suo punto sul modello.
-uv run --no-project --with numpy --with scipy --with pillow python <RADICE>/_tools/forme_dure/dipingi.py <cartella dell'asset>
-Esce in texture/: T_<nome>_BC, _ORM (occlusione, roughness, metallo), _E (emissione). Ritocchi propri dell'asset in texture_extra.py, facoltativo."""
+uv run --no-project --with numpy --with scipy --with pillow python <RADICE>/_tools/forme_dure/dipingi.py <cartella dell'asset> [--bozza]
+--bozza: 1024 pixel in texture/bozza/, per provare i colori in pochi secondi (graffi sottili e scritte piccole si giudicano solo sulla piena).
+Esce in texture/: T_<nome>_BC, _ORM (occlusione, roughness, metallo), _E (emissione) e, se ci sono classi "trasparente", _V (colore con opacita' nel canale alfa). Ritocchi propri dell'asset in texture_extra.py, facoltativo."""
 import json, os, sys
 import numpy as np
 from PIL import Image
 from scipy.spatial import cKDTree
 from scipy.ndimage import distance_transform_edt
-QUI = sys.argv[1].rstrip("/\\") + "/"; A = json.load(open(QUI + "asset.json", encoding="utf-8")); U = QUI + "texture/"; RES = A.get("risoluzione", 2048); M = np.load(U + "mesh.npz"); rng = np.random.default_rng(A.get("seme", 20))
+QUI = sys.argv[1].rstrip("/\\") + "/"; A = json.load(open(QUI + "asset.json", encoding="utf-8")); U = QUI + "texture/"; BOZZA = "--bozza" in sys.argv[2:]; RES = min(1024, A.get("risoluzione", 2048)) if BOZZA else A.get("risoluzione", 2048); USC = U + "bozza/" if BOZZA else U; os.makedirs(USC, exist_ok=True); M = np.load(U + "mesh.npz"); rng = np.random.default_rng(A.get("seme", 20))
 nomi = [str(x) for x in M["nomi"]]; P3, UV, NO, OB, CL, US = (M[k] for k in ("pos", "uv", "nor", "ob", "cl", "us"))
 CLASSI = A["classi"]; classe = lambda n: [c["nome"] for c in CLASSI].index(n); voce = lambda k, altro=None: np.array([c.get(k, altro) for c in CLASSI]); TIPO = [c["tipo"] for c in CLASSI]
 # ---------- da triangoli a texel
@@ -21,7 +22,8 @@ for t, q in enumerate(px):
     if dd.any(): doppi.setdefault(nomi[OB[t]], []).append((int(dd.sum()), P3[t].mean(0).round(3).tolist()))
     idt[y0:y1, x0:x1][ok] = t; bar[y0:y1, x0:x1][ok] = w[ok]
 val = idt >= 0; T = idt[val]; W = bar[val][..., None]; pos = (P3[T] * W).sum(1); nor = (NO[T] * W).sum(1); nor /= np.linalg.norm(nor, axis=1, keepdims=True) + 1e-9
-ob, cl = OB[T], CL[T]; vernice, metallo, vetro, luce = (np.array([t == k for t in TIPO])[cl] for k in ("vernice", "metallo", "vetro", "luce")); ao = np.asarray(Image.open(U + "ao.png").convert("L"), np.float32)[val] / 255; N = len(T)
+ob, cl = OB[T], CL[T]; vernice, metallo, vetro, luce, traspa = (np.array([t == k for t in TIPO])[cl] for k in ("vernice", "metallo", "vetro", "luce", "trasparente"))
+ao = Image.open(U + "ao.png").convert("L"); ao = np.asarray(ao if ao.width == RES else ao.resize((RES, RES), Image.BOX), np.float32)[val] / 255; ao[traspa] = 1; N = len(T)
 # ---------- rumore nello spazio: continuo anche attraverso i tagli UV
 def rum(p, f, seme):
     q = p * f + seme * 17.3; i = np.floor(q).astype(np.int64); u = q - i; u = u * u * (3 - 2 * u); out = 0
@@ -42,7 +44,9 @@ dist = np.full(N, 1., np.float32); tri = P3[US == 1]; tob = OB[US == 1]
 for k in range(len(nomi)):
     m = ob == k; t = tri[tob == k]
     if not len(t) or not m.any(): continue
-    ar = np.linalg.norm(np.cross(t[:, 1] - t[:, 0], t[:, 2] - t[:, 0]), axis=1) / 2; n = np.clip((ar / 4e-7).astype(int), 6, 4000); i = np.repeat(np.arange(len(t)), n)
+    ar = np.linalg.norm(np.cross(t[:, 1] - t[:, 0], t[:, 2] - t[:, 0]), axis=1) / 2; n = np.clip((ar / 4e-7).astype(int), 6, 4000)
+    if A.get("bordi_fitti"): n = np.maximum(n, np.clip(np.linalg.norm(t - np.roll(t, 1, 1), axis=2).max(1) / 1.2e-4, 6, 4000).astype(int))      # attrezzi da tenere in mano: senza, un bordo lungo e sottile esce a trattini
+    i = np.repeat(np.arange(len(t)), n)
     a, b = rng.random((2, len(i), 1)); s = a + b > 1; a[s], b[s] = 1 - a[s], 1 - b[s]; c = t[i, 0] + (t[i, 1] - t[i, 0]) * a + (t[i, 2] - t[i, 0]) * b
     dist[m] = cKDTree(c).query(pos[m], workers=-1)[0]
 QU = voce("usura", 0)[cl]      # quanto si consuma ogni colore
@@ -73,13 +77,14 @@ bordo = sm(.011, .001, dist) * .16 * sm(.35, .6, largo); sporco = np.clip(fess *
 BASE = voce("colore").astype(np.float32)
 lin = lambda c: np.where(c / 255 <= .04045, c / 255 / 12.92, ((c / 255 + .055) / 1.055) ** 2.4); srgb = lambda c: 255 * np.where(c <= .0031308, c * 12.92, 1.055 * np.clip(c, 1e-9, None) ** (1 / 2.4) - .055)
 mix = lambda a, b, t: a * (1 - t[:, None]) + b * t[:, None]
-C = lin(BASE)[cl]; C = C * (1 + (.17 * (largo - .5) + .10 * (medio - .5) + .05 * (fine - .5)) * np.where(vetro | luce, 0, 1))[:, None]
+C = lin(BASE)[cl]; C = C * (1 + (.17 * (largo - .5) + .10 * (medio - .5) + .05 * (fine - .5)) * np.where(vetro | luce | traspa, 0, 1))[:, None]
 sole = sm(.5, .72, largo) * vernice * .10; C = C * (1 + sole * 1.3)[:, None]      # vernice scolorita
 tono = fbm(pr, 120, 41, 3); met = lin(np.array([164, 156, 148.]))[None] * (.78 + .44 * tono)[:, None]
 C = mix(C, met, usura); orlo = sm(.0012, 0, np.abs(dist - lar)) * (lar > .0004) * (QU > 0) * (1 - usura) * .22; C = C * (1 - orlo)[:, None]
 C = mix(C, lin(np.array([70, 66, 62.])), graffio * .88 * vernice); C = mix(C, lin(np.array([168, 161, 152.])), chiaro * .85 * vernice)
 acc = metallo; spaz = fbm(pr * [1, 1, 7], 60, 51, 3); C[acc] *= (.80 + .42 * spaz[acc])[:, None]; C = mix(C, lin(np.array([92, 78, 66.])), acc * sm(.58, .74, medio) * .4)
 C = mix(C, lin(np.array([84, 68, 50.])), sporco * voce("sporco", .7)[cl]); C = mix(C, lin(np.array([40, 34, 30.])), buio * .8 * (vernice | metallo))
+OP = np.maximum(voce("opacita", .25)[cl], sporco * voce("sporco", .7)[cl]).astype(np.float32)      # opacita' delle classi "trasparente": lo sporco copre; texture_extra.py puo' cambiarla
 # ---------- luci: di base tutta la classe si accende; texture_extra.py puo' rifare da se'
 E = np.zeros((N, 3), np.float32); Z = pos[:, 2]
 if os.path.exists(QUI + "texture_extra.py"): exec(compile(open(QUI + "texture_extra.py", encoding="utf-8").read(), "texture_extra.py", "exec"))
@@ -89,7 +94,8 @@ R = voce("roughness", .34)[cl] + .14 * (medio - .5) + .08 * (fine - .5); nudo = 
 Me = np.maximum(acc * 1., nudo * .35) * (1 - sporco * .8)
 # ---------- immagini, con bordo allargato oltre le isole
 ix = distance_transform_edt(~val, return_indices=True)[1]
-def salva(v, nome): a = np.zeros((RES, RES, 3), np.float32); a[val] = v; Image.fromarray(np.clip(a[ix[0], ix[1]] + .5, 0, 255).astype(np.uint8)).save(U + nome)
+def salva(v, nome): a = np.zeros((RES, RES, 3), np.float32); a[val] = v; Image.fromarray(np.clip(a[ix[0], ix[1]] + .5, 0, 255).astype(np.uint8)).save(USC + nome)
 bc = srgb(C); fuori = float(((bc < 30) | (bc > 243)).any(1).mean()); salva(np.clip(bc, 30, 243), f"T_{A['nome']}_BC.png"); salva(np.stack([ao, R, Me], 1) * 255, f"T_{A['nome']}_ORM.png"); salva(srgb(E), f"T_{A['nome']}_E.png")
+if traspa.any(): a = np.zeros((RES, RES, 4), np.float32); a[val] = np.c_[np.clip(bc, 30, 243), np.clip(OP, 0, 1) * 255]; Image.fromarray(np.clip(a[ix[0], ix[1]] + .5, 0, 255).astype(np.uint8), "RGBA").save(USC + f"T_{A['nome']}_V.png")
 print('texel sovrapposti:', {k: (sum(n for n, _ in v), v[len(v) // 2][1]) for k, v in doppi.items()})
 pa = vernice; print(f"texel {N/RES**2:.1%}  usura sulla vernice {usura[pa].mean():.1%}  graffi {np.maximum(graffio, chiaro)[pa].mean():.2%}  sporco medio {sporco[pa].mean():.2f}  fuori 30-243 prima del taglio {fuori:.1%}")
