@@ -6,6 +6,7 @@ Si legge prima di portare animazioni su uno scheletro, scrivere o convertire un 
 |---|---|---|
 | Se la posizione dell'attore cambia insieme alla clip (dal volo alla posa), `Corpo->AddTickPrerequisiteActor(this)` in `BeginPlay` | Senza, la posa si calcola prima dello spostamento e il corpo salta per un fotogramma (35 cm sul picchio) | Damn Cactus, picchio, 2026-12-26 |
 | Misurare in ogni clip se dita e zampe entrano nel corpo, non solo guardare i filmati | In volo un artiglio entrava nella pancia; visto solo ingrandendo i fotogrammi del gioco | Damn Cactus, picchio, 2026-12-26 |
+| Nelle prese misurare il contatto sui soli polpastrelli (ultima falange), con il segno, in ogni fotogramma | Misurando tutto il dito la presa risultava giusta, ma l'indice toccava con la base e il polpastrello era staccato di 7 mm: l'ha visto l'utente in gioco | Damn Cactus, cannuccia, 2026-12-28, `presa_cannuccia.py` `giudica()` |
 | Chiamare le ossa con i nomi del manichino di Unreal | Il retargeter automatico riconosce lo scheletro senza mapparlo a mano | P 2, PIP:242 |
 | Correggere il retarget alla fonte, nel retargeter: posa di retarget di root e pelvi, un'impostazione alla volta misurando lo scivolamento | Dopo non si può più correggere senza riscrivere chiavi | P 3, PIP:363, PIP:375 |
 | Con gambe più corte del manichino mettere a 0 il Blend to Source delle gambe | Con 1 il piede va dove lo metterebbe il manichino e striscia (9,4 contro 2,6 cm/s) | P 3, PIP:374 |
