@@ -15,6 +15,7 @@ Sigle: [P n] provato nella prova n; [L] letto e mai provato; [I] ipotesi.
 **1. Concept a direzioni, in HTML.** [P 10]
 - Tre direzioni (A, B, C) disegnate in HTML sopra una cattura vera del livello, tre schermate ciascuna (menu, HUD, pausa).
 - Costo zero e testi veri: un'interfaccia generata da un modello di immagini ha lettere sbagliate.
+- Riferimenti da guardare prima di disegnare: 15.112 schermate divise per tipo e stile (`_docs/FAB-PUNTI-DI-PARTENZA.md`, "OpenGame"). Danno la direzione, non i pezzi. [L]
 - Sceglie l'utente.
 
 **2. Tavola dei pezzi.** [P 10]

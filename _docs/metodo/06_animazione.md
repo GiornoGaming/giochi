@@ -90,7 +90,7 @@ Fogli di fotogrammi e strobo dell'appoggio (`_tools/animazione/foglio_fotogrammi
 | `_tools/gioca-finestra.ps1` | tiene premuti i tasti e salva immagini della finestra; `giu:w` ... `su:w` tiene un tasto giù durante una foto (camminata) |
 | `togli_ik_piedi` | scollega il foot IK; posizione nel repository da definire |
 
-Fonti di clip gratuite adatte a un gioco commerciale: Game Animation Sample (Epic), Motifect (Fab), CMU. Si parte dalle librerie; quando il movimento non c'è, si passa al mocap da video con RGB MoCap (sezione "Fonti di clip"). [P 3]
+Fonti di clip gratuite adatte a un gioco commerciale: Game Animation Sample (Epic), Motifect (Fab), CMU. Per le prove ci sono anche 168 clip di Mixamo già in locale (`_docs/FAB-PUNTI-DI-PARTENZA.md`, "OpenGame"), mai in un repository pubblico. Si parte dalle librerie; quando il movimento non c'è, si passa al mocap da video con RGB MoCap (sezione "Fonti di clip"). [P 3]
 
 ## Lezioni collegate
 - `_docs/lezioni/unreal_animazione.md`
