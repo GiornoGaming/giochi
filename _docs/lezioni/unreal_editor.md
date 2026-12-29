@@ -56,6 +56,7 @@ Si legge prima di costruire o modificare qualsiasi cosa in Unreal da script o vi
 ## Non fare
 | Non fare | Motivo | Origine |
 |---|---|---|
+| Collegare i colori dei vertici direttamente al colore di base | Arrivano come numeri da schermo e il pezzo esce slavato: ci vuole una potenza a 2,2 in mezzo | Damn Cactus, moneta, 2026-12-28 |
 | Usare `save_directory` sulla cartella del gioco a fine import | Riscrive anche gli asset che non c'entrano: 27 file del gioco da ripristinare. Si salvano solo quelli toccati | Damn Cactus, picchio, 2026-12-26 |
 | Cancellare e ricreare una mappa da uno script con l'editor aperto | La mappa resta in memoria e gli attori finiscono in un livello temporaneo | P 1, STR:94 |
 | Cancellare in modo forzato un widget o un Blueprint usato da altri asset | Ha fatto crollare l'editor | P 10, PIP:783 |

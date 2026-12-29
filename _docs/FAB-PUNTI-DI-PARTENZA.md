@@ -157,13 +157,14 @@ Fonte fissa per tutti i giochi, decisa dall'utente. Si guarda **subito dopo Fab*
 
 | Cosa | Quanto | Come si usa |
 |---|---|---|
-| Animazioni | 168 clip FBX, già scaricate in `_docs/ricerca/opengame/animazioni_mixamo_fbx/` | Fermo, camminate, corse, gesti, balli, spada, pugni e calci, salti, magia, armi, colpi e morti |
+| Animazioni | 168 clip, già scaricate in `_docs/ricerca/opengame/animazioni_mixamo_glb/` | Fermo, camminate, corse, gesti, balli, spada, pugni e calci, salti, magia, armi, colpi e morti |
 | Interfacce | 15.112 schermate in 1.574 serie | Riferimenti da guardare per menu, HUD, inventario, mappe, opzioni |
 | Personaggi | 2.375 con rig, GLB e FBX | Si scarica solo quello che serve |
 
 - **Le animazioni sono di Mixamo (Adobe)**: lo dichiara l'API di OpenGame. Per prove e blocchi grigi si usano queste. Prima di pubblicare un gioco si rileggono le condizioni di Adobe e la clip si riscarica da mixamo.com con il proprio account: così il permesso viene da chi ha i diritti. Adobe le dà gratis anche per giochi venduti; non permette di distribuire i file grezzi né di usarli per addestrare modelli (letto il 2026-12-29 da un riassunto di ricerca, non dalla pagina di Adobe).
 - **Mai in un repository pubblico**, né in `_libreria/` né in quello di un gioco: la licenza di OpenGame vieta di ridistribuire animazioni e personaggi, anche gratis e anche modificati. Dentro il gioco finito sono ammessi. Si elencano in `00_design/TERZI.md` e nel `.gitignore` del gioco.
-- **Formato delle clip**, controllato in Blender su tutte e 168: 30 fps, 52 ossa con nomi `mixamorig:`, solo scheletro. Le clip in ciclo restano sul posto; 27 tra salti, attacchi e cadute spostano il bacino di oltre 50 cm. L'elenco con durata e spostamento è in `indice_animazioni.json`.
+- **Si usano le GLB, non gli FBX.** Aperti in Blender 5.3.1, 123 FBX su 168 partono con una posa sbagliata (braccia in aria per qualche fotogramma, poi uno scatto): a varie ossa mancano le prime chiavi. Le GLB delle stesse clip sono pulite. Non si sa se Unreal legge gli FBX allo stesso modo: non provato. Gli FBX restano in `animazioni_mixamo_fbx/`.
+- **Formato delle clip**, controllato in Blender su tutte e 168 le GLB: 30 fps, 52 ossa con nomi `mixamorig:`, solo scheletro. Le clip in ciclo restano sul posto; 27 tra salti, attacchi e cadute spostano il bacino di oltre 50 cm. L'elenco con durata e spostamento è in `indice_animazioni.json`.
 - **In Unreal** serve prima uno scheletro: si importa il personaggio in `personaggio_di_appoggio/`, poi le clip su quello, poi si fa il retarget sul manichino (scheda 06). Il verde della mappa normale va invertito. Importazione e retarget non ancora provati.
 - **Le interfacce non sono pezzi da montare.** Sono immagini intere fatte con l'AI nello stile di giochi usciti: servono a scegliere una direzione, poi pulsanti e pannelli si rifanno nostri (scheda 11). Non si copiano nomi, loghi o personaggi del gioco di partenza. La licenza permette di usarle, non di rivendere le immagini.
 - **Personaggi:** tutti alti 1,8 m, con lo stesso scheletro; mediana di circa 189.000 triangoli (da 45.000 a 230.000), da alleggerire prima del gioco.
