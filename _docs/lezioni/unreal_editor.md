@@ -4,6 +4,7 @@ Si legge prima di costruire o modificare qualsiasi cosa in Unreal da script o vi
 ## Fare
 | Fare | Motivo | Origine |
 |---|---|---|
+| Non chiudere il nome di un'immagine con un trattino basso e quattro cifre (`_1150`): mettere una lettera davanti (`_L1150`) | Unreal la prende per una tessera UDIM e la importa con il nome tagliato | Damn Cactus, interfaccia, 2026-12-30 |
 | Salvare la copia di una mappa (`save_asset`) prima di aprirla con `load_level` | Una copia non salvata viene rifiutata | Damn Cactus, picchio, 2026-12-26 |
 | Nei grafi scritti col DSL dei Blueprint, azzerare una variabile solo dopo averla letta; per gli input del giocatore usare un'azione di Enhanced Input (evento `Started`) invece di `IsInputKeyDown` | Un `bind` di una lettura pura non salva il valore: si rilegge al momento dell'uso, dopo l'azzeramento, e il tasto non fa niente | gioco in prova, blocchi grigi, giro 1 |
 | Lanciare lo script con `UnrealEditor.exe progetto -ExecutePythonScript=script.py`, mai con `-nullrhi` | Senza grafica i materiali non si compilano e mancano sottosistemi | P 9, STR:84, STR:95 |
