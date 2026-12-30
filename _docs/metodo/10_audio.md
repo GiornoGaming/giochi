@@ -8,7 +8,7 @@ Sigle: [P n] provato nella prova n; [L] letto e mai provato; [I] ipotesi.
 - Elenco degli eventi di gioco che devono avere un suono (oggetto, azione, ambiente).
 - Oggetto interattivo con l'interfaccia `BPI_Interagibile`, se il suono è di un oggetto. [P 8]
 - Obiettivo di mix scritto prima: da definire (l'obiettivo di mix manca ancora, [P 8]).
-- Fonti cercate in quest'ordine: Fab, OpenGameArt filtrato CC0, ricerca online (regola 18). Blueprint Bin non ha materiale utile per l'audio in Unreal. [P 8]
+- Fonti cercate in quest'ordine: Fab, SFX Kit in `_libreria/audio/` (interfaccia, piccoli oggetti, teaser; niente passi né ambienti), OpenGameArt filtrato CC0, ricerca online (regola 18). Blueprint Bin non ha materiale utile per l'audio in Unreal. [P 8]
 - Licenze controllate prima dell'uso: CC-BY chiede il credito, CC0 no.
 
 ## Passi

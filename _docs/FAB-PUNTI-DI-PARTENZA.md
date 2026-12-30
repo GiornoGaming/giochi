@@ -43,7 +43,7 @@ Per vedere una scheda: `https://www.fab.com/listings/<id>` (la ricerca interna p
 | VFX | Niagara Examples Pack (`0e188eca`) | pacchetto | 5.7 | Effetti pronti (fuoco, fumo, scintille, acqua) da aprire e modificare |
 | VFX, audio, prop | Talisman VFX / Audio / Props (`8e6bf595`, `e985ab51`, `9c55f397`) | non dichiarato | — | Effetti, suoni e prop di una demo Epic |
 | Audio | TechAudioTools Content (`d44cbd49`) | plugin | 5.7 | Solo strumenti, nessun suono: per vedere come sono fatti i MetaSound |
-| Audio (suoni pronti, gratis) | Small Sound Kit, Free Thunder Sounds (CC-BY), Footsteps Mini Sound Pack (CC-BY), Latches Pack 1 | pacchetti | — | Usati su Faro il 2026-12-14: pioggia, vento, porte, baule, passi, tuoni. Talisman Audio è solo per UEFN. Fuori da Fab: OpenGameArt filtrato CC0. Elenco e licenze in `_sandbox/Faro/06_audio/FONTI_LICENZE.md` |
+| Audio (suoni pronti, gratis) | Small Sound Kit, Free Thunder Sounds (CC-BY), Footsteps Mini Sound Pack (CC-BY), Latches Pack 1 | pacchetti | — | Usati su Faro il 2026-12-14: pioggia, vento, porte, baule, passi, tuoni. Talisman Audio è solo per UEFN. Fuori da Fab: SFX Kit (CC0, 320 suoni già in `_libreria/audio/sfx_kit/`) per interfaccia, piccoli oggetti e teaser; OpenGameArt filtrato CC0 per il resto. Elenco e licenze in `_sandbox/Faro/06_audio/FONTI_LICENZE.md` |
 | Scena fotorealistica | Electric Dreams Env (`d79688f5`) | progetto | 5.9 | Ambiente Megascans con Lumen e Nanite: luce, materiali, decal, densità |
 | Scena fotorealistica | Valley of the Ancient (`0c19880e`) | progetto | 5.7 | Come sopra, esterno roccioso |
 | Scena fotorealistica | MetaHuman Lighting (`52f008f2`) | progetto | 5.5 | Schemi di luce per ritratti |
@@ -53,7 +53,16 @@ Per vedere una scheda: `https://www.fab.com/listings/<id>` (la ricerca interna p
 
 Fermi a Unreal 4 (da guardare solo come riferimento, non da aprire in 5.9): ArchViz Interior, Realistic Rendering, Inventory UI with UMG, Action RPG, Chaos Destruction Demo.
 
-Oltre a Epic: Megascans (superfici, decal, modelli 3D, piante) e i contenuti gratuiti di altri venditori si cercano per parola chiave con il filtro gratis.
+Oltre a Epic: Megascans (sezione qui sotto) e i contenuti gratuiti di altri venditori si cercano per parola chiave con il filtro gratis.
+
+### Quixel Megascans e Megaplants: tutto gratuito (controllato il 2026-12-30)
+`https://www.fab.com/sellers/Quixel%20Megascans?is_free=1`. Prima scelta per il **realistico**: scansioni dal vero, tutte gratuite dal 5 novembre 2026 (annuncio: `https://quixel.com/news/update-megascans-are-going-free-again`).
+
+- **Contenuto:** circa 23.000 voci: 11.000 materiali, 9.400 modelli 3D, 2.200 decal, 519 pennelli. A parte, 50 piante del venditore `Quixel Megaplants`, anche queste gratuite.
+- **Come si prende:** solo il pezzo che serve, dalla finestra Fab dell'editor (`_docs/STRUMENTI.md`, "Megascans da Fab e materiali in Unreal"). Mai la libreria intera: un solo materiale in 8K pesa circa 330 MB. Qualità di partenza 2K.
+- **Uso con l'AI: ammesso.** Sulla pagina di ogni pezzo c'è la voce "Allows usage with AI": era "Yes" su 42 pezzi controllati a campione, piante comprese. Epic autorizza anche l'addestramento di modelli. Si guarda la voce quando si prende il pezzo e la si annota: vale ciò che è scritto al momento dell'acquisizione.
+- **Licenza Fab Standard, non CC0:** uso commerciale e modifiche ammessi, nessun credito obbligatorio. I file sciolti non si ridistribuiscono: **mai in un repository pubblico**, si elencano in `00_design/TERZI.md` con link e data.
+- **Stile:** realistico. Per un cartoon le forme si rifanno più piene, i materiali si adattano meglio.
 
 ## 2. Blueprint Bin e Texel Atlas (aggiunti il 2026-12-14)
 
@@ -98,7 +107,7 @@ I **Packs** sono gruppi di guide da costruire in ordine. La struttura della guid
 | Luce, cielo, acqua, terreni, ombre, prestazioni di rendering | no | Unreal li ha già nel motore (Lumen, Nanite, Water); servirebbero solo a chi scrive un motore |
 
 ## Attenzioni
-- **Etichetta "no AI".** Quasi tutti i contenuti Epic hanno nei dati di Fab il segno `isAiForbidden`. Per quanto ne sappiamo vuol dire che non si possono usare per addestrare modelli né come ingresso di programmi generativi. Usarli nel motore è l'uso normale; **non si mandano a generatori esterni** (Nano Banana, Meshy, Tripo, retexture) finché il testo della licenza non è stato letto. Da verificare.
+- **Etichetta "no AI".** Si legge sulla pagina Fab, voce "Allows usage with AI" (nei dati: `isAiForbidden`). Licenza riletta il 2026-12-30 (`https://www.fab.com/eula`, 6 e 16.l): un contenuto "NoAI" non può entrare nei dati, nello sviluppo o nell'addestramento di programmi generativi. Per prudenza un contenuto "No" **non si manda a generatori esterni** (Nano Banana, Meshy, Tripo, retexture); usarlo nel motore è l'uso normale. Un contenuto "Yes", come Megascans, si può usare come ingresso, ma non con servizi che pubblicano ciò che si carica: la licenza vieta di distribuire il file sciolto. Il 2026-12-14 quasi tutti i contenuti Epic erano "No": si controlla pezzo per pezzo.
 - **Versione.** Un contenuto che non dichiara la 5.9 si prova prima in un progetto vuoto.
 - **Peso.** I progetti completi possono pesare decine di GB: se ne scarica uno alla volta, per la prova in corso.
 - **Il campione non diventa il gioco.** Si copia il metodo e si migrano i pezzi; nomi e cartelle seguono `CONVENZIONI.md` (terze parti fuori da `Content/<NomeGioco>/`).
