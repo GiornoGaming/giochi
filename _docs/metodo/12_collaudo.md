@@ -43,6 +43,7 @@ Sigle: [P n] provato nella prova n; [L] letto e mai provato; [L Stefan] dallo st
 Non si blocca la tastiera dal sistema: toglierebbe il controllo all'utente mentre la prova gira.
 
 **4. Prove sempre visibili e annunciate.** [P 6-10]
+- **Si prova solo ciò che si è toccato** (utente, 2026-12-30). Cambiata una schermata, si apre quella schermata e si guarda; le prove automatiche di altre parti del gioco non si rilanciano. Il giro completo si fa una volta sola, alla fine, e solo se la modifica può aver toccato altro.
 - Ogni prova di gioco sta sullo schermo dell'utente, in primo piano, e si annuncia prima: "sta per partire, non toccare tastiera e mouse".
 - Si controlla subito la prima foto: se è nera o mostra un'altra finestra, ci si ferma e lo si dice. `gioca-finestra.ps1` si ferma da solo (codice 4) se la prima foto è quasi nera; che mostri la finestra giusta si guarda a occhio.
 - Le prove si lanciano da PowerShell: da bash gli argomenti si spezzano e la mappa non parte (schermo nero).
