@@ -28,6 +28,7 @@ Si legge prima di lanciare il gioco, catturarne immagini, guidarlo da script o d
 ## Non fare
 | Non fare | Motivo | Origine |
 |---|---|---|
+| Curare il mal di mare con una camera più lenta che aspetta prima di muoversi | Resta ferma, poi recupera a scatti: rimane indietro rispetto alla scelta e il picco sale (225 gradi al secondo contro 152). Prima si guarda il campo visivo: largo e fisso | Damn Cactus, 2026-12-29, da confermare |
 | Tenere aperte più finestre di gioco o una prova PIE interrotta | Le finestre vecchie e il PIE bloccano salvataggi e script | P 1, PIP:210, PIP:712 |
 | Dare per buono un risultato da un solo fotogramma fermo | Salto, camera bassa e raccordi mostrano i difetti | P tripo, P 3, TRP:418, PIP:358 |
 | Giudicare la prima cattura dopo un cambio di luce | Lumen non si è ancora assestato | P 9, PIP:701, REG:75 |
