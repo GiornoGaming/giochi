@@ -5,7 +5,7 @@ Si legge prima di scegliere, preparare, importare, agganciare o misurare suoni.
 | Fare | Motivo | Origine |
 |---|---|---|
 | Compilare file per file fonte, licenza e derivati mentre si scarica; mettere il credito dei CC-BY nel gioco | Il credito è obbligatorio; compilarlo dopo fa perdere pezzi | P 8, PIP:584, PIP:586, PIP:594 |
-| Cercare i suoni su Fab, poi OpenGameArt filtrato CC0 | freesound chiede un account e BigSoundBank è bloccato | P 8, PIP:593 |
+| Cercare i suoni su Fab, poi SFX Kit in `_libreria/audio/` (interfaccia, piccoli oggetti, teaser), poi OpenGameArt filtrato CC0 | freesound chiede un account e BigSoundBank è bloccato | P 8, PIP:593 |
 | Standardizzare i file: WAV 48 kHz 24 bit, mono per i suoni posizionati e stereo per letti e musica | Lo stereo lo crea il motore | P 8, PIP:597 |
 | Portare i loop a -23 LUFS integrati, i colpi a -16 LUFS di momentanea massima, picco vero massimo -1 dBTP | Sotto 400 ms non esiste un integrato | P 8, PIP:598 |
 | Portare le varianti dello stesso suono allo stesso livello (le più forti scendono alla più debole) | Il mix diventa una scelta di volumi a regola | P 8, PIP:599, PIP:601 |
