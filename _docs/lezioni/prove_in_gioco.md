@@ -4,6 +4,7 @@ Si legge prima di lanciare il gioco, catturarne immagini, guidarlo da script o d
 ## Fare
 | Fare | Motivo | Origine |
 |---|---|---|
+| La copia da pubblicare si prova con la prova automatica della novità, non solo compilandola: lì mancano i file che non si possono ridistribuire. Ciò che dipende da uno di loro deve funzionare anche senza | Senza le sue animazioni il venditore era spento del tutto: chi scaricava il gioco non poteva comprare | Damn Cactus, raccolta, 2026-12-30 |
 | Lanciare `prova-gioco.ps1` da PowerShell, mai da bash | Da bash gli argomenti si spezzano e la mappa non parte (schermo nero) | P 3, PIP:379 |
 | Chiudere la finestra di gioco prima di compilare o salvare Blueprint da script, e prima di riaprirla confrontare la data dei `.uasset` con l'ultima modifica | Con il gioco aperto il salvataggio fallisce senza errore: l'editor ha il nuovo, il gioco riapre il vecchio | gioco in prova, blocchi grigi, giro 1 |
 | Rifare la cattura qualche secondo dopo l'avvio | La prima cattura può essere nera o col materiale grigio di default per la compilazione degli shader | P 2, PIP:251, STR:105 |

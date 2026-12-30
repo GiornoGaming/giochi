@@ -4,6 +4,7 @@ Si legge prima di costruire, da script, un modello, le sue UV, il rig o l'export
 ## Fare
 | Fare | Motivo | Origine |
 |---|---|---|
+| Scansione Megascans da portare in uno stile: prima applicare alla forma la mappa Displacement (forza e zero nel `.json` del pacchetto), poi spianare le facce tenendo gli spigoli; mai solo lisciare. Tenere UV e mappe 4K della scansione e cambiare solo proporzioni, volumi e tinta (dettaglio = foto divisa per la foto sfocata, sopra i nostri colori) | Rifacendo la superficie da capo la roccia sembrava a bassa risoluzione (utente). Nella mesh FBX gli strati della roccia non ci sono, stanno nella mappa: lisciando usciva pongo. Esempio: `DamnCactus/07_progetti/blender/rocce/nostra_roccia.py` | Damn Cactus, roccia in bilico, 2026-12-30 |
 | Nelle cotture, dare `generated_color` e spazio colore a un'immagine solo quando nasce, e fermarsi se la mappa letta è tutta zero | Ridare quei valori a un'immagine generata azzera i pixel appena cotti: sette mappe vuote senza nessun errore | Damn Cactus, armadillo, 2026-12-26 |
 | Prima di unire oggetti per una cottura, dare a tutti lo stesso nome di strato UV | Con nomi diversi l'unione tiene strati separati e un pezzo resta senza texel: testa nera | Damn Cactus, armadillo, 2026-12-26 |
 | Per innestare una testa generata su un corpo da script, fondere nella pelle del corpo una copia della testa appena più piccola e appoggiarci il bordo | Con due pezzi solo accostati si vedevano fessura sulla nuca e scalino sotto il mento | Damn Cactus, armadillo, 2026-12-26 |
