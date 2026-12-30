@@ -13,6 +13,15 @@
 ## Ciclo di gioco
 - Cosa fa il giocatore ogni 30 secondi / ogni 5 minuti / ogni partita.
 
+## Meccaniche scelte
+Due o tre per il primo prototipo, da `../_docs/metodo/14_game_design.md`.
+
+| Meccanica | Pilastro che serve | Domanda per la prova | Esito |
+|---|---|---|---|
+| | | | |
+
+Le quattro basi (pericolo annunciato, riprova immediata, c'ero quasi, tensione e respiro): come le risolviamo, o perché qui non servono.
+
 ## Regole e sistemi
 
 ## Mondo e tono

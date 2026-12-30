@@ -5,7 +5,7 @@ Si legge quando si costruisce il gameplay di un gioco nuovo e ogni volta che si 
 Niente di questa scheda è stato ancora provato su un gioco vero: il primo prototipo la corregge.
 
 ## Ingressi richiesti
-- L'idea in due frasi e la meccanica da provare, in `00_design/GDD.md`.
+- L'idea in due frasi e la meccanica da provare, in `00_design/GDD.md`. Le meccaniche si scelgono con `14_game_design.md`: due o tre, provate una alla volta.
 - I concept di ambiente e personaggi, se ci sono già: danno scala e atmosfera, non servono per partire.
 - Niente `ASSET_LIST.md`, niente ok intermedi.
 
@@ -17,7 +17,7 @@ Niente di questa scheda è stato ancora provato su un gioco vero: il primo proto
 5. **Oggetti: cubi o asset di libreria usati come sono.** Il look si decide sui concept, non qui.
 6. **La meccanica** si prende dalla base e si modifica. Si costruisce da zero solo il pezzo che nella base manca.
 7. **Si gioca.** `_tools/prova-gioco.ps1 -Gioco <cartella>`, a schermo e annunciato. Mai salvare nell'editor con la finestra di gioco aperta.
-8. **Dopo ogni giro, una riga in `DIARIO.md`:** cosa diverte, cosa no, cosa cambia al giro dopo.
+8. **Dopo ogni giro, una riga in `DIARIO.md`:** cosa diverte, cosa no, cosa cambia al giro dopo. Se non diverte, si rilegge `14_game_design.md`: prima le quattro basi, poi l'errore tipico della meccanica provata.
 
 ## Cosa non si fa qui
 - Cancelli, esiti in `08_test/cancelli/`, stop per l'utente.
