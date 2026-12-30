@@ -24,6 +24,7 @@ Prima di iniziare un lavoro si leggono la scheda del passaggio e le sue lezioni.
 
 | Compito | Metodo (`_docs/metodo/`) | Lezioni (`_docs/lezioni/`) | Altro |
 |---|---|---|---|
+| Idea di gioco, meccaniche, GDD; un prototipo che non diverte | `14_game_design` | `prove_in_gioco` | `_template/00_design/GDD.md` |
 | Blocchi grigi, prototipo giocabile | `00_prototipo` | `prove_in_gioco`, `unreal_editor` | `_docs/FAB-PUNTI-DI-PARTENZA.md` |
 | L'utente manda una reference (immagine, link, video) | | | `_docs/CONVENZIONI.md`, "Reference" |
 | Concept, tavola, fascicolo | `01_concept`, `02_tavola_fascicolo` | `generatori` | `_docs/CONCEPT-MEMORIA.md` |

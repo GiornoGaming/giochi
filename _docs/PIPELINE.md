@@ -8,7 +8,7 @@ La versione lunga di questo file, com'era durante il collaudo (809 righe, con il
 
 | Fase | Cosa si produce | Si esce quando |
 |---|---|---|
-| Concept | Idea in una pagina, pilastri, riferimenti | Il gioco si spiega in 2 frasi |
+| Concept | Idea in una pagina, pilastri, meccaniche scelte (`metodo/14_game_design.md`), riferimenti | Il gioco si spiega in 2 frasi |
 | Pre-produzione | Prototipo a blocchi grigi, style bible, lista asset, test tecnici | Il prototipo è divertente senza grafica |
 | Vertical slice | Un pezzo piccolo del gioco a qualità finale | Dimostra gameplay + look + pipeline |
 | Produzione | Tutti i contenuti | Lista asset chiusa |
