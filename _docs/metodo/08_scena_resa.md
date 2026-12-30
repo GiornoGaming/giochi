@@ -34,6 +34,15 @@ Sigle: [P n] provato nella prova n; [L] letto e mai provato; [L Stefan] dallo st
 - Elenco fonti e licenze, file per file, compilato mentre si scarica. I crediti obbligatori (CC-BY) vanno nella schermata di fine.
 - Contenuti con etichetta "no AI": mai a generatori esterni.
 
+**3b. Oggetti sparsi con PCG** (dal 2026-12-25, decisione dell'utente). [L, istruzioni di Epic nella 5.9]
+- Parallelo VFX: è uno scatter guidato da regole (densità, pendenza, distanza, zone escluse), che si rigenera cambiando un valore.
+- Si usa per ciò che si ripete secondo una regola: sassi, ciuffi, detriti, vegetazione. I pezzi unici e quelli legati al gioco si posano uno per uno.
+- Prima di costruire il grafo si leggono le istruzioni `Skill_PCGGraphGeneration` (`_docs/STRUMENTI.md`, "Istruzioni di Epic per gli agenti"). Si parte dai grafi di esempio e dai nodi già pronti, non dai nodi di base.
+- Percorso del giocatore, punti di gioco e oggetti posati a mano sono zone escluse, scritte prima.
+- Il risultato non si ritocca a mano: alla rigenerazione torna com'era. Si cambia il grafo o si aggiunge una zona esclusa.
+- Se il grafo non si riesce a fare, ci si ferma e lo si dice. Niente mesh posate a mano al suo posto.
+- Da provare: un primo grafo in `_sandbox`, e se `scena_controllo.py` (cancello sotto) legge anche gli oggetti generati.
+
 **4. Imperfezioni misurate** (regola 19). [P 9]
 - Muri, spigoli, soffitti e legni con fuori piombo e ondulazioni di 1-2 cm, rotazioni di frazioni di grado, spigoli smussati e irregolari. Valori usati: fuori piombo 1,2 cm, grana 3 mm, rotazione 0,6 gradi, con seme fisso.
 - Il vano si fa sulle misure dell'asset che lo riempie (porta, finestra). Mai deformare l'asset per farlo entrare. [P 9]
