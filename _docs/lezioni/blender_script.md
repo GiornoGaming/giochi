@@ -62,6 +62,8 @@ Si legge prima di costruire, da script, un modello, le sue UV, il rig o l'export
 | Corpo lungo (serpente): per passare da una posa all'altra servono clip apposta, fatte mescolando le curve della linea e non le rotazioni delle ossa | La sfumatura fra due clip molto diverse lo piegava a caso e lo mandava sotto terra | Damn Cactus 2026-12-27 |
 | Un movimento che parte in ritardo lungo il corpo (prima la testa, poi la coda) si scala nel tempo, un inizio per ogni osso con la sua curva dolce; mai tagliare a zero una curva sola | Con il taglio la coda stava ferma e poi scattava a quasi 5 m/s: in gioco 9,6 cm di strappo in un fotogramma | Damn Cactus 2026-12-27 |
 | In `parti` di `asset.json` il perno è [x, avanti, z]: "avanti" è positivo verso chi guarda, il contrario della Y di Blender | Con il segno sbagliato la bobina girava attorno a un punto fuori da sé e toccava pezzi lontani | Damn Cactus 2026-12-27 |
+| Pulire un modello di Tripo fatto con Generate in Parts saldando solo i vertici di bordo dei pezzi; tappare soltanto i tagli delle parti che si muovono | I pezzi sono la stessa mesh chiusa, tagliata: combaciano entro un decimillesimo e i buchi si chiudono da soli. Saldando tutti i vertici nascono spigoli difettosi (secchio, tanica, cisterna di DamnCactus, 2026-12-31) | `DamnCactus/07_progetti/blender/_comuni/da_tripo.py` |
+| Scegliere la grandezza della texture dai millimetri per texel, misurati sul modello finito | Sotto circa 0,7 mm per texel regge da vicino; la cisterna, lunga 1,2 m, a 2048 ne aveva 1,3 ed era sfocata: 4096 | `_comuni/passo_mm.py`, DamnCactus, 2026-12-31 |
 
 ## Non fare
 | Non fare | Motivo | Origine |

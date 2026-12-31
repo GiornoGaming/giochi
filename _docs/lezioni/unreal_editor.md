@@ -4,6 +4,8 @@ Si legge prima di costruire o modificare qualsiasi cosa in Unreal da script o vi
 ## Fare
 | Fare | Motivo | Origine |
 |---|---|---|
+| Se la compilazione resta su «All processes queued», guardare la memoria libera e chiudere ciò che non serve (ComfyUI tiene 9 GB anche da fermo), senza rilanciarla | Il compilatore aspetta che si liberi memoria: sembra bloccato e non dà errori | Damn Cactus, recipienti, 2026-12-31 |
+| Guardare subito nel gioco gli oggetti di metallo grigio: se diventano quasi neri, si abbassa il metallo (0,45-0,65) e si schiarisce il colore solo dove c'è metallo (1,35-1,5), con due parametri nel materiale; le texture restano quelle | Il metallo pieno mostra solo ciò che riflette, e nel deserto riflette poco: il secchio di zinco, giusto in Blender, sembrava di ghisa | Damn Cactus, `importa_recipienti.py`, 2026-12-31 |
 | Non chiudere il nome di un'immagine con un trattino basso e quattro cifre (`_1150`): mettere una lettera davanti (`_L1150`) | Unreal la prende per una tessera UDIM e la importa con il nome tagliato | Damn Cactus, interfaccia, 2026-12-30 |
 | Salvare la copia di una mappa (`save_asset`) prima di aprirla con `load_level` | Una copia non salvata viene rifiutata | Damn Cactus, picchio, 2026-12-26 |
 | Nei grafi scritti col DSL dei Blueprint, azzerare una variabile solo dopo averla letta; per gli input del giocatore usare un'azione di Enhanced Input (evento `Started`) invece di `IsInputKeyDown` | Un `bind` di una lettura pura non salva il valore: si rilegge al momento dell'uso, dopo l'azzeramento, e il tasto non fa niente | gioco in prova, blocchi grigi, giro 1 |

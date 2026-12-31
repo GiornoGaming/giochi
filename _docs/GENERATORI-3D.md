@@ -142,7 +142,7 @@ Aggiornato il 2026-12-15. Resoconto con esempi in `ricerca/2026-12-15_modelli-3d
 | Dust (Sandflow) | **CC BY-NC, tutte le taglie** | Forse 2B-4B quantizzati | 3D come codice, solo per idee |
 | Step1X-3D | Apache 2.0 | **No**, 27 GB | Escluso per VRAM |
 
-Catena locale: Pixal3D o TRELLIS.2 Turbo (forma + PBR) in ComfyUI → Blender (versione leggera, UV, bake) → Unreal.
+Catena locale: Pixal3D o TRELLIS.2 Turbo (forma + PBR) in ComfyUI → per Pixal3D `liscia_facce.py` e `rete_adattiva.py` (scheda 03, passo B0) → Blender (versione leggera, UV, bake) → Unreal.
 
 **Servizi a confronto con Tripo (letto il 2026-12-15).**
 - **Meshy:** 7.5 e T3 Preview, quad di default ma "quad-dominant". Le sue UV triangolano e rifiutano i quad. Ha l'auto rig sullo scheletro UE5. Da provare solo come confronto sulle stesse 4 viste.
