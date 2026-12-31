@@ -1,6 +1,6 @@
 # 03 — Modellazione
 
-Si legge dopo tavola o fascicolo e prima di UV e texture. Sigle: [P n] provato nella prova n (tabella in `_docs/ricerca/2026-12-14_audit-qualita.md`), [P tav] fascicolo da 18 immagini, [P tripo] prove Tripo Pro, [P h35] prova H3.5 a quad e corpo base del 2026-12-16, [L] letto e mai provato, [L Stefan] dallo studio dei video di Stefan 3D AI (`_docs/ricerca/stefan/`), non ancora provato da noi, [P vend] venditore di Damn Cactus fatto in Blender e con Pixal3D il 2026-12-24, [P gara] prova di 35 modelli del 2026-12-25 (`_sandbox/Gara3D/`, in locale), [I] ipotesi.
+Si legge dopo tavola o fascicolo e prima di UV e texture. Sigle: [P n] provato nella prova n (tabella in `_docs/ricerca/2026-12-14_audit-qualita.md`), [P tav] fascicolo da 18 immagini, [P tripo] prove Tripo Pro, [P h35] prova H3.5 a quad e corpo base del 2026-12-16, [L] letto e mai provato, [L Stefan] dallo studio dei video di Stefan 3D AI (`_docs/ricerca/stefan/`), non ancora provato da noi, [P vend] venditore di Damn Cactus fatto in Blender e con Pixal3D il 2026-12-24, [P gara] prova di 35 modelli del 2026-12-25 (`_sandbox/Gara3D/`, in locale), [P pixal rete] cisterna, tanica e secchio di Damn Cactus del 2026-12-31, [I] ipotesi.
 
 ## Ingressi richiesti
 - Concept approvato e tavola (forme dure) o fascicolo ridotto (organici): scheda 02.
@@ -64,6 +64,14 @@ Rig sempre in Blender e Unreal (scheda 05).
 5. Se serve, ultimo tocco dell'utente con la penna, su una copia: rilanciare lo script riscrive il file.
 
 **Pixal3D e Turbo, dopo la generazione:** si controllano inclinazione, retro, colori, oggetti piccoli fusi al corpo e vetro. Escono solo triangoli, circa 200.000 con il limite usato in prova, in 1.000-2.400 isole UV: si alleggeriscono secondo il livello dell'asset, cuocendo normali e colore sulla versione leggera. Un personaggio da animare va rifatto di topologia. [P gara]
+
+**Pixal3D: triangoli larghi dove è liscio, fitti sui dettagli** (richiesta dell'utente del 2026-12-31, come fa Tripo). Pixal3D disegna le curve a facce piatte e poi le riempie di triangoli tutti uguali. Quindi, sempre in quest'ordine: [P pixal rete]
+1. salvare la forma densa, cioè l'uscita del nodo `RemeshMesh` (3-7 milioni di triangoli), non quella già alleggerita dal nodo `DecimateMesh`;
+2. `_tools/mesh_generata/liscia_facce.py`: toglie le facce piatte e tiene fermi rivetti, bordi e giunture;
+3. `_tools/mesh_generata/rete_adattiva.py`: alleggerisce, in un lancio solo, la versione alta e quella da gioco;
+4. foto in argilla prima e dopo: spigoli mangiati o segni rimasti si correggono con `soglia` e `segui`.
+
+Mai alleggerire senza il passo 2: i triangoli finirebbero sugli spigoli delle sfaccettature. Provato solo sulla forma di tre oggetti duri: **UV e cottura di colore e normali sulla rete nuova sono da provare**, e così gli organici.
 
 Esempi in locale: `_sandbox/VenditoreBlender/` (pennelli in `sculpt/`) e `_sandbox/Gara3D/`.
 
