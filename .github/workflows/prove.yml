@@ -25,7 +25,7 @@ jobs:
         run: |
           pip install --quiet pillow
           esito=0
-          for s in controlli/segreti controlli/licenze controlli/lfs_peso controlli/proposta pulisci_binari prepara percorsi bacheca; do
+          for s in controlli/segreti controlli/licenze controlli/lfs_peso controlli/proposta controlli/ogni_fotogramma pulisci_binari prepara percorsi bacheca; do
             echo "== $s"; python -B "_tools/$s.py" --prova || esito=1
           done
           exit $esito

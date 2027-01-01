@@ -52,6 +52,7 @@ Non si blocca la tastiera dal sistema: toglierebbe il controllo all'utente mentr
 
 **5. Una sola finestra di gioco e un solo editor.** [P 3]
 - Per progetto: un editor e al massimo una finestra di gioco.
+- **Nell'editor lavora un agente solo** (utente, 2027-01-01). Gli altri, in parallelo, stanno fuori da Unreal: modelli in Blender, concept, suoni, ricerche, testi. Consegnano file, e chi ha l'editor li importa. Più agenti sullo stesso editor si bloccano a vicenda e il gioco non avanza.
 - Mai salvare nell'editor con una finestra di gioco aperta: i file sono bloccati, il salvataggio fallisce in silenzio (errore 32) e in gioco resta la versione vecchia.
 - Dopo un salvataggio si controllano le date dei file su disco. Le misure nel PIE non bastano: usano la memoria dell'editor, non il disco.
 
@@ -73,6 +74,7 @@ Non si blocca la tastiera dal sistema: toglierebbe il controllo all'utente mentr
 | Asset su disco più recenti dei sorgenti | in parte: `cancello.ps1 -File ...` controlla le date contro l'apertura del passaggio; il confronto con i sorgenti è da costruire (audit, proposta 19) |
 | Collaudo delle azioni (scivolamento, raggio, aggancio, tasto ripetuto, uscita) | `_tools/collaudo/collaudo_azione.py <config>` (scheda `07_interazione.md`); esito in `08_test/cancelli/azione_<nome>/` |
 | Appoggio e compenetrazione del livello | `_tools/collaudo/scena_controllo.py` nell'editor (scheda `08_scena_resa.md`); esito in `08_test/cancelli/scena_<livello>/` |
+| Niente lavoro pesante a ogni fotogramma (C++): asset caricati, oggetti creati, file letti o scritti dentro `Tick` | `_tools/controlli/ogni_fotogramma.py <cartella del gioco>`, dopo ogni modifica al codice. Avvisa se si cercano attori in tutto il livello. Non vede i Blueprint |
 | Tempo di fotogramma sulla build pacchettizzata | build con `_tools/build-gioco.ps1`; lettura del tempo di fotogramma a mano (`stat unit`), registrata con `-AMano`; misura automatica da costruire |
 | Transizioni e reazioni di danno tutte viste in gioco | a mano, lista del passo 5b, con `-AMano` |
 | Playtest esterno (livello giocabile dall'inizio alla fine) | note nel `DIARIO.md`; stop dell'utente |
