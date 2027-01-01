@@ -16,8 +16,15 @@ Niente di questa scheda è stato ancora provato su un gioco vero: il primo proto
 4. **Personaggio: il manichino** con le sue animazioni, così com'è.
 5. **Oggetti: cubi o asset di libreria usati come sono.** Il look si decide sui concept, non qui.
 6. **La meccanica** si prende dalla base e si modifica. Si costruisce da zero solo il pezzo che nella base manca.
-7. **Si gioca.** `_tools/prova-gioco.ps1 -Gioco <cartella>`, a schermo e annunciato. Mai salvare nell'editor con la finestra di gioco aperta.
-8. **Dopo ogni giro, una riga in `DIARIO.md`:** cosa diverte, cosa no, cosa cambia al giro dopo. Se non diverte, si rilegge `14_game_design.md`: prima le quattro basi, poi l'errore tipico della meccanica provata.
+7. **Due tasti per chi prova**, dal primo giocabile (utente, 2027-01-01; il pannello è già in DamnCactus con Tab):
+   - **pannello di taratura**: i numeri che decidono se diverte (camera, velocità, tempi, costi) si cambiano giocando, senza ricompilare;
+   - **trucchi**: riempire o svuotare le risorse, darsi i soldi per provare un acquisto, avere tutti gli oggetti, tornare all'inizio. Serve ad arrivare subito al punto da provare.
+   I trucchi stanno fuori dalla build pubblica, non scrivono nei salvataggi, e a schermo si vede che sono stati usati: un giudizio sul ritmo dato con i trucchi non vale.
+8. **Si gioca.** `_tools/prova-gioco.ps1 -Gioco <cartella>`, a schermo e annunciato. Mai salvare nell'editor con la finestra di gioco aperta.
+9. **Dopo ogni giro, una riga in `DIARIO.md`:** cosa diverte, cosa no, cosa cambia al giro dopo. Se non diverte, si rilegge `14_game_design.md`: prima le quattro basi, poi l'errore tipico della meccanica provata.
+
+## Più versioni con un tasto (facoltativo)
+[I] L'utente non ne è convinto: si propone solo quando una meccanica ha due o tre strade davvero diverse e a parole non si sceglie. Le versioni stanno nello stesso livello, si passa dall'una all'altra con un tasto, e quelle scartate si tolgono dal codice appena si è scelto. Durante una diretta se ne costruisce una alla volta. Se al primo uso non aiuta a decidere, questa sezione si cancella.
 
 ## Cosa non si fa qui
 - Cancelli, esiti in `08_test/cancelli/`, stop per l'utente.
