@@ -106,6 +106,14 @@ Configurazione per Claude Code in `.mcp.json` nella radice (non va su GitHub; mo
 
 Esegue Python generato dall'agente senza filtri: usarlo solo su file di progetto. Alternativa della comunità: `mcp-for-blender` (non tenerli attivi insieme).
 
+**Attesa dell'add-on (2027-01-02):** di fabbrica controlla le richieste ogni 0,25 s, e ogni secondo a riposo. Nelle preferenze dell'add-on si mettono i minimi: attivo 0,05 e riposo 0,1. Misurato sul teaser di Damn Cactus (circa 3.000 oggetti): un comando da 252 a 54 ms, una foto della vista da 1 s a 0,4 s.
+
+**Lavori in secondo piano su Windows, corretti (2027-01-02):** gli strumenti `*_for_cli` restavano senza risposta. Nel server, `mcp/blmcp/tools_helpers/blender_cli.py`, alla chiamata `subprocess.run` sono stati aggiunti `stdin=subprocess.DEVNULL` (Blender aspettava sul canale del client) e `encoding="utf-8", errors="replace"` (l'uscita andava persa). In `.mcp.json`, al server `blender`, serve `"env": {"BLENDER_PATH": "<percorso di blender.exe>"}`. Provati tutti e sette: circa 4 s l'uno. La correzione è solo nella copia locale del server: va rifatta se lo si riscarica o su un'altra macchina.
+
+**Alternative provate o lette il 2027-01-02:**
+- `rust-blender-mcp` (Apache 2.0), provato: un comando in 8 ms, controlli di mesh già pronti, annullamento automatico se un comando fallisce. **Non adottato:** con la 0.8.0 Blender 5.3.1 non si chiude più (2 prove su 2; la 0.7.0 si chiude), con camere legate ai segnalibri alcune foto inquadrano altro, la protezione di fabbrica rifiuta `controllo_pezzo.py`. Da riprovare quando è chiusa la segnalazione 107 del progetto.
+- `Steve524/bloodclay-mcp` (GPL 3.0), solo letto: il server ufficiale riscritto in linguaggio Blood, stessi strumenti e stesso add-on. L'autore dichiara avvio in 7 ms e nessun blocco dei lavori in secondo piano su Windows. Va compilato con Blood e Clang.
+
 ## Prova Blender → Unreal (2026-12-12)
 Asset di prova: lanterna low poly in `_sandbox/PipelineTest`.
 - Sorgente: `07_progetti/blender/props/lanterna/crea_lanterna.py` + `lanterna_v002.blend` (esempio nella sandbox del Faro, non nel repository). Lo script gira sia senza interfaccia (`blender -b --python`) sia dentro il Blender aperto tramite MCP.
